@@ -153,7 +153,7 @@ function normalize(raw:unknown,cfg:JsonRecord,mode:PuzzleMode,diagnostic:Diagnos
     if(!stock||Object.keys(stock).length!==3||matchToolNames.some(tool=>!safeInteger(stock[tool])||stock[tool]<0||stock[tool]>8)||
        !['','hammer','forceSwap'].includes(p.toolMode??'')||p.toolMode&&!stock[p.toolMode])error('Invalid match tool state');
   }
-  if(cfg.settleTicksPerWave!==undefined){
+  if(cfg.settleTicksPerWave!==undefined||cfg.traySettleTicks!==undefined){
     p.settleUntilTick??=0;
     if(!safeInteger(p.settleUntilTick)||p.settleUntilTick<0)error('Invalid match settlement deadline');
   }
@@ -191,6 +191,8 @@ function validateConfig(cfg:JsonRecord,mode:PuzzleMode):void{
   if(cfg.settleTicksPerWave!==undefined&&(
      mode!=='match'||cfg.colorGoals===undefined||!safeInteger(cfg.settleTicksPerWave)||cfg.settleTicksPerWave<1||cfg.settleTicksPerWave>24))
     error('Match settlement requires 1–24 ticks per wave and limited moves');
+  if(cfg.traySettleTicks!==undefined&&(mode!=='tray'||cfg.tilePointer===undefined||cfg.trayTools===undefined||!safeInteger(cfg.traySettleTicks)||cfg.traySettleTicks<1||cfg.traySettleTicks>24))
+    error('Tray settlement requires a raw pointer, a card identity ledger and 1–24 ticks');
   if(cfg.matchTools!==undefined){
     const tools=cfg.matchTools;
     if(mode!=='match'||cfg.specialBlocks!==true||!isRecord(tools)||Object.keys(tools).length!==4||
@@ -271,6 +273,7 @@ export function simulatePuzzle(ctx:ModuleContext,mode:PuzzleMode):ModuleResult{
   let undid=false;
   const invalid=(reason:string)=>events.push({type:'puzzle.invalid',payload:{reason}});
   const settleTicks=Number(cfg.settleTicksPerWave??0);
+  const traySettleTicks=Number(cfg.traySettleTicks??0);
   const matchActions=new Set(settleTicks?[...(cfg.selectActions as string[]),...Object.values(matchTools??{})]:[]);
   let busyReported=false;
   const transaction=(entry?:JsonRecord):JsonRecord=>cfg.journalActions===true&&entry?{transaction:entry}:{};
@@ -314,8 +317,15 @@ export function simulatePuzzle(ctx:ModuleContext,mode:PuzzleMode):ModuleResult{
   };
   const placeTray=(tile:number,cardId:number,grouped:boolean,entry:JsonRecord)=>{
     const ledger=tools?p.trayTools!:undefined,last=grouped?p.tray.lastIndexOf(tile):-1,at=last<0?p.tray.length:last+1;
+    const previousIds=traySettleTicks&&ledger?[...ledger.trayIds]:[];
     p.tray.splice(at,0,tile);ledger?.trayIds.splice(at,0,cardId);p.moves++;
     const matches=p.tray.reduce<number[]>((indices,face,i)=>{if(face===tile)indices.push(i);return indices;},[]);
+    if(traySettleTicks){
+      p.settleUntilTick=ctx.tickIndex+1+traySettleTicks;
+      events.push({type:'puzzle.tray-settling',payload:{cardId,reserveSlot:typeof entry.action==='string'?tools!.returnActions.indexOf(entry.action):-1,slot:at,ticks:traySettleTicks,
+        faces:[...p.tray],ids:[...ledger!.trayIds],previousIds,
+        clearedSlots:matches.length>=length?matches.slice(0,length):[]}});
+    }
     if(matches.length>=length){
       const matched=new Set(matches.slice(0,length));
       if(ledger){
@@ -344,6 +354,11 @@ export function simulatePuzzle(ctx:ModuleContext,mode:PuzzleMode):ModuleResult{
   if(cfg.deadboardShuffle===true&&ctx.tickIndex===0)recoverDeadboard();
   for(const input of ctx.inputs){
     if(input.type!=='input.action'||input.edge!=='press')continue;
+    if(traySettleTicks&&ctx.tickIndex<p.settleUntilTick!){
+      delete p.tilePress;
+      if(!busyReported){invalid('resolving');busyReported=true;}
+      continue;
+    }
     if(settleTicks&&matchActions.has(input.action!)){
       const gesture=input.payload.value;
       if(ctx.tickIndex<p.settleUntilTick!||
@@ -475,14 +490,25 @@ export function simulatePuzzle(ctx:ModuleContext,mode:PuzzleMode):ModuleResult{
       else if(combo)matches=[...combo.consumed,...combo.footprint];
       else if(forced.size)matches=[source,index];
       if(!matches.length&&(tool!=='forceSwap'||p.board[source]===p.board[index]&&p.specials?.[source]===p.specials?.[index])){invalid('no-match');continue;}
+      const motionIds=settleTicks?p.pieceIds??p.board.map((face,cell)=>face?cell:-1):undefined;
+      let nextMotionId=p.board.length;
+      const motionFrame=():JsonRecord=>{
+        frame(p,cfg,mode);
+        return {faces:p.display.map((face,cell)=>p.board[cell]||p.boxes?.[cell]?face:-1),
+          ids:(p.pieceIds??motionIds!).map((id,cell)=>p.board[cell]?id:-1)};
+      };
+      const beforeSwap=motionIds?motionFrame():undefined;
+      if(motionIds&&!p.pieceIds&&!hammer)[motionIds[source],motionIds[index]]=[motionIds[index]!,motionIds[source]!];
       checkpoint();p.board=next;const colors=Math.max(3,...(cfg.specialBlocks===true?next.filter(face=>face<colorClearFace):next));let cascades=0;
       if(cfg.specialBlocks===true){p.specials=specials!;p.pieceIds=ids!;}
+      if(beforeSwap)events.push({type:'puzzle.swap-motion',payload:{before:beforeSwap,after:motionFrame()}});
       if(combo)events.push({type:'puzzle.special-combined',payload:{
         kind:combo.kind,cell:index,pieceIds:combo.consumed.map(cell=>p.pieceIds![cell]!),footprint:combo.footprint,
         convertedIds:combo.converted.map(cell=>p.pieceIds![cell]!)
       }});
       while(matches.length){if(cascades++>=16)fail('A2G_E_BUDGET_EXCEEDED','Puzzle cascade exceeds 16 waves');
         if(settleTicks)events.push({type:'puzzle.resolve-wave',payload:{wave:cascades,cells:[...new Set(matches)].sort((a,b)=>a-b)}});
+        const beforeClear=motionIds?motionFrame():undefined;
         if(cfg.specialBlocks===true){
           const direct=(hammer||combo||forced.size)&&cascades===1;
           const newPieces=direct?[]:planSpecials(runs,p.specials!,cascades===1?[index,source]:[]);
@@ -509,7 +535,9 @@ export function simulatePuzzle(ctx:ModuleContext,mode:PuzzleMode):ModuleResult{
         for(const cell of matches){
           if(colorGoals){const goal=colorGoals.findIndex(g=>g.color===p.board[cell]);if(goal>=0)p.goalRemaining![goal]=Math.max(0,p.goalRemaining![goal]!-1);}
           p.board[cell]=0;
+          if(motionIds&&!p.pieceIds)motionIds[cell]=-1;
         }
+        const afterClear=motionIds?motionFrame():undefined;
         p.score+=matches.length*(colorGoals?10:1);
         if(outletLayout){
           for(const path of outletLayout.paths){
@@ -525,9 +553,20 @@ export function simulatePuzzle(ctx:ModuleContext,mode:PuzzleMode):ModuleResult{
           if(cfg.specialBlocks===true){
             dropSpecialColumn(p.board,p.specials!,p.pieceIds!,p.boxes??[],width,height,x,()=>({face:ctx.rng.randomInt(1,colors),id:p.nextPieceId!++}));
           }else{
-            const column=Array.from({length:height},(_,y)=>p.board[y*width+x]!).filter(Boolean);while(column.length<height)column.unshift(ctx.rng.randomInt(1,colors));for(let y=0;y<height;y++)p.board[y*width+x]=column[y]!;
+            const column=Array.from({length:height},(_,y)=>y*width+x).filter(cell=>p.board[cell]);
+            const faces=column.map(cell=>p.board[cell]!);
+            const pieceIds=motionIds&&column.map(cell=>motionIds![cell]!);
+            while(faces.length<height){
+              faces.unshift(ctx.rng.randomInt(1,colors));
+              pieceIds?.unshift(nextMotionId++);
+            }
+            for(let y=0;y<height;y++){
+              p.board[y*width+x]=faces[y]!;
+              if(motionIds)motionIds[y*width+x]=pieceIds![y]!;
+            }
           }
         }
+        if(beforeClear)events.push({type:'puzzle.wave-motion',payload:{wave:cascades,before:beforeClear,cleared:afterClear!,after:motionFrame()}});
         if(cfg.specialBlocks===true){runs=specialRuns(p.board,width,height);matches=[...new Set(runs.flatMap(r=>r.cells))];}
         else matches=findMatches(p.board,width,height,length);
       }
@@ -582,6 +621,11 @@ export function validatePuzzleDefinition(def:GameDefinition,registry:CapabilityR
         (component.config.specialBlocks===true?specialRuns(p.board,width,height):findMatches(p.board,width,height,Number(component.config.matchLength??3))).length)error('Color-goal swaps require a stable initial board and fresh counters');
       if(layout&&(p.collectionRemaining!==layout.targetCount||p.board.filter(face=>face===collectibleFace).length<layout.targetCount||
         layout.outlets.some(cell=>p.board[cell]===collectibleFace)))error('Outlet goals require collectible pieces above declared exits');
+      if(component.config.deadboardShuffle!==true&&!hasLegalSwap(p.board,width,height,Number(component.config.matchLength??3),p.specials)){
+        fail('A2G_E_CAP_CONFIG','Color-goal swaps require a legal opening swap or startup recovery',{
+          capabilityId:component.capability.id,jsonPointer:'/state/'+String(component.config.statePath).slice(1)+'/initial/board'
+        });
+      }
     }
     if(isRecord(component.config.obstacleGoals)){
       const goals=component.config.obstacleGoals,counts=[Number(goals.ice),Number(goals.boxes)];

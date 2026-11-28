@@ -1,19 +1,46 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {HeadlessRuntime,replayNormalizedInputTrace,rotatePolyomino,clearLines,connectedCells,findMatches} from '../dist/index.js';
+import {HeadlessRuntime,projectPresentation,replayNormalizedInputTrace,rotatePolyomino,clearLines,connectedCells,findMatches} from '../dist/index.js';
 import {makeRegistry,readJson,spec} from '../scripts/registry.mjs';
 import {solveButtons} from '../scripts/agent-solver.mjs';
 import {scoreStars,starThresholds} from '../player/score-record.mjs';
 import {createPuzzleSave} from '../player/tray-save.mjs';
+import {createPuzzlePresentation} from '../player/puzzle-motion.mjs';
 import {collectibleFace,dropSpecialColumn,dropSpecialPath,planSpecialCombo,planSpecials,resolveSpecialHits,specialRuns} from '../dist/modules/match-specials.js';
 const game=name=>readJson(`${spec}/games/puzzle-${name}.game.json`);
 const runtime=definition=>{const r=new HeadlessRuntime(definition,makeRegistry());r.start();return r;};
 const act=(r,action)=>{r.injectAction({action,phase:'press'});r.injectAction({action,phase:'release'});r.step(1);};
+test('settlement animates a stable piece identity and keeps the final result in reduced motion',()=>{
+ const registry=makeRegistry();
+ for(const [dir,gameFile,traceFile,limit,tag] of [
+  ['pattern-harbor','resume.game.json','resume-win-trace.json',2,'tray'],
+  ['tideglass-match','m01.game.json','m01-win-trace.json',3,'board'],
+ ]){
+  const root=`games/business-complete/${dir}/`,game=readJson(root+gameFile),trace=readJson(root+traceFile);
+  trace.session.gameRevision=game.revision;trace.events=trace.events.slice(0,limit);
+  const r=new HeadlessRuntime(game,registry);
+  try{
+   replayNormalizedInputTrace(r,trace);
+   const observation=r.observe(),frame=projectPresentation(game,observation);
+   const projector=createPuzzlePresentation();
+   const first=projector.project(game,observation,frame,{now:0});
+   const advanced=dir==='pattern-harbor'?{...observation,tickIndex:observation.tickIndex+1}:observation;
+   const later=projector.project(game,advanced,frame,{now:16});
+   assert.ok(first.settling&&later.settling);
+   const commands=result=>result.frame.commands.filter(command=>command.id.startsWith(tag+':piece:'));
+   assert.ok(commands(first).length>0);
+   assert.notDeepEqual(commands(first).map(command=>command.at),commands(later).map(command=>command.at));
+   assert.deepEqual(projector.project(game,observation,frame,{reduced:true}),{frame,settling:false});
+   assert.equal(r.observe().exactHash,observation.exactHash);
+  }finally{r.dispose();}
+ }
+});
 test('puzzle version changes keep the previous journal and wait for an explicit restart',()=>{
  const registry=makeRegistry();
  for(const [folder,gameFile,traceFile,events] of [
-  ['pattern-harbor','resume.game.json','challenge-win-trace.json',2],
+  ['pattern-harbor','resume.game.json','resume-win-trace.json',2],
   ['tideglass-match','m12.game.json','m12-win-trace.json',3],
+  ['tideglass-match','m13.game.json','m13-win-trace.json',3],
  ]){
   const dir=`games/business-complete/${folder}/`;
   const game=readJson(dir+gameFile),trace=readJson(dir+traceFile);
@@ -55,6 +82,11 @@ test('dead board shuffle preserves pieces and ends an impossible board after 64 
  const available=read('m01'),p=available.state.puzzle.initial;
  available.scenes[0].entities[0].components[0].config.deadboardShuffle=true;
  p.board=Array.from({length:25},(_,cell)=>(cell%5+Math.floor(cell/5))%5+1);p.display=[...p.board];
+ const noRecovery=structuredClone(available);
+ noRecovery.scenes[0].entities[0].components[0].config.deadboardShuffle=false;
+ assert.throws(()=>new HeadlessRuntime(noRecovery,makeRegistry()),{
+  code:'A2G_E_CAP_CONFIG',info:{capabilityId:'a2game.puzzle.swap',jsonPointer:'/state/puzzle/initial/board'},
+ });
  const first=runtime(available),again=runtime(available);
  try{
   first.step(1);again.step(1);
@@ -207,6 +239,12 @@ test('SHEEP-05 a full unmatched tray rejects input and restores the published in
  const r=runtime(definition);
  try{
   const initial=r.observe(),rng=r.snapshot().rng;
+  const gesture=failure.steps.filter(step=>step.op==='injectRaw').slice(0,2).map(step=>step.raw);
+  for(const raw of [...gesture,...gesture])r.injectRaw(raw);
+  r.step(1);
+  assert.equal(r.observe().state.puzzle.moves,1);
+  assert.ok(r.observe().events.some(event=>event.type==='puzzle.invalid'&&event.payload.reason==='resolving'));
+  r.restart();
   for(const step of failure.steps.slice(1)){
    if(step.op==='assert')break;
    if(step.op==='injectRaw')r.injectRaw(step.raw);

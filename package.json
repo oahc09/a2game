@@ -11,6 +11,7 @@
     "build": "tsc -p tsconfig.json",
     "test": "npm run build && node --test --test-concurrency=1 test/*.test.mjs",
     "conformance": "npm run build && node scripts/run-conformance.mjs",
+    "conformance:business": "npm run build && node scripts/run-conformance.mjs --business",
     "spec:validate": "node scripts/run-python.mjs specs/v0.1/tools/validate_specs.py",
     "schema:full": "node scripts/run-python.mjs scripts/preflight.py",
     "catalog:build": "npm run build && npm run schema:full && node scripts/create-validated-catalog.mjs && node scripts/update-capability-index.mjs",

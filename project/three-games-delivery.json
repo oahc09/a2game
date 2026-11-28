@@ -1,0 +1,16 @@
+{
+  "skylinePatrol": {
+    "input": "games/business-complete/skyline-patrol/muzzle.game.json",
+    "shortTrace": "muzzle-score-trace.json",
+    "longTrace": "muzzle-long-score-trace.json"
+  },
+  "patternHarbor": {
+    "input": "games/business-complete/pattern-harbor/collection.json"
+  },
+  "tideglassMatch": {
+    "input": "games/business-complete/tideglass-match/collection.json"
+  },
+  "tideglassCombos": {
+    "input": "games/business-complete/tideglass-match/combos/collection.json"
+  }
+}

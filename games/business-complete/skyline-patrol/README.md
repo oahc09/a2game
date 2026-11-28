@@ -28,6 +28,6 @@ BIZ-01 的首个可玩版本。拖动飞机避开敌机，飞机自动射击。�
 
 第五版使用 [delivery.game.json](delivery.game.json)，以原创程序化机体、弹丸轨迹、补给图案、命中粒子和合成音效交付，无需外部图片、音频或 CDN。独立包按正常时钟通过双引擎的拖动、结算、重开、最高分与声音偏好刷新，以及销毁检查。双发拾取、暂停冻结和到期恢复单发也已通过双引擎浏览器实测。真实长局和设备验收待完成。
 
-使用 `node scripts/package-player-sdk.mjs games/business-complete/skyline-patrol/delivery.game.json` 生成独立目录，再通过静态 HTTP 打开其中的 `/player/index.html`。
+当前版本通过 `node scripts/package-player-sdk.mjs --business=skylinePatrol` 打包，再通过静态 HTTP 打开独立目录的 `/player/index.html`。历史第五版可显式指定 `delivery.game.json`。三款交付入口的业务规范回归使用 `npm run conformance:business`。
 
 [长局输入](long-score-trace.json)从正式初态跨越三段难度，在第 17,043 Tick 死亡，得分 14,900。正常时钟的验收入口为 `node scripts/skyline-patrol-endurance.mjs air` 和 `node scripts/skyline-patrol-endurance.mjs three`。两者重放相同的初始局序列，分别记录 30 分钟和 10 分钟的帧时间、对象峰值和重开前后资源诊断。

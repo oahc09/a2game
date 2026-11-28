@@ -204,7 +204,13 @@
                   "doubleShotOffset": 150,
                   "bombCapacity": 3,
                   "fallSpeed": 18,
-                  "halfSize": 160
+                  "halfSize": 160,
+                  "bombArea": {
+                    "minX": 0,
+                    "maxX": 10000,
+                    "minY": 1400,
+                    "maxY": 17400
+                  }
                 },
                 "constraints": [
                   {

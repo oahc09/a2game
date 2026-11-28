@@ -31,7 +31,19 @@ function unlockSavedSound(event){
 document.addEventListener('pointerdown',unlockSavedSound,{capture:true});
 document.addEventListener('keydown',unlockSavedSound,{capture:true});
 const backend=$('backend'),frame=$('game');
+let currentScreen='play';
+const setScreen=name=>{
+  currentScreen=name;
+  $('collectionHome').hidden=name!=='home';
+  $('collectionPlay').hidden=name==='home';
+  $('levelPicker').hidden=name==='home';
+};
+function showHome(){
+  loading=true;awaitingDocument=true;setScreen('home');
+  $('startCollection').focus();
+}
 function showFailure(error){
+  setScreen('play');
   loading=true;$('message').textContent='关卡未能加载';$('error').textContent=String(error?.message??error);$('reload').hidden=false;
   backend.disabled=true;for(const button of document.querySelectorAll('#levels button,[data-action],#undo,#retry,#pause,#next'))button.disabled=true;
   clearInterval(poll);
@@ -39,18 +51,34 @@ function showFailure(error){
 $('reload').onclick=()=>location.reload();
 backend.value=params.get('backend')==='three'?'three':'air';
 const api=()=>frame.contentWindow?.__a2game;
-const key=()=>`a2game.collection.${collection.id}.${collection.levels.map(l=>l.release).join('.')}`;
+const progressPrefix=()=>`a2game.collection.${collection.id}.`;
+const key=()=>progressPrefix()+collection.levels.map(l=>l.release).join('.');
 const validScore=score=>Number.isSafeInteger(score)&&score>=0;
 const recordAt=i=>completed[collection.levels[i].id];
 const isCompleted=i=>recordAt(i)===true||validScore(recordAt(i)?.bestScore);
 const isUnlocked=i=>!collection.progressive||i===0||isCompleted(i-1);
 function readProgress(){
-  const records=JSON.parse(localStorage.getItem(key())??'{}');
-  if(!records||Array.isArray(records)||typeof records!=='object')return {};
-  return Object.fromEntries(collection.levels.flatMap(({id})=>{
-    const record=records[id];
-    return record===true||validScore(record?.bestScore)?[[id,record]]:[];
-  }));
+  const prefix=progressPrefix(),current=key(),progress=Object.create(null);
+  const keys=[current];
+  for(let i=0;i<localStorage.length;i++){
+    const previous=localStorage.key(i);
+    if(previous!==current&&previous?.startsWith(prefix)&&
+       /^[0-9a-f]{64}(?:\.[0-9a-f]{64}){0,31}$/.test(previous.slice(prefix.length)))keys.push(previous);
+  }
+  for(const storageKey of keys){
+    let records;
+    try{records=JSON.parse(localStorage.getItem(storageKey)??'{}');}catch{continue;}
+    if(!records||Array.isArray(records)||typeof records!=='object')continue;
+    const releases=storageKey.slice(prefix.length).split('.');
+    for(const [index,{id,release}] of collection.levels.entries()){
+      if(releases[index]!==release||!Object.hasOwn(records,id))continue;
+      const record=records[id];
+      if(record===true&&!Object.hasOwn(progress,id))progress[id]=true;
+      else if(validScore(record?.bestScore)&&record.bestScore>(progress[id]?.bestScore??-1))
+        progress[id]={bestScore:record.bestScore};
+    }
+  }
+  return progress;
 }
 function puzzleState(current,state){
   if(stateRuntime!==current){
@@ -95,6 +123,16 @@ async function load(n){
 }
 function retry(){if(loading)return;frame.contentDocument.getElementById('restart').click();lastFlow='';audio.play('retry');}
 function togglePause(){if(loading)return;frame.contentDocument.getElementById('pause').click();}
+$('startCollection').onclick=()=>{setScreen('play');void load(index);};
+$('collectionBack').onclick=async()=>{
+  if(loading||currentScreen!=='play')return;
+  showHome();
+  $('startCollection').disabled=true;
+  flowObserver?.disconnect();
+  try{await api()?.dispose();frame.removeAttribute('src');}
+  catch(error){showFailure(error);}
+  finally{$('startCollection').disabled=false;}
+};
 document.querySelectorAll('[data-action]').forEach(b=>b.onclick=()=>action(b.dataset.action));
 $('undo').onclick=()=>{action('undo');audio.play('undo');};$('retry').onclick=retry;
 $('pause').onclick=togglePause;
@@ -105,7 +143,7 @@ sound.onclick=async()=>{
   else await audio.enable(false);
   showSound();
 };
-$('next').onclick=()=>load((index+1)%collection.levels.length);backend.onchange=()=>load(index);
+$('next').onclick=()=>load((index+1)%collection.levels.length);backend.onchange=()=>{if(currentScreen==='play')void load(index);};
 document.addEventListener('keydown',event=>{if(event.target instanceof HTMLSelectElement||event.repeat)return;const id={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',KeyZ:'undo'}[event.code];if(id){event.preventDefault();action(id);}if(event.code==='KeyR'){event.preventDefault();retry();}if(event.code==='KeyP'){event.preventDefault();togglePause();}});
 frame.addEventListener('load',()=>{
   awaitingDocument=false;
@@ -121,10 +159,12 @@ frame.addEventListener('load',()=>{
   recordWin();
 });
 const poll=setInterval(()=>{
-  if(awaitingDocument)return;
+  if(awaitingDocument||currentScreen==='home')return;
   const error=frame.contentDocument?.getElementById('error');if(error?.textContent){showFailure(error.textContent);return;}
   const current=api();if(!current)return;const observation=current.getState(),state=observation.state,status=observation.flow.status;
+  if(['won','lost'].includes(status)&&frame.contentDocument.getElementById('status').dataset.flowStatus!==status)return;
   const puzzle=puzzleState(current,state);
+  const resolving=observation.tickIndex<puzzle?.settleUntilTick;
   const actions=current.definition.inputs.actions.map(action=>action.id);
   if(collection.progressive&&actionRuntime!==current){
     actionRuntime=current;
@@ -134,7 +174,7 @@ const poll=setInterval(()=>{
     });
     $('levelActions').replaceChildren(...buttons);$('levelActions').hidden=!buttons.length;
   }
-  for(const button of $('levelActions').children)button.disabled=status!=='playing';
+  for(const button of $('levelActions').children)button.disabled=status!=='playing'||resolving;
   if(collection.progressive){
     const hud=$('levelHud');
     hud.textContent=frame.contentDocument?.getElementById('score')?.textContent??'';
@@ -146,7 +186,7 @@ const poll=setInterval(()=>{
   for(const button of directions)button.hidden=collection.progressive&&!actions.includes(button.dataset.action);
   document.querySelector('.pad').hidden=directions.every(button=>button.hidden);
   $('undo').hidden=collection.progressive&&!actions.includes('undo');
-  $('undo').disabled=status!=='playing'||!(state.history??puzzle?.history)?.length;
+  $('undo').disabled=status!=='playing'||resolving||!(state.history??puzzle?.history)?.length;
   $('pause').disabled=!['playing','paused'].includes(status);$('pause').textContent=status==='paused'?'继续 P':'暂停 P';
   $('retry').textContent=status==='ready'?'重新开始 R':'重试 R';
   backend.disabled=false;
@@ -163,10 +203,9 @@ const poll=setInterval(()=>{
   }else{
     const saveStatus=current.getSaveStatus();
     const toolHint=({hammer:'请点击要击打的棋子或箱体。',forceSwap:'请拖动两个相邻棋子。'})[puzzle?.toolMode];
-    const resolving=observation.tickIndex<puzzle?.settleUntilTick;
     const failed=status==='lost'&&collection.levels[index].baseScore&&validScore(puzzle?.score)?` 本局 0 星 · ${puzzle.score} 分`:'';
     $('message').textContent=status==='ready'&&saveStatus?saveStatus:status==='lost'?((deadboard?.recovered===false?'棋盘没有可用交换，无法重新排列，可以重试。':'本关未完成，可以重试。')+failed):
-      status==='paused'?'已暂停。准备好后点击继续。':resolving?'正在结算连锁，请稍候。':toolHint??(deadboard?.recovered?`棋盘已重新排列，步数与得分保持。 ${saveStatus}`:collection.progressive?saveStatus:'不赶时间，走错也可以撤销。');
+      status==='paused'?'已暂停。准备好后点击继续。':resolving?'正在结算，请稍候。':toolHint??(deadboard?.recovered?`棋盘已重新排列，步数与得分保持。 ${saveStatus}`:collection.progressive?saveStatus:'不赶时间，走错也可以撤销。');
     $('next').hidden=true;
   }
   for(const [i,button]of [...$('levels').children].entries())button.disabled=!isUnlocked(i);
@@ -195,7 +234,14 @@ try{
     frame.title='当前关卡';
   }
   try{completed=readProgress();}catch{}
-  collection.levels.forEach((level,i)=>{const button=document.createElement('button');button.append(document.createTextNode(`${i+1} · ${level.title}`),document.createElement('small'));button.onclick=()=>load(i);$('levels').append(button);});renderProgress();
+  collection.levels.forEach((level,i)=>{const button=document.createElement('button');button.append(document.createTextNode(`${i+1} · ${level.title}`),document.createElement('small'));button.onclick=()=>{if(matchMedia('(max-width:530px)').matches)$('levelPicker').open=false;void load(i);};$('levels').append(button);});renderProgress();
   const firstIncomplete=collection.levels.findIndex((_,i)=>!isCompleted(i));
-  await load(collection.progressive?(firstIncomplete<0?collection.levels.length-1:firstIncomplete):0);
+  index=collection.progressive?(firstIncomplete<0?collection.levels.length-1:firstIncomplete):0;
+  if(staticDelivery&&collection.progressive){
+    $('collectionBack').hidden=false;
+    $('tutorial').hidden=!collection.instructions;
+    $('tutorialText').textContent=collection.instructions??'';
+    if(matchMedia('(max-width:530px)').matches)$('levelPicker').open=false;
+    showHome();
+  }else await load(index);
 }catch(error){showFailure(`${error.message}。请检查本地服务日志后重试。`);}

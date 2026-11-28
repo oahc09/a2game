@@ -1,5 +1,6 @@
 * text=auto eol=lf
 reports/** -text
+project/g3-preparation-plan.json -text
 *.png binary
 *.zip binary
 *.wav binary

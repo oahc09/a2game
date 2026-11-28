@@ -4,6 +4,16 @@ R0 合入验证沿用现有完整 Schema 和超时约束。GamePlan 校验由实
 
 ## 三款完整游戏业务开发
 
+纹港叠牌第 5 版以 144 张、12 类、六层构成中央牌阵与四组侧边牌，新增 150 个跨堆遮挡关系，保留 144 步通关与七步失败见证。潮纹消消新增第十三关「深潮回响」，用十步完成双目标；通过胜负、失败重试和局中刷新恢复。现有玩家的前十二关成绩在扩关后保留。四个当前独立包通过双端离线桌面 8 条、完整性拒绝 4 条、窄屏模拟 6 条与旧进度升级 2 条。业务 Conformance 通过 19 套 34 例。[当前交付回执](output/three-games-delivery-1795869101441/receipt.json)
+
+完成情况评审修复已接入当前交付。云线巡航炸弹按声明的可视矩形判定。限步三消准入会拒绝不可恢复的死开局。叠牌按共享 Tick 锁定入槽结算，叠牌和三消的演出由稳定身份及阶段事件驱动，减少动画只影响表现。当前入口由 `project/three-games-delivery.json` 统一，`npm run conformance:business` 通过 18 套 32 例。第八版旧长局保留为历史回执，本次规则与宿主变更后的长局另验。
+
+历史 G3 准备计划已提供 Git 内的原始字节镜像，校验仍核对原证据锁。AI-03 已核对 15 份 GameSpec 摘要和 13 个由宿主工具调整的 `baseScore`，调整原因与差异可追溯。六项独立业务签收、历史完整指纹与真机仍待补齐。[AI-03 原稿及交付差异审计](output/ai03-score-alignment-audit-1795867041891.json)
+
+四个当前入口通过正常时钟离线桌面 8 条流程、篡改拒绝 4 条和 390px/DPR2 浏览器触控模拟 6 条。证据包在独立临时目录解出并复核了 1,202 个清单文件；新审计拒绝过期源码和包内字节变更。玩家主页和教学入口已接入，关卡节奏与美术仍需独立评审。[浏览器回执](output/three-games-delivery-1795867623354/receipt.json) · [证据包摘要](output/three-games-review-evidence-1795867826959.index.json)
+
+云线巡航当前构建已通过双方各 60 秒正常时钟冒烟，分别完成 3,651 与 3,607 个活动 Tick。完整 10/30 分钟长局仍待刷新。[Three.js](output/skyline-patrol-endurance-three-1795867868756/receipt.json) · [CocosAirJS](output/skyline-patrol-endurance-air-1795867967417/receipt.json)
+
 云线巡航第八版在低负载宿主顺序通过双引擎正常时钟长局。Three.js 完成 36,030 个活动 Tick，CocosAirJS 完成 108,009 个，两端最差窗口 p95、p99 均约 16.8 ms，峰值均为 80 个对象，12 个共有终局一致。SHT-16、SHT-17 的设备条件继续待验。[双端审计](output/skyline-patrol-revision8-endurance-retry-1795852297288/summary.json)
 
 COM-11 已补三款游戏的官方资料与当前版本规则对照，74 条业务用例均有关联证据。当前签收 12 条、部分取证 48 条、待真机 14 条。经典版本的可操作构建或可逐帧核对的历史录像仍待锁定，参考一致性保留 PENDING。[规则对照](docs/three-games-acceptance-evidence.md#com-11-参考版本与规则对照)

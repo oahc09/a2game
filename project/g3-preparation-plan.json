@@ -1,0 +1,1893 @@
+{
+  "format": "a2game-g3-plan",
+  "version": 1,
+  "plannedGames": 32,
+  "plannedHybrids": 5,
+  "variantRound": 1,
+  "G3": "NOT_RUN",
+  "tasks": [
+    {
+      "id": "G01",
+      "title": "推箱子",
+      "prompt": "独立设计 G01「推箱子」的新规则/关卡变体。\n必需玩法：推箱、全部目标、非法推动原子不变、可撤销与重新解题。\n本次变化：设计一个需要先将箱子推离目标、腾出通道再全部归位的新布局；错误推向死角不能获胜。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.grid\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.push\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.goal\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.swipe\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.keyboard.button\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "65cfe91e4fe4760cd904fdbfcca91b42639438be72bfc348c8030b73b155cb08",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.grid",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.push",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.goal",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.swipe",
+              "version": "0.1.0"
+            },
+            {
+              "id": "a2game.input.keyboard.button",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "13877422a2c6400b92957e6dad29c6de91d3b1da8c5ddce2d0f502a313b0cb49",
+        "authoredVariantSha256": "8dfbe2f8aebc2948b84375ffaa458a5dc7f562f76df6a965952155c57dc77683"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G02",
+      "title": "2048",
+      "prompt": "独立设计 G02「2048」的新规则/关卡变体。\n必需玩法：单次合并、种子补位、无效移动不消耗随机、撤销恢复随机与无路失败。\n本次变化：从两块低值数字开始，使用不同的固定种子完成 2048；展示无效滑动和撤销对随机补位的影响。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.slide\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.merge\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rng\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.swipe\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.keyboard.button\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "330724171db9ab855278354cc2313773745727dbf3c15cc1a0574b0ae3c219a8",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.slide",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.merge",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rng",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.swipe",
+              "version": "0.1.0"
+            },
+            {
+              "id": "a2game.input.keyboard.button",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "5efeb4e2686353bb03dd82fc4f1b95c64320828f6142261c7ad70c67ceff56e7",
+        "authoredVariantSha256": "2ddde15d19ada26cb74b0d7a8ce7fe77f0b1f659caf7cf52ffa2d4dda82b0022"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G03",
+      "title": "三消",
+      "prompt": "独立设计 G03「三消」的新规则/关卡变体。\n必需玩法：相邻交换、无匹配回滚、连锁、重力补位与目标分数。\n本次变化：设计包含先交换准备、再产生连锁的棋盘；只完成第一轮消除不能达到目标。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.swap\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.match-n\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.cascade\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.drag\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "2c04b2d3634f71975f38ab545abf00e7d6f010940863f3ad1dfb64a177892104",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.swap",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.match-n",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.cascade",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.drag",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "5b5f3245e2477ee06c94666379a3c7851aa53345be9eca8be96e14eea060486d",
+        "authoredVariantSha256": "c161ec979a108685845711e6db3fd2f77fe386d16f17e8bb40fdbf99fe3cbeed"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G04",
+      "title": "堆叠三消",
+      "prompt": "独立设计 G04「堆叠三消」的新规则/关卡变体。\n必需玩法：覆盖牌禁选、托盘容量、三张先消后判满与清空目标。\n本次变化：设计两层遮挡及不同托盘选择顺序，让一种顺序清空、另一种顺序因满槽失败。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.layered-stack\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.tray\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.match-n\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.tap\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "876cc455d590c18a6bdaf5789ef311c01f8ed67f63d030754d873aedda46cd38",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.layered-stack",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.tray",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.match-n",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.tap",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "a15a3022d953ae572ed2407372e6f6a032862bbd9eededf5e792ae4936e4151c",
+        "authoredVariantSha256": "76615dbde549b8f1fbe1981829464b3b458a3765010e179bcffe8b4ac68563e4"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G05",
+      "title": "麻将叠牌配对",
+      "prompt": "独立设计 G05「麻将叠牌配对」的新规则/关卡变体。\n必需玩法：上层遮挡、双侧封闭、配对次序与撤销恢复遮挡。\n本次变化：设计必须先解开左右侧封闭再配对的叠牌布局；撤销后重新产生同样遮挡。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.occlusion\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.pair-match\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.tap\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "874328f80906fa6afa5c34e7569f5be6d24bcf67bc013e3cb94f01ff09c140ec",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.occlusion",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.pair-match",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.tap",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "91c0a1cf3a057443535c26457714382019d9d48ad3cb1137ced6ad6d537cc05a",
+        "authoredVariantSha256": "f2a50a5feea45840c4cbeb707a5f2f1dfcc01e19fed664ad0701d52ccc6d92da"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G06",
+      "title": "箭头迷宫消除",
+      "prompt": "独立设计 G06「箭头迷宫消除」的新规则/关卡变体。\n必需玩法：四方向射线阻挡、移除次序、空格和边界处理。\n本次变化：设计四方向箭头相互阻挡的新棋盘；必须移除至少两条不同方向的阻挡链。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.direction\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.occupancy\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.goal\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.tap\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "03e41c8eaf0143df0a16d7ce745ae8706b6fff42a29db19cbc1a978e8fbc726e",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.direction",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.occupancy",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.goal",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.tap",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "bad0666f4fc00a3de820503a6b59032b7ed6d2d9ab61892f2594d32598705bd2",
+        "authoredVariantSha256": "a75afba91bfa338019fd0563c6ad54570a841edee550d60990695e8684ad7901"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G07",
+      "title": "翻牌配对",
+      "prompt": "独立设计 G07「翻牌配对」的新规则/关卡变体。\n必需玩法：配对移除、错配延迟翻回、快速第三点禁选与计时。\n本次变化：更换配对排列和错配延迟，要求至少三对；等待翻回后可以重新配对，快速第三次点击无效。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.reveal\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.pair-match\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.timer\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.tap\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "5063e2d8bc6920f4c9652a3c19e213d8040f2f20b80c16480a0f4e16537273ed",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.reveal",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.pair-match",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.timer",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.tap",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "834e488275f897d479e7746c6fc3af7e7b878beacf5aa810795a5319434eded5",
+        "authoredVariantSha256": "17644f94816a8bfd89436a157ea19a71aed2eccd9df59ca829b92cc4320a9537"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G08",
+      "title": "Block Puzzle",
+      "prompt": "独立设计 G08「Block Puzzle」的新规则/关卡变体。\n必需玩法：多格原子放置、旋转、越界拒绝及同时行列消除。\n本次变化：设计一次放置同时消一行和一列的布局；未旋转的同一块越界或重叠时整体拒绝。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.polyomino\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.placement\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.line-clear\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.drag\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "c5b2b8632a82f0d10a043e96aebdb5a5737dfe1f674be6beae5b04a316a12ab1",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.polyomino",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.placement",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.line-clear",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.drag",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "7139515da956cdb1cb8b467e04e29d71c980d22ac71e3bfe97e6471bb8558262",
+        "authoredVariantSha256": "6df774c76bffd55c8713646eefbfa7882fb41a58feae7f28f05f47fa82bbe6e9"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G09",
+      "title": "俄罗斯方块",
+      "prompt": "独立设计 G09「俄罗斯方块」的新规则/关卡变体。\n必需玩法：旋转碰撞、移动边界、重力锁定、消行与顶出失败。\n本次变化：设计不同固定方块序列，必须使用横移和旋转才可消除目标行；错误堆放触发真实顶出。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.polyomino\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.rotate-piece\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.line-clear\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.tap\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.keyboard.button\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "48c2b3812b82aaa75de40a7348e9937aa37d26dfdef21fd6550531e57c792302",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.polyomino",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.rotate-piece",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.line-clear",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.tap",
+              "version": "0.1.0"
+            },
+            {
+              "id": "a2game.input.keyboard.button",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "fb1c5a34a614ec6285a4dca6411fe8b604fe1b1ccc9ed34dc9834ec4495886f4",
+        "authoredVariantSha256": "be41fc392313e815ebda2caa916c86c0f9e2b45d97eecc5c5b058aee98e5f689"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G10",
+      "title": "找物整理",
+      "prompt": "独立设计 G10「找物整理」的新规则/关卡变体。\n必需玩法：命中选择、物品与目标匹配、错放原子拒绝、归位完成。\n本次变化：设计至少三种不同形状或颜色的物品归位，目标排列不同；拖到错误目标不能改变归位数量。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.select\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.placement\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.goal\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.drag\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "fea3c1b466f17d982ba7bb73858b7d6bea89e0b6102e638da7d6948abbf03108",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.select",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.placement",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.goal",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.drag",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "b46781d231dfa12afd5bd82882eca773ba2c6201b82b7ba7df0c16e200ffadcb",
+        "authoredVariantSha256": "c5e4fffb8b4f7daec43ed7cb5bd3af7c281cb3acfcaa745d9477c39b1453e93e"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G11",
+      "title": "跳一跳",
+      "prompt": "独立设计 G11「跳一跳」的新规则/关卡变体。\n必需玩法：按压时长决定跳跃、落地/坠落、连续平台与连击。\n本次变化：设计不同距离的连续平台，至少两次按压时长不同的跳跃；正确落地形成连击，过短跳跃坠落。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.charge\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.jump\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.landing\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.long-press\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "c830b39390423c35131b4c79920fcb9cec9c99745479eaa688fd70f467943b40",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.charge",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.jump",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.landing",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.long-press",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "eb1473447fc2727815cf70218ff3d3b6c95cd3823b2b6cb457c319a4d6fc07bd",
+        "authoredVariantSha256": "b7ab281949d496c4fd91fb5d92f95751148b1a68b23b08e2723a9ab046bbd20f"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G12",
+      "title": "Flappy",
+      "prompt": "独立设计 G12「Flappy」的新规则/关卡变体。\n必需玩法：拍翼/重力、门触发只计一次、障碍碰撞和坠落失败。\n本次变化：设计高低交错的新门柱序列，正确节奏通过至少三道门；漏一次拍翼应碰撞或坠落。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.velocity\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.trigger-zone\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.score\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.tap\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "eb3c8d0fc76af1bc39ed2f09be15a13d4ad8ccbcd4fcf76eb42f4bf5c36148f9",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.velocity",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.trigger-zone",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.score",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.tap",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "5923bb22ffbecdb99f3824d141036504423c2aec6d3f232251d0a7b221c18823",
+        "authoredVariantSha256": "3ac223cffcf3ece1088c569c16e731afbeeaef000236f734c50d642add288978"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G13",
+      "title": "换道跑酷",
+      "prompt": "独立设计 G13「换道跑酷」的新规则/关卡变体。\n必需玩法：有限换道、滚动障碍、波次、检查点与暂停恢复。\n本次变化：设计三个车道的新障碍排列，要求左右都换道并按顺序到达检查点；留在起始车道失败。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.lane-move\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.auto-scroll\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.spawner\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.swipe\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "5302c0dba73e26a10ea88acd55eb721f6a2494870d7a4867e7616558625ef30c",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.lane-move",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.auto-scroll",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.spawner",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.swipe",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "faeacb2dac7db944d0d1b1a256fff71e5e189ec6268e4ab89a757ceb97d1b324",
+        "authoredVariantSha256": "3221039de9da7794ecb6653d4eaaf68deb0cf8b765846d27a76e8034baad5f9a"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G14",
+      "title": "打砖块",
+      "prompt": "独立设计 G14「打砖块」的新规则/关卡变体。\n必需玩法：移动挡板、反弹、砖块生命、漏球与关卡推进。\n本次变化：设计包含不同生命砖块的新排列，移动挡板救球后才能通关；不接球会漏球失败。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.collider\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.bounce\",\"version\":\"0.1.0\"},{\"id\":\"a2game.combat.health\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.drag\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "7d7d1fbce0a08ea2bb30ee3eff315bfc5adf3a07dcbd483d2a5c683c3e81a011",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.collider",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.bounce",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.combat.health",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.drag",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "d91ace1c8e2e06318dc05ab5c6b2e9c52e5de2accc4106df1376131dc822475b",
+        "authoredVariantSha256": "c8beab9f6e69fcdbe611fac8075ed2bdd02d6941ae77c0f6a518290fbd39b644"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G15",
+      "title": "弹球",
+      "prompt": "独立设计 G15「弹球」的新规则/关卡变体。\n必需玩法：三维球体/边界反弹、有序触发及能量/生命周期。\n本次变化：设计新的三维触发器位置和顺序，球体至少经历一次边界反弹；乱序命中不能提前获胜。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.rigid-body\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.constraint\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.trigger-zone\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.tap\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "6c021762961766e427a15b7481c5b9e7a820b6159369fd5f8d3adda926724fd8",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.rigid-body",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.constraint",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.trigger-zone",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.tap",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "d5338ac0f310f2d096d3558ce42ed85e068f734ebfa9b4669a6def43590feda5",
+        "authoredVariantSha256": "479a05b9f6b798e88d21185fdc8a92131231a59e8670210e1c6cc3778af7093e"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G16",
+      "title": "物理合成",
+      "prompt": "独立设计 G16「物理合成」的新规则/关卡变体。\n必需玩法：放置同值体、接触合成一次、实体替换及溢出失败。\n本次变化：设计需要两次同值接触合成的新初态；重复接触不能重复计分，向边界外堆放溢出失败。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.rigid-body\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.contact\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.merge\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.drag\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "27b478073cdafd88973b686dce040fdf6a14e0259ea9b94b3d70e022fe487b9e",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.rigid-body",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.contact",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.merge",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.drag",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "9baada2cfee8f19c3136da00a74587c936b25bb45d8fb7cf22a3447bf4c66d05",
+        "authoredVariantSha256": "3d7f10f699875b925e67d83883b848d8c1f09e3d9ea2b2f86f5b2b77414fdfd5"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G17",
+      "title": "纵版飞机",
+      "prompt": "独立设计 G17「纵版飞机」的新规则/关卡变体。\n必需玩法：独立移动、弹丸发射节奏、波次、敌我伤害和弹丸回收。\n本次变化：设计横向错开的两波敌机，玩家必须移动并发射才能击败；不躲避应受到敌方伤害。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.combat.weapon\",\"version\":\"0.1.0\"},{\"id\":\"a2game.combat.projectile\",\"version\":\"0.1.0\"},{\"id\":\"a2game.combat.wave\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.drag\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.keyboard.button\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "e42affedbbed648c7009781bf55890a0c2b767e892ba71b2c88dd35092ef096f",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.combat.weapon",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.combat.projectile",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.combat.wave",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.drag",
+              "version": "0.1.0"
+            },
+            {
+              "id": "a2game.input.keyboard.button",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "eaa787494618d65b4754c53fff27a26a11798fd299c0d937911475a57f887db8",
+        "authoredVariantSha256": "5d9a141d0bef1c0c89b0606a62d24d9be37166ec036ef445246778b24a706bad"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G18",
+      "title": "俯视射击",
+      "prompt": "独立设计 G18「俯视射击」的新规则/关卡变体。\n必需玩法：二维移动与瞄准分离、射线遮挡、冷却及生命/伤害。\n本次变化：设计新的墙体与敌人位置，必须先绕开遮挡再瞄准射击；隔墙射击无伤害且冷却生效。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.combat.aim\",\"version\":\"0.1.0\"},{\"id\":\"a2game.combat.health\",\"version\":\"0.1.0\"},{\"id\":\"a2game.combat.damage\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.drag\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.keyboard.button\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "3cdc3071de87941e61b74c1bb1c3710097ccbeb806327186b774cd87c624cf28",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.combat.aim",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.combat.health",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.combat.damage",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.drag",
+              "version": "0.1.0"
+            },
+            {
+              "id": "a2game.input.keyboard.button",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "fb511f48a03d4eaaa40235909cec2e97badb7308766ddfe96d64ca0179835f24",
+        "authoredVariantSha256": "4a04165eb960014404ee1dee8c54f6e679c6750125991c6af9eff7829fd6e905"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G19",
+      "title": "僵尸生存",
+      "prompt": "独立设计 G19「僵尸生存」的新规则/关卡变体。\n必需玩法：自动索敌稳定顺序、敌群追踪、升级与技能/生存。\n本次变化：设计不同来向的敌群及新升级成本，必须合理移动和使用技能才能生存；无操作不能通关。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.combat.auto-target\",\"version\":\"0.1.0\"},{\"id\":\"a2game.combat.horde\",\"version\":\"0.1.0\"},{\"id\":\"a2game.strategy.upgrade\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.drag\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "120481c8e7f41cdd3b9ce239471cb895f71b45707cdf20f0474b00c3468ed938",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.combat.auto-target",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.combat.horde",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.strategy.upgrade",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.drag",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "f0834f4f1cbc37853709cf80d5dfe57a2ab6085561226041f89b21115fd10b35",
+        "authoredVariantSha256": "4f558626feac1a78fe5c63b534843577bb0289b523f33354d418790403161fcf"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G20",
+      "title": "泡泡龙弹射",
+      "prompt": "独立设计 G20「泡泡龙弹射」的新规则/关卡变体。\n必需玩法：瞄准、反弹、吸附、连接消除与失去支撑坠落。\n本次变化：设计必须借侧墙反弹才能触发消除的颜色布局，并让上层消除后失去支撑的泡泡坠落。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.combat.aim\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.bounce\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.connected-match\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.drag\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "3ef1ad4716e14653975d5b73589dea8cc30b91ac0e3f0df75753df214b9af96d",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.combat.aim",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.bounce",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.connected-match",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.drag",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "db0fd9e6eb5c168cb0e1b887027ed7dc9d76ff8ec1526df559bf5e6b6d5752fa",
+        "authoredVariantSha256": "7d489bbbb521bf748770febdfff328e66f6a3bdda11cb0e60a4f83ef832315e4"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G21",
+      "title": "塔防",
+      "prompt": "独立设计 G21「塔防」的新规则/关卡变体。\n必需玩法：建塔/路径/范围/冷却、多波敌人、奖励及漏怪失败。\n本次变化：设计新路径、建塔位置和多波敌人，首波收入用于后续升级；只建一次不升级应漏怪失败。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.placement\",\"version\":\"0.1.0\"},{\"id\":\"a2game.strategy.path-follow\",\"version\":\"0.1.0\"},{\"id\":\"a2game.combat.weapon\",\"version\":\"0.1.0\"},{\"id\":\"a2game.combat.wave\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.tap\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "97cdadd36a5c927321593fd08af07d01ba2a67c67c7553f99b3033f740c2311b",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.placement",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.strategy.path-follow",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.combat.weapon",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.combat.wave",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.tap",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "12c0d25c08c02549aceacd1a9bc919cbbafdbc02abba8e67562e60c94cc3a109",
+        "authoredVariantSha256": "7b0b815e67212c19360f5139c4e60573485c42fcd6ebd7fa86349f6c44180d90"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G22",
+      "title": "农场",
+      "prompt": "独立设计 G22「农场」的新规则/关卡变体。\n必需玩法：播种成本、成熟计时、收获去重、重复生产与存档恢复。\n本次变化：设计不同播种成本与成熟时间的三轮生产目标；提前及重复收获均无收益，存档恢复进度一致。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.strategy.production\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.timer\",\"version\":\"0.1.0\"},{\"id\":\"a2game.strategy.collect\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.tap\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "b7edc46fb5d57a5ad766fa643dd6e0337098a2fe22746f31f8e64ce1101bbb7c",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.strategy.production",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.timer",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.strategy.collect",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.tap",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "5279b67a2c7f9ab4c97a64697c797b0220c46816f49de63b11a05c52504aef38",
+        "authoredVariantSha256": "346b0882971d9d6e07ccbb54bed0079c78aa5dfbcb1e4027b819a39384307f93"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G23",
+      "title": "合成经营",
+      "prompt": "独立设计 G23「合成经营」的新规则/关卡变体。\n必需玩法：合成后生产链、经济消耗/回报、解锁与库存一致。\n本次变化：设计两次合成解锁生产的新经营目标；提前消费未到账奖励不能升级，完成生产收获才能达标。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.merge\",\"version\":\"0.1.0\"},{\"id\":\"a2game.strategy.production\",\"version\":\"0.1.0\"},{\"id\":\"a2game.strategy.economy-loop\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.drag\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "3ce990b1129f9e82948b38f8153473b51a3e114ea65ac0b77e69976cb5c0aed8",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.merge",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.strategy.production",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.strategy.economy-loop",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.drag",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "263c7550e5d350ab5c7d16d9b782414af7ae8218dd33136ea7811b0758052d6d",
+        "authoredVariantSha256": "4af8082b5871fee076042d2d99b85ef7ebbade2dfc4220fc2a66f4e1349e4b37"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G24",
+      "title": "五子棋",
+      "prompt": "独立设计 G24「五子棋」的新规则/关卡变体。\n必需玩法：合法落子/轮换、横竖双斜胜负、和棋与终局冻结。\n本次变化：设计合法轮流落子的全新对局，由反向斜线五连获胜；四连及重复占格不能获胜。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.turnbased.turn\",\"version\":\"0.1.0\"},{\"id\":\"a2game.turnbased.legal-move\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.goal\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.tap\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "95d0a98e7d6d059b2e015b1fa5f2f7b2f2e4585340f115e44141b45af64a28fd",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.turnbased.turn",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.turnbased.legal-move",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.goal",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.tap",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "3b286b7dab6bba715aa020396f5246b12e6c94a4561740d2cd43a4c72310c690",
+        "authoredVariantSha256": "bff92949eaa72eb4362819b44a35a399746236ec7534667acffef2f3a2af9d76"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G25",
+      "title": "水果切割",
+      "prompt": "独立设计 G25「水果切割」的新规则/关卡变体。\n必需玩法：轨迹低采样交点、每果只计一次、炸弹及时间/漏果。\n本次变化：设计不同位置的多水果与炸弹，低采样长轨迹可切中多个水果但每果只记一次；碰炸弹失败。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.intersection\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.score\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.path\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "536cea6ff02c17bb13d804b7fbd578a920e40daff3d4a6714321732aeda807fc",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.intersection",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.score",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.path",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "DEFERRED_BY_USER",
+      "reference": {
+        "baseSha256": "15c87b1b6fdf7157e1a6427d6a9522612d6aa3ddbc816e3145494b47bf57668d",
+        "authoredVariantSha256": "ccbe41bf507d660a3c2bb7bf0aae08b6507708b92336964350d18bf8fc68a99d"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G26",
+      "title": "双指旋转拼图",
+      "prompt": "独立设计 G26「双指旋转拼图」的新规则/关卡变体。\n必需玩法：双指归属、角度与缩放、取消释放、匹配姿态再归位。\n本次变化：设计新的目标角度和缩放组合，必须双指调整后归位；只满足角度或中途取消不能成功。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.rotate\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.placement\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.pinch\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.rotate\",\"version\":\"0.1.0\"}]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "74e2ef3d9346f01faec89ccbdb082f96ad724d1677ee4de7986532f4838deead",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.rotate",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.placement",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.touch.pinch",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.touch.rotate",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "physical": "DEFERRED_BY_USER",
+      "reference": {
+        "baseSha256": "c8df51b475067861c3401f2f611cb98d9ed005eaac36a09289dfce26df442bb5",
+        "authoredVariantSha256": "627d93cd17f4eeb9049f8472b6fa9c9d65812b0394905d8f59a618d350bf6e16"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G27",
+      "title": "重力迷宫",
+      "prompt": "独立设计 G27「重力迷宫」的新规则/关卡变体。\n必需玩法：倾斜/回退移动、碰撞、目标、校准和权限失联。\n本次变化：设计拐弯的新重力迷宫，需要两个不同方向倾斜才能到目标；权限失联后提供按钮回退。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.collision\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.goal\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.imu.tilt\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.drag\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "76de9a9995b2f296396aaa3aff913b24cedcfc796d0f6d355f4e5935e5a6c893",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.collision",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.goal",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.imu.tilt",
+              "version": "0.1.0"
+            },
+            {
+              "id": "a2game.input.touch.drag",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "DEFERRED_BY_USER",
+      "reference": {
+        "baseSha256": "d47c62e31f50c634e08689fb08b062878159e70a94126660b9a503a7653d92ee",
+        "authoredVariantSha256": "cab1e49f301469012cee3f35c55fff73f7c80a468948568b0a4746d858b82fe0"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G28",
+      "title": "平衡堆叠",
+      "prompt": "独立设计 G28「平衡堆叠」的新规则/关卡变体。\n必需玩法：真实三维刚体放置、角速度/旋转、碰撞支撑与倾覆。\n本次变化：设计不同形状和放置次序的三维刚体平衡关，居中堆叠稳定，偏心放置产生真实旋转和倾覆。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.balance\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.placement\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.tap\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.imu.tilt\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.drag\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "a6c8d084ca6576d967fc8aeb37c7b13fb3fec6a954e8760f0c91544ef4a7d333",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.balance",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.placement",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.touch.tap",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.imu.tilt",
+              "version": "0.1.0"
+            },
+            {
+              "id": "a2game.input.touch.drag",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "DEFERRED_BY_USER",
+      "reference": {
+        "baseSha256": "d55b4d0c6a941875a2d8a40f9e5dd47c7a6c0cb9cdd0ff67828186d93f303052",
+        "authoredVariantSha256": "7288baef3351672f4be164c0fd6489f4b5f69085a6f9a8ea06b43e2598beed0f"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G29",
+      "title": "摇一摇机关",
+      "prompt": "独立设计 G29「摇一摇机关」的新规则/关卡变体。\n必需玩法：摇动去抖、能量消费/解锁、超时/失联与回退。\n本次变化：设计分两段积累及消费能量的摇动机关；连续抖动须去抖，超时失败，按钮回退可完成。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.timer\",\"version\":\"0.1.0\"},{\"id\":\"a2game.strategy.unlock\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.imu.shake\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.tap\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "eb379e402c2e57b14a7edbb76b067c5a39a8f60c5fcf00f64971456745542ebd",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.timer",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.strategy.unlock",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.imu.shake",
+              "version": "0.1.0"
+            },
+            {
+              "id": "a2game.input.touch.tap",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "DEFERRED_BY_USER",
+      "reference": {
+        "baseSha256": "0e5eb845e0e9d4373610bec07eb08d9a354b4f23c56528a6a6d5d1d0783d2de4",
+        "authoredVariantSha256": "4ca50133e00fc22c2fabee68171cdcd95b5cb4b08d964977f28de566179cec8b"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G30",
+      "title": "弹弓打靶",
+      "prompt": "独立设计 G30「弹弓打靶」的新规则/关卡变体。\n必需玩法：拉力/方向、释放恰好发射一次、多指/取消中断。\n本次变化：设计不同距离的两个目标，需要不同拉力和方向；第二手指及取消不能导致重复发射。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.charge\",\"version\":\"0.1.0\"},{\"id\":\"a2game.combat.projectile\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.drag\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "ae4de41d19717d27d8d271705ce85ae6d9d13cebabe7d0630aedd5ff95458da1",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.charge",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.combat.projectile",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.drag",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "DEFERRED_BY_USER",
+      "reference": {
+        "baseSha256": "0c80081e80729ba4d4ba3cf2f8ddd1420b7994d6487584f7cc2151c687e1708c",
+        "authoredVariantSha256": "1ef1c441fe68799ab2aadb0ca584b7e2b32d8f0b31d7ca039a9d1ae1c7550fa5"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G31",
+      "title": "姿态打靶",
+      "prompt": "独立设计 G31「姿态打靶」的新规则/关卡变体。\n必需玩法：姿态零点/屏幕方向、独立射击、命中和传感器回退。\n本次变化：设计不同屏幕方向下的新姿态目标，先校准再瞄准并独立射击；失联后可用按钮回退。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.combat.aim\",\"version\":\"0.1.0\"},{\"id\":\"a2game.combat.hitscan\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.tap\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.imu.orientation\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.drag\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "4e26c56acca81df7f5a416cfe83b6b5d061d06e9b37a39a6d4acd8983673b8ee",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.combat.aim",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.combat.hitscan",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.touch.tap",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.imu.orientation",
+              "version": "0.1.0"
+            },
+            {
+              "id": "a2game.input.touch.drag",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "DEFERRED_BY_USER",
+      "reference": {
+        "baseSha256": "8f9a9bf2241a94e03642ce57a69d8114c886399de6195a9b24803a9fb28f6c7e",
+        "authoredVariantSha256": "8e092d287999a1e17649cec52f85421b65c705e3276cc9b803bdd7f4c1f6a829"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "G32",
+      "title": "多指机关",
+      "prompt": "独立设计 G32「多指机关」的新规则/关卡变体。\n必需玩法：指定指数量和时长、cancel 清空保持、超时及重试。\n本次变化：设计至少两个按不同顺序触发的多指机关，持续时间不同；cancel 后旧保持计时必须清空。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.timer\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.goal\",\"version\":\"0.1.0\"}],\"anyOf\":[[{\"id\":\"a2game.input.touch.multi-hold\",\"version\":\"0.1.0\"}]]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "8a1f647f67f5c59db58e0ad652f5ef3260a165a97b880f3c164752e0d325f59b",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.timer",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.goal",
+            "version": "0.1.0"
+          }
+        ],
+        "anyOf": [
+          [
+            {
+              "id": "a2game.input.touch.multi-hold",
+              "version": "0.1.0"
+            }
+          ]
+        ]
+      },
+      "physical": "DEFERRED_BY_USER",
+      "reference": {
+        "baseSha256": "1f99c380f8bae33857ccd3b8e8d7c066672b9a6ddb9243d3d0b8b98096ac195a",
+        "authoredVariantSha256": "d300db8606c98b844889d771a40694ed72704c3675287db12f17f31299905feb"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "H01",
+      "title": "合成炮台保卫战",
+      "prompt": "独立设计 H01「合成炮台保卫战」的新规则/关卡变体。\n必需玩法：合成实体替换/旧武器释放、冷却继承、波次与经济时序。\n本次变化：设计新路径与新波次，必须合成炮台后利用升级火力获胜；被替换炮台不能继续开火或重复获奖。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.flow\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.goal\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.keyboard.button\",\"version\":\"0.1.0\"},{\"id\":\"a2game.visual.scene2d\",\"version\":\"0.1.0\"},{\"id\":\"a2game.visual.text\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.select\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.raw\",\"version\":\"0.1.0\"},{\"id\":\"a2game.strategy.tower-defense\",\"version\":\"0.1.0\"},{\"id\":\"a2game.visual.body-style\",\"version\":\"0.1.0\"}]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "c14705a76a0fd2c85e264ec86d0a41f12f9969d71b2def9626e6e07d1e6e2460",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.flow",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.goal",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.keyboard.button",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.visual.scene2d",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.visual.text",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.touch.select",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.touch.raw",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.strategy.tower-defense",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.visual.body-style",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "436781164599ecf0f9cf02e032da500adef2eb22dd3de5ff4c450d36a50543ea",
+        "authoredVariantSha256": "af09f1874473e34bf0a8ea35e9de2746dd94bd70186fe44eec5a08b3a41f6ed8"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "H02",
+      "title": "三消与升级",
+      "prompt": "独立设计 H02「三消与升级」的新规则/关卡变体。\n必需玩法：消除奖励跨阶段到账、升级影响角色、HUD 与伤害同步。\n本次变化：设计新三消棋盘和敌人生命，先消除赚取金币再升级，升级后的实际伤害必须改变最终战果。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.flow\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.goal\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.keyboard.button\",\"version\":\"0.1.0\"},{\"id\":\"a2game.visual.scene2d\",\"version\":\"0.1.0\"},{\"id\":\"a2game.visual.text\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.swap\",\"version\":\"0.1.0\"},{\"id\":\"a2game.strategy.economy-loop\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.world\",\"version\":\"0.1.0\"},{\"id\":\"a2game.visual.body-style\",\"version\":\"0.1.0\"},{\"id\":\"a2game.rules.state-set\",\"version\":\"0.1.0\"},{\"id\":\"a2game.rules.state-add\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.select\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.raw\",\"version\":\"0.1.0\"}]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "a77e60b12d39d1838de3d4682c0c585abfb2c12a707d8f0bf7575f13432a059b",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.flow",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.goal",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.keyboard.button",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.visual.scene2d",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.visual.text",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.swap",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.strategy.economy-loop",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.world",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.visual.body-style",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.rules.state-set",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.rules.state-add",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.touch.select",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.touch.raw",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "64424d82eb91b34cb1784e88b45b26f29bdc1a6a8dcf193ad13035f18944fcdc",
+        "authoredVariantSha256": "d3631933ee26dc2cd422480b532ff24ebdf5438e159c68164735b2c81e18da3f"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "H03",
+      "title": "换道与射击",
+      "prompt": "独立设计 H03「换道与射击」的新规则/关卡变体。\n必需玩法：移动/开火并发分区、唯一 Tick、弹丸生命周期及跑酷障碍。\n本次变化：设计新车道障碍与敌人排列，必须同时换道和射击；只换道或只射击均不能通过全部检查点。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.flow\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.goal\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.keyboard.button\",\"version\":\"0.1.0\"},{\"id\":\"a2game.visual.scene2d\",\"version\":\"0.1.0\"},{\"id\":\"a2game.visual.text\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.world\",\"version\":\"0.1.0\"},{\"id\":\"a2game.visual.body-style\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.swipe\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.raw\",\"version\":\"0.1.0\"},{\"id\":\"a2game.rules.state-set\",\"version\":\"0.1.0\"},{\"id\":\"a2game.rules.state-add\",\"version\":\"0.1.0\"}]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "29d4b51f0e0fbc2e0cb226c5b3ce84184f4ef1d5b25d5b1c1ccdcb8d07479ab6",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.flow",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.goal",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.keyboard.button",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.visual.scene2d",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.visual.text",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.world",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.visual.body-style",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.touch.swipe",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.touch.raw",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.rules.state-set",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.rules.state-add",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "physical": "DEFERRED_BY_USER",
+      "reference": {
+        "baseSha256": "0e12dc63bf0ca77335d0650152c5f4fdd4400c82a2b26642c9d20dfc2f497818",
+        "authoredVariantSha256": "3169868927a8e1d596308804281f7c5aa9f288434f5890745e3175cdc2e996dc"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "H04",
+      "title": "物理合成与倾斜",
+      "prompt": "独立设计 H04「物理合成与倾斜」的新规则/关卡变体。\n必需玩法：倾斜/回退施力、合成去重、物理状态同步、权限校准。\n本次变化：设计新初态，必须改变倾斜方向推动同值刚体接触合成；只放置不倾斜不能通关，保留权限回退。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.flow\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.goal\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.keyboard.button\",\"version\":\"0.1.0\"},{\"id\":\"a2game.visual.scene2d\",\"version\":\"0.1.0\"},{\"id\":\"a2game.visual.text\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.world\",\"version\":\"0.1.0\"},{\"id\":\"a2game.visual.body-style\",\"version\":\"0.1.0\"},{\"id\":\"a2game.realtime.input-control\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.drag\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.imu.tilt\",\"version\":\"0.1.0\"}]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "8e57e640d800bf11ec1c3acfb91c70b7d027f4d23b09d52e8defd0b4b2ba4a13",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.flow",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.goal",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.keyboard.button",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.visual.scene2d",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.visual.text",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.world",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.visual.body-style",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.realtime.input-control",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.touch.drag",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.imu.tilt",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "physical": "DEFERRED_BY_USER",
+      "reference": {
+        "baseSha256": "73985bed316f61a40864d91a88aaefc6b8fe4a7a95052893150604fa69f14e87",
+        "authoredVariantSha256": "56259ef8374026264d21802a40a52a83b30f58724fd839a9d3ca2a81f6382bfd"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    },
+    {
+      "id": "H05",
+      "title": "找物与限时关卡",
+      "prompt": "独立设计 H05「找物与限时关卡」的新规则/关卡变体。\n必需玩法：找物 HitTest、限时冻结、成功/超时同 Tick 裁决及重试。\n本次变化：设计新的找物目标及截止时间，必须找齐才赢；暂停冻结计时，截止同 Tick 的找齐按既有优先级裁决。\n只用随请求提供的已实现 Capability，不能按游戏名实现脚本，不能用一次任意按钮直接判胜代替玩法。初始状态必须 playing，目标需通过真实机制达成；保留失败或未达成路径。\n必需能力（精确版本，all 全部满足、anyOf 每组至少一个）：{\"all\":[{\"id\":\"a2game.core.state\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.rules\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.flow\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.goal\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.keyboard.button\",\"version\":\"0.1.0\"},{\"id\":\"a2game.visual.scene2d\",\"version\":\"0.1.0\"},{\"id\":\"a2game.visual.text\",\"version\":\"0.1.0\"},{\"id\":\"a2game.puzzle.placement\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.bootstrap\",\"version\":\"0.1.0\"},{\"id\":\"a2game.core.timer\",\"version\":\"0.1.0\"},{\"id\":\"a2game.rules.timer-schedule\",\"version\":\"0.1.0\"},{\"id\":\"a2game.rules.state-set\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.select\",\"version\":\"0.1.0\"},{\"id\":\"a2game.input.touch.raw\",\"version\":\"0.1.0\"},{\"id\":\"a2game.rules.state-add\",\"version\":\"0.1.0\"},{\"id\":\"a2game.visual.stage\",\"version\":\"0.1.0\"},{\"id\":\"a2game.visual.bound-stage\",\"version\":\"0.1.0\"}]}\n输出完整 GameSpec、至少两例 Conformance（成功、不同输入的未完成或失败；都以 start 开始，包含交互和 step）、一条规范输入获胜 solution。每例最多 12000 Tick、2048 项；最多 16 例。solution 最多 256 项、12000 Tick，可用 action/value/raw/ticks。不得提供脚本、命令或外部资源。需有可读操作说明、场景和进度/结果反馈。provenance 如实说明来源，不得自报 G3 PASS。",
+      "promptSha256": "5776a63a4642038aadfed0dd806d571ee1377bfb38bb381a4ab40be8ae72ee31",
+      "requirements": {
+        "all": [
+          {
+            "id": "a2game.core.state",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.rules",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.flow",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.goal",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.keyboard.button",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.visual.scene2d",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.visual.text",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.puzzle.placement",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.bootstrap",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.core.timer",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.rules.timer-schedule",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.rules.state-set",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.touch.select",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.input.touch.raw",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.rules.state-add",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.visual.stage",
+            "version": "0.1.0"
+          },
+          {
+            "id": "a2game.visual.bound-stage",
+            "version": "0.1.0"
+          }
+        ]
+      },
+      "physical": "NOT_APPLICABLE",
+      "reference": {
+        "baseSha256": "1783ce9f682192d125836aa0d43774d23fc86b95c2aaed0e2ce37022aca0d9ba",
+        "authoredVariantSha256": "6160b8f9330a85c7b9bc71072203de2eb863bf488253fe0f1f0ba4d676f319ee"
+      },
+      "status": "NOT_RUN",
+      "independenceReview": "NOT_RUN",
+      "qualityReview": "NOT_RUN",
+      "G3": "NOT_RUN"
+    }
+  ]
+}

@@ -32,7 +32,10 @@ export async function prepareCollection(file){
     levels.push({id:level.id,title:level.title,hint:level.hint,par:level.par,release:receipt.sha256Jcs,
       ...(progressive&&level.baseScore!==undefined?{baseScore:level.baseScore}:{})});
   }
-  const view={id:collection.id,title:collection.title,subtitle:collection.subtitle,levels,...(progressive?{progressive:true}:{})};
+  const {instructions}=collection;
+  if(instructions!==undefined&&(typeof instructions!=='string'||!instructions.trim()||instructions.length>500))throw Error('Invalid collection instructions');
+  const view={id:collection.id,title:collection.title,subtitle:collection.subtitle,levels,...(progressive?{progressive:true}:{}),
+    ...(instructions?{instructions}:{})};
   return {contentService,view};
 }
 export async function serveCollection(file,{port=0}={}){

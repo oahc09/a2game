@@ -3,18 +3,27 @@ import {createHash} from 'node:crypto';
 import {cp,mkdir,mkdtemp,readFile,readdir,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:http';
 import {tmpdir} from 'node:os';
-import {extname,join,resolve,sep} from 'node:path';
+import {extname,join,relative,resolve,sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {chromium} from 'playwright';
+import {threeGamesFingerprint} from './three-games-fingerprint.mjs';
 
 const read=async file=>JSON.parse(await readFile(file,'utf8'));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-const {refreshedStandalonePackages}= (await read('project/status.json')).threeCompleteGamesBusinessRun;
-const packages=Object.fromEntries(['skylinePatrol','patternHarbor','tideglassMatch','tideglassCombos']
-  .map(id=>[id,resolve(refreshedStandalonePackages[id])]));
+const {currentStandalonePackages}= (await read('project/status.json')).threeCompleteGamesBusinessRun;
+const current=await read('project/three-games-delivery.json');
+const packageArgs=process.argv.slice(2).filter(arg=>arg!=='--inventory-only');
+assert.ok(packageArgs.length===0||packageArgs.length===Object.keys(current).length,'Provide the four current package paths in manifest order');
+const packages=Object.fromEntries(Object.keys(current).map((id,index)=>{
+  const path=packageArgs[index]??currentStandalonePackages?.[id];
+  assert.ok(path,`Build and provide the current package for ${id}`);
+  return [id,resolve(path)];
+}));
 const results=[];
 const inventories={};
 const packageModule=(root,file)=>import(pathToFileURL(join(root,file)).href);
+const fingerprints=await threeGamesFingerprint();
+const sourceFingerprint= (await import('../dist/exact-hash.js')).sha256Canonical(fingerprints);
 async function verifyStaticContent(id,root,inventory){
   const {sha256Canonical}=await packageModule(root,'dist/exact-hash.js');
   const {capabilityManifestDigest,verifyReleasedGame}=await packageModule(root,'dist/content-release.js');
@@ -24,6 +33,7 @@ async function verifyStaticContent(id,root,inventory){
   if(id==='skylinePatrol'){
     const {trustedBundleDigest}=await packageModule(root,'player/trusted-bundle.mjs');
     const bundle=await read(join(root,'player/game.release.json'));
+    assert.equal(sha256Canonical(await read(current[id].input)),bundle.sha256Jcs,'Build the current Skyline Patrol package before browser acceptance');
     assert.equal(sha256Canonical(bundle),trustedBundleDigest);
     const envelope={...bundle,receipt:inventory.receipt};
     verifyReleasedGame(envelope,bundle.sha256Jcs,manifestDigest);
@@ -48,6 +58,7 @@ async function verifyStaticContent(id,root,inventory){
 }
 for(const [id,root] of Object.entries(packages)){
   const inventory=await read(join(root,'build-inventory.json'));
+  assert.equal(inventory.sourceFingerprint,sourceFingerprint,`${id} package needs to be rebuilt from the current sources`);
   for(const {file,sha256} of inventory.files){
     const absolute=resolve(root,file);
     assert.ok(absolute.startsWith(root+sep),file);
@@ -84,6 +95,12 @@ const waitLevel=(page,level,status='playing')=>page.waitForFunction(({level,stat
   return !state.loading&&state.level===level&&state.game?.flow.status===status;
 },{level,status});
 const waitMoves=(page,moves)=>page.waitForFunction(moves=>JSON.parse(window.render_game_to_text()).game?.state.puzzle.moves===moves,moves);
+async function enterCollection(page){
+  const start=page.locator('#startCollection');
+  await start.waitFor();
+  assert.equal(await page.locator('#game').getAttribute('src'),null);
+  await start.click();
+}
 async function checkSoundPreference(page){
   const button=page.locator('#sound');
   assert.equal(await button.getAttribute('aria-pressed'),'false');
@@ -94,9 +111,10 @@ async function checkSoundPreference(page){
   await button.click();
   await page.waitForFunction(()=>document.getElementById('sound')?.textContent==='声音：开');
   await page.reload();
+  await enterCollection(page);
   await waitLevel(page,0);
   assert.equal(await button.getAttribute('aria-pressed'),'true');
-  assert.match(await button.innerText(),/待启用/);
+  await page.waitForFunction(()=>document.getElementById('sound')?.textContent==='声音：开');
 }
 async function coordinates(canvas,width,height){
   await canvas.scrollIntoViewIfNeeded();
@@ -109,6 +127,10 @@ async function selectCards(page,sequence,moves=0){
   for(const action of sequence.events.filter(event=>event.kind==='down')){
     await page.mouse.click(...at(action.payload));
     await waitMoves(page,++moves);
+    await page.waitForFunction(()=>{
+      const {game}=JSON.parse(window.render_game_to_text?.()??'{}');
+      return game&&(game.flow.status!=='playing'||game.tickIndex>=(game.state.puzzle.settleUntilTick??0));
+    });
   }
 }
 async function exchange(page,sequence,index=0){
@@ -124,7 +146,7 @@ async function exchange(page,sequence,index=0){
 }
 
 async function shooter(page,engine){
-  const sequence=await trace('skyline-patrol','delivery-score-trace.json');
+  const sequence=await trace('skyline-patrol',current.skylinePatrol.shortTrace);
   await page.goto(`${origin}/skylinePatrol/player/index.html?backend=${engine==='air'?'cocosairjs':engine}`);
   await page.locator('#start').click();
   const at=await coordinates(page.locator('#game canvas'),10,16);
@@ -139,36 +161,44 @@ async function shooter(page,engine){
   await page.locator('#restart').click();
   await page.waitForFunction(()=>window.examplePlayer?.status()==='playing');
   assert.match(await page.locator('#hud').innerText(),/得分 0/);
-  await page.reload();
+  await page.locator('#returnHome').click();
   await page.waitForFunction(()=>/最高分 100\b/.test(document.getElementById('hud')?.textContent??''));
-  await page.locator('#dispose').click();
+  await page.locator('#start').waitFor();
+  await page.evaluate(()=>window.examplePlayer.dispose());
   await page.waitForFunction(()=>window.examplePlayer?.diagnostics().disposed===true);
   return {score:100,restart:true,bestAfterRefresh:100,disposed:true};
 }
 
 async function tray(page,engine){
   await page.goto(`${origin}/patternHarbor/player/collection.html?backend=${engine}`);
+  await enterCollection(page);
+  await waitLevel(page,0);
+  await page.locator('#collectionBack').click();
+  await page.waitForFunction(()=>!document.getElementById('game').hasAttribute('src'));
+  await enterCollection(page);
   await waitLevel(page,0);
   await checkSoundPreference(page);
   await selectCards(page,await trace('pattern-harbor','tutorial-trace.json'));
   await page.waitForFunction(()=>document.getElementById('sound')?.textContent==='声音：开');
   await waitLevel(page,0,'won');await page.locator('#next').click();await waitLevel(page,1);
-  const loss=await trace('pattern-harbor','challenge-loss-trace.json');
+  const loss=await trace('pattern-harbor','resume-loss-trace.json');
   await selectCards(page,loss);await waitLevel(page,1,'lost');
   await page.locator('#retry').click();await waitLevel(page,1);
   await selectCards(page,{events:loss.events.slice(0,6)});
   await page.getByRole('button',{name:'移出前三张',exact:true}).click();
   await page.waitForFunction(()=>JSON.parse(window.render_game_to_text()).game?.state.puzzle.trayTools.reserveIds.length===3);
   const saved=await collectionState(page);
-  await page.reload();await waitLevel(page,1);
+  await page.reload();await enterCollection(page);await waitLevel(page,1);
   await page.getByText('已恢复上次牌局。',{exact:true}).waitFor();
-  assert.deepEqual(await collectionState(page),saved);
+  const {settleUntilTick:oldDeadline,...savedBoard}=saved;
+  const {settleUntilTick:newDeadline,...restoredBoard}=await collectionState(page);
+  assert.deepEqual(restoredBoard,savedBoard);
   await page.getByRole('button',{name:'取回第 1 张',exact:true}).click();
   await page.waitForFunction(()=>JSON.parse(window.render_game_to_text()).game?.state.puzzle.trayTools.reserveIds.length===2);
   await page.locator('#undo').click();
   await page.waitForFunction(()=>JSON.parse(window.render_game_to_text()).game?.state.puzzle.trayTools.undoRemaining===0);
   await page.locator('#retry').click();await waitLevel(page,1);
-  await selectCards(page,await trace('pattern-harbor','challenge-win-trace.json'));
+  await selectCards(page,await trace('pattern-harbor','resume-win-trace.json'));
   await waitLevel(page,1,'won');
   await page.locator('#message').filter({hasText:'全部关卡已完成。'}).waitFor();
   assert.match(await page.locator('#moves').innerText(),/144 步/);
@@ -180,6 +210,7 @@ async function match(page,engine,combos=false){
   const prefix=combos?'combos/':'',id=combos?'tideglassCombos':'tideglassMatch';
   const {levels}=await trace('tideglass-match',prefix+'collection.json');
   await page.goto(`${origin}/${id}/player/collection.html?backend=${engine}`);
+  await enterCollection(page);
   await waitLevel(page,0);
   if(!combos){
     await checkSoundPreference(page);
@@ -191,9 +222,9 @@ async function match(page,engine,combos=false){
     const route=await trace('tideglass-match',prefix+level.game.replace('.game.json','-win-trace.json'));
     for(let j=0;j<route.events.length/3;j++){
       await exchange(page,route,j);
-      if(level.id==='m12'&&j===0){
+      if(['m12','m13'].includes(level.id)&&j===0){
         const saved=await collectionState(page);
-        await page.reload();await waitLevel(page,i);
+        await page.reload();await enterCollection(page);await waitLevel(page,i);
         await page.getByText('已恢复上次棋局。',{exact:true}).waitFor();
         const restored=await collectionState(page);
         assert.deepEqual(restored.board,saved.board);
@@ -220,6 +251,7 @@ async function narrowViewport(page,id,engine){
     await page.waitForFunction(()=>window.examplePlayer?.status()==='paused');
   }else{
     await page.goto(`${origin}/${id}/player/collection.html?backend=${engine}`);
+    await enterCollection(page);
     await waitLevel(page,0);
     if(id==='patternHarbor'){
       const at=await coordinates(canvasIn(page),9,13);
@@ -246,6 +278,7 @@ async function narrowViewport(page,id,engine){
   assert.equal(dimensions.dpr,2);
   assert.ok(dimensions.scroll<=dimensions.width+1,`Horizontal overflow: ${JSON.stringify(dimensions)}`);
   if(id!=='skylinePatrol'){
+    await page.locator('#levelPicker').evaluate(element=>{element.open=true;});
     const widths=await page.locator('#levels button').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().width));
     assert.ok(widths.length&&widths.every(width=>width>=100),`Unreadable level buttons: ${widths}`);
   }
@@ -253,7 +286,7 @@ async function narrowViewport(page,id,engine){
   return dimensions;
 }
 
-const receipt={status:'IN_PROGRESS',packages,inventories,results};
+const receipt={status:'IN_PROGRESS',packages:Object.fromEntries(Object.entries(packages).map(([id,path])=>[id,relative(process.cwd(),path).replaceAll('\\','/')])),inventories,results,fingerprints};
 const save=()=>writeFile(output+'/receipt.json',JSON.stringify(receipt,null,2)+'\n');
 let browser;
 try{
@@ -305,6 +338,32 @@ try{
       console.log(id,engine,'PASS 390px/DPR2');
     }finally{await page.close();}
   }
+  const {id:collectionId,levels}=await read(join(packages.tideglassMatch,'player/collection.static.json'));
+  const previous=levels.slice(0,-1);
+  assert.equal(levels.at(-1).id,'m13');
+  receipt.progressUpgrade=[];
+  for(const engine of ['three','air']){
+    const page=await browser.newPage();
+    try{
+      const key=`a2game.collection.${collectionId}.${previous.map(level=>level.release).join('.')}`;
+      const value=JSON.stringify(Object.fromEntries(previous.map(level=>[level.id,{bestScore:2*level.baseScore}])));
+      await page.addInitScript(({key,value})=>{if(window===window.top)localStorage.setItem(key,value);},{key,value});
+      await page.goto(`${origin}/tideglassMatch/player/collection.html?backend=${engine}`);
+      await enterCollection(page);
+      await waitLevel(page,levels.length-1);
+      assert.match(await page.locator('#levels button').first().innerText(),/3 星/);
+      const losingRoute=await trace('tideglass-match','m13-loss-trace.json');
+      for(let move=0;move<10;move++)await exchange(page,losingRoute,move);
+      await waitLevel(page,levels.length-1,'lost');
+      await page.locator('#message').filter({hasText:'本局 0 星'}).waitFor();
+      await page.locator('#retry').click();
+      await waitLevel(page,levels.length-1);
+      assert.equal((await collectionState(page)).movesRemaining,10);
+      receipt.progressUpgrade.push({engine,restoredLevels:previous.length,unlocked:levels.at(-1).id,lossAndRetry:true});
+      console.log(engine,'PASS restored previous campaign progress and unlocked M13');
+    }finally{await page.close();}
+  }
+  assert.deepEqual(await threeGamesFingerprint(),receipt.fingerprints,'Source changed during delivery verification');
   receipt.status='PASS';
   await save();console.log(output);
 }catch(error){

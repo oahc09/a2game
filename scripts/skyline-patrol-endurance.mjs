@@ -6,11 +6,12 @@ import {chromium} from 'playwright';
 import {createContentService} from './content-service.mjs';
 import {createPlayerServer} from './serve.mjs';
 import {verifyScoreSession} from './score-session.mjs';
+import {threeGamesFingerprint} from './three-games-fingerprint.mjs';
 
 const backend=process.argv[2];
 assert.ok(['air','three'].includes(backend),'Choose air or three');
 const flags=process.argv.slice(3);
-const versions=['--offscreen','--contact-order','--muzzle'];
+const versions=['--delivery','--offscreen','--contact-order','--muzzle'];
 assert.ok(flags.every(flag=>flag==='--smoke'||versions.includes(flag)),'Unknown endurance flag');
 const requested=flags.filter(flag=>versions.includes(flag));
 assert.ok(requested.length<=1,'Choose one revision');
@@ -18,11 +19,13 @@ const smoke=flags.includes('--smoke');
 const seconds=smoke?60:backend==='air'?1800:600;
 const targetTicks=seconds*60;
 const dir='games/business-complete/skyline-patrol/';
-const stem=requested[0]?.slice(2);
-const gameFile=(stem??'delivery')+'.game.json';
+const current=JSON.parse(await readFile('project/three-games-delivery.json','utf8')).skylinePatrol;
+const stem=requested[0]?.slice(2)??current.input.split('/').at(-1).replace('.game.json','');
+const gameFile=stem+'.game.json';
 const source=await readFile(dir+gameFile,'utf8'),game=JSON.parse(source);
 const scorePath='/world/score';
-const routeSpecs=stem?[[stem+'-long-score-trace.json',5300],[stem+'-score-trace.json',100]]:
+const routeSpecs=requested.length===0?[[current.longTrace,5300],[current.shortTrace,100]]:
+  stem!=='delivery'?[[stem+'-long-score-trace.json',5300],[stem+'-score-trace.json',100]]:
   [['long-score-trace.json',14900],['delivery-score-trace.json',100]];
 const routes=await Promise.all(routeSpecs.map(async([file,score])=>{
   const bytes=await readFile(dir+file,'utf8'),trace=JSON.parse(bytes);
@@ -42,7 +45,7 @@ const receipt={status:'IN_PROGRESS',backend,smoke,targetSeconds:seconds,gameRele
   routes:routes.map(({events,...route})=>route),
   environment:{platform:platform(),os:osRelease(),arch:arch(),cpu:cpus()[0]?.model,viewport:{width:950,height:900},dpr:1},
   budget:{objects:128,p95FrameMs:25,p99FrameMs:50,warmupSeconds:20,windowSeconds:60},
-  windows:[],runs:[],errors:[]};
+  windows:[],runs:[],errors:[],fingerprints:await threeGamesFingerprint()};
 const write=()=>writeFile(output+'/receipt.json',JSON.stringify(receipt,null,2)+'\n');
 await write();
 console.log(output,receipt.status);
@@ -155,6 +158,7 @@ try{
     assert.ok(restartCount>=10);
     assert.ok(receipt.windows.every(window=>window.p95<=25&&window.p99<=50),'Frame budget exceeded');
   }
+  assert.deepEqual(await threeGamesFingerprint(),receipt.fingerprints,'Source changed during endurance verification');
   receipt.status=smoke?'PASS_SMOKE':'PASS';
   await write();console.log(output);
 }catch(error){

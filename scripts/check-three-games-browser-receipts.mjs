@@ -1,27 +1,34 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
-import {join,resolve} from 'node:path';
+import {dirname,join,resolve,sep} from 'node:path';
 import {sha256Canonical} from '../dist/exact-hash.js';
+import {threeGamesFingerprint} from './three-games-fingerprint.mjs';
 
 const read=async path=>JSON.parse(await readFile(path,'utf8'));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const gameDir='games/business-complete/skyline-patrol';
 const status=(await read('project/status.json')).threeCompleteGamesBusinessRun;
+const deliveries=await read('project/three-games-delivery.json');
+const current=deliveries.skylinePatrol;
 const args=process.argv.slice(2);
 const offlineOnly=args[0]==='--offline-only';
-const enduranceStem={'--offscreen-endurance':'offscreen','--contact-order-endurance':'contact-order','--muzzle-endurance':'muzzle'}[args[0]];
-if(enduranceStem)assert.equal(args.length,3,'Provide the CocosAirJS and Three.js receipts for the requested revision');
-const [airFile=status.shooterEndurance.cocosAirReceipt,threeFile=status.shooterEndurance.threeReceipt,
-  explicitDelivery=status.refreshedStandalonePackages.browserReceipt]=enduranceStem?args.slice(1):args;
-const deliveryFile=enduranceStem?undefined:offlineOnly?args[1]:explicitDelivery;
+const explicitStem={'--delivery-endurance':'delivery','--offscreen-endurance':'offscreen','--contact-order-endurance':'contact-order','--muzzle-endurance':'muzzle'}[args[0]];
+if(explicitStem)assert.equal(args.length,3,'Provide the CocosAirJS and Three.js receipts for the requested revision');
+const enduranceStem=explicitStem??current.input.split('/').at(-1).replace('.game.json','');
+const [airFile=status.currentStandalonePackages?.enduranceAir,threeFile=status.currentStandalonePackages?.enduranceThree,
+  explicitDelivery=status.currentStandalonePackages?.browserReceipt]=explicitStem?args.slice(1):args;
+const deliveryFile=explicitStem?undefined:offlineOnly?(args[1]??explicitDelivery):explicitDelivery;
 if(offlineOnly)assert.ok(deliveryFile,'Provide the offline delivery receipt');
-const gameFile=(enduranceStem??'delivery')+'.game.json';
+if(!offlineOnly)assert.ok(airFile&&threeFile,'Provide both current normal-clock endurance receipts');
+const gameFile=enduranceStem+'.game.json';
 const game=await read(join(gameDir,gameFile));
 const release=sha256Canonical(game);
+const currentFingerprints=await threeGamesFingerprint();
 
 async function checkEndurance(file,backend){
   const receipt=await read(file),seconds=backend==='air'?1800:600;
+  assert.deepEqual(receipt.fingerprints,currentFingerprints,'Endurance receipt needs a rerun against the current sources');
   assert.equal(receipt.backend,backend);
   assert.equal(receipt.smoke,false);
   assert.equal(receipt.gameRelease,release);
@@ -36,7 +43,7 @@ async function checkEndurance(file,backend){
     assert.ok(window.peakObjects<=128);
     if(index>0)assert.ok(window.elapsedMs>receipt.windows[index-1].elapsedMs);
   }
-  const routeFiles=enduranceStem?[enduranceStem+'-long-score-trace.json',enduranceStem+'-score-trace.json']:
+  const routeFiles=!explicitStem?[current.longTrace,current.shortTrace]:enduranceStem!=='delivery'?[enduranceStem+'-long-score-trace.json',enduranceStem+'-score-trace.json']:
     ['long-score-trace.json','delivery-score-trace.json'];
   assert.deepEqual(receipt.routes.map(route=>route.file),routeFiles);
   for(const route of receipt.routes)assert.equal(sha(await readFile(join(gameDir,route.file))),route.sha256);
@@ -91,14 +98,33 @@ let offline;
 if(deliveryFile){
   if(!offlineOnly)assert.ok(air.complete&&three?.complete,'Both normal-clock runs must finish before signing the browser evidence');
   const receipt=await read(deliveryFile),ids=['skylinePatrol','patternHarbor','tideglassMatch','tideglassCombos'];
+  assert.deepEqual(receipt.fingerprints,currentFingerprints,'Offline receipt needs a rerun against the current sources');
   assert.equal(receipt.status,'PASS');
   assert.deepEqual(new Set(receipt.integrityRejections),new Set(ids));
   assert.equal(receipt.results.length,2*ids.length);
-  for(const [index,id] of ids.entries()){
-    const root=resolve(status.refreshedStandalonePackages[id]);
-    assert.equal(resolve(receipt.packages[id]),root);
+  for(const id of ids){
+    const root=resolve(receipt.packages[id]),output=resolve('output')+sep;
+    assert.ok(root.startsWith(output),'Offline package must be in output');
     const bytes=await readFile(join(root,'build-inventory.json'));
-    assert.deepEqual(receipt.inventories[id],{files:JSON.parse(bytes).files.length,releases:[1,2,12,6][index],sha256:sha(bytes)});
+    const inventory=JSON.parse(bytes);
+    assert.equal(inventory.sourceFingerprint,sha256Canonical(currentFingerprints),'Package source fingerprint differs');
+    const input=await read(deliveries[id].input);
+    const releases=input.levels?.length??1;
+    assert.deepEqual(receipt.inventories[id],{files:inventory.files.length,releases,sha256:sha(bytes)});
+    if(input.levels){
+      const delivered=await read(join(root,'player/collection.static.json'));
+      const sourceDirectory=dirname(deliveries[id].input);
+      const expected=await Promise.all(input.levels.map(async level=>({
+        id:level.id,release:sha256Canonical(await read(join(sourceDirectory,level.game)))
+      })));
+      assert.deepEqual(delivered.levels.map(({id,release})=>({id,release})),expected,
+        'Packaged collection must match the current GameSpecs and level order');
+    }else assert.equal(inventory.receipt.sha256Jcs,sha256Canonical(input),'Packaged game no longer matches current content');
+    for(const {file,sha256} of inventory.files){
+      const artifact=resolve(root,file);
+      assert.ok(artifact.startsWith(root+sep),'Inventory path escapes package');
+      assert.equal(sha(await readFile(artifact)),sha256,file);
+    }
     const runs=receipt.results.filter(result=>result.id===id);
     assert.deepEqual(new Set(runs.map(run=>run.engine)),new Set(['air','three']));
     assert.ok(runs.every(run=>run.status==='PASS'));

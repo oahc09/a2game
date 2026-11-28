@@ -112,6 +112,15 @@
       "game": "m12.game.json",
       "sha256": "676aeeee467d68097e0689b2057c4fc5e0a3bcca53677142f3e7bf0124713895",
       "baseScore": 100
+    },
+    {
+      "id": "m13",
+      "title": "深潮回响",
+      "hint": "青玉 18、紫晶 18 · 10 步。兼顾两项目标。",
+      "par": 10,
+      "game": "m13.game.json",
+      "sha256": "57f8a90f9ab5639df74cb35f9b363fd7d4e5793850e00cfbe8c1e1257e1ffa16",
+      "baseScore": 515
     }
   ]
 }

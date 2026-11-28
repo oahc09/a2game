@@ -4,6 +4,7 @@
   "id": "pattern-harbor",
   "title": "纹港叠牌",
   "subtitle": "从双层教学到六层主挑战",
+  "instructions": "选择上层无遮挡的牌。三张同类自动消除，槽位最多放七张。第七张入槽后若仍未消除，本局失败，可以重试。",
   "levels": [
     {
       "id": "tutorial",
@@ -19,7 +20,7 @@
       "game": "resume.game.json",
       "hint": "移出、撤回和洗牌各一次。保留区里的牌要取回消除。",
       "par": 144,
-      "sha256": "acecd9035d135fec59293c1155dc8bda39c06d0dfa4c0bbf080be3c21b5d5ef5"
+      "sha256": "1d8179ebf7cf0c0f9ba64df14e401218738e5f7b11e28a2bc5a8311443dcf864"
     }
   ]
 }

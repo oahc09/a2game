@@ -6,10 +6,15 @@ import {createContentService} from './content-service.mjs';
 import {prepareCollection} from './serve-collection.mjs';
 import {copyEmbeddedPlayer} from './player-sdk-copy.mjs';
 import {sha256Canonical} from '../dist/index.js';
+import {threeGamesFingerprint} from './three-games-fingerprint.mjs';
 const root=resolve(import.meta.dirname,'..'),args=process.argv.slice(2);
 if(args.length!==1)throw Error('Usage: node scripts/package-player-sdk.mjs <GameSpec, collection, release-bundle or generator-package JSON>');
-const text=readFileSync(resolve(args[0]),'utf8'),input=JSON.parse(text);
-const collection=input.format==='a2game-game-collection'?await prepareCollection(args[0]):null;
+const selection=args[0].startsWith('--business=')?args[0].slice('--business='.length):null;
+const current=selection===null?null:JSON.parse(readFileSync(resolve(root,'project/three-games-delivery.json'),'utf8'));
+if(current&&!Object.hasOwn(current,selection))throw Error('Unknown business delivery: '+selection);
+const file=current?resolve(root,current[selection].input):args[0];
+const text=readFileSync(resolve(file),'utf8'),input=JSON.parse(text);
+const collection=input.format==='a2game-game-collection'?await prepareCollection(file):null;
 if(collection&&!collection.view.progressive)throw Error('Static collections require version 2');
 const service=collection?.contentService??createContentService();
 let receipt,bundle,digest;
@@ -25,7 +30,7 @@ mkdirSync(resolve(root,'output'),{recursive:true});mkdirSync(output);mkdirSync(j
 const copy=(src,dst)=>cpSync(resolve(root,src),join(output,dst),{recursive:true,errorOnExist:true,force:false});
 copy('dist','dist');copy('specs/v0.1/capabilities','specs/v0.1/capabilities');copy('player/adapters','player/adapters');copy('player/resources.mjs','player/resources.mjs');copy('player/browser-registry.mjs','player/browser-registry.mjs');copy('player/capability-index.json','player/capability-index.json');
 if(collection){
-  for(const file of ['main.mjs','collection.mjs','static-delivery.mjs','tray-save.mjs','text-readability.mjs','frame-motion.mjs','content-loader.mjs'])copy('player/'+file,'player/'+file);
+  for(const file of ['main.mjs','collection.mjs','static-delivery.mjs','tray-save.mjs','text-readability.mjs','frame-motion.mjs','puzzle-motion.mjs','content-loader.mjs'])copy('player/'+file,'player/'+file);
   for(const file of ['index.html','collection.html']){
     const page=readFileSync(resolve(root,'player',file),'utf8')
       .replace('<html lang="zh-CN">','<html lang="zh-CN" data-static-delivery>')
@@ -36,6 +41,10 @@ if(collection){
   }
 }else{
   copy('packages/player-sdk/index.mjs','player/index-sdk.mjs');copyEmbeddedPlayer(resolve(root,'examples/embedded-player'),join(output,'player'));
+  if(selection){
+    const page=join(output,'player/index.html');
+    writeFileSync(page,readFileSync(page,'utf8').replace('<html lang="zh-CN">','<html lang="zh-CN" data-business-player data-home>'));
+  }
 }
 mkdirSync(join(output,'player/vendor'),{recursive:true});const provenance=JSON.parse(readFileSync(resolve(root,'player/vendor/sdk-provenance.json'),'utf8'));
 for(const file of ['pointer-host.mjs','mobile-host.mjs','gamepad-host.mjs','input-labels.mjs','engines.mjs','hud-text.mjs','score-record.mjs','feedback-audio.mjs','event-feedback.mjs','survival-score.mjs'])copy('player/'+file,'player/'+file);
@@ -80,6 +89,7 @@ if(collection){
   writeFileSync(join(output,'player/trusted-bundle.mjs'),`export const trustedBundleDigest = ${JSON.stringify(digest)};\n`,{flag:'wx'});
 }
 const inventory=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(entry=>{const path=join(dir,entry.name);return entry.isDirectory()?inventory(path):[{file:path.slice(output.length+1).replaceAll('\\','/'),sha256:createHash('sha256').update(readFileSync(path)).digest('hex')}];});
-writeFileSync(join(output,'build-inventory.json'),JSON.stringify({...(collection?{collection:collection.view.id,collectionDigest:digest,receipts:collectionReceipts}:{receipt}),files:inventory(output)},null,2)+'\n',{flag:'wx'});
+const sourceFingerprint=selection?sha256Canonical(await threeGamesFingerprint()):undefined;
+writeFileSync(join(output,'build-inventory.json'),JSON.stringify({...(collection?{collection:collection.view.id,collectionDigest:digest,receipts:collectionReceipts}:{receipt}),sourceFingerprint,files:inventory(output)},null,2)+'\n',{flag:'wx'});
 const summary=collection?{collection:collection.view.id,levels:collection.view.levels.length,collectionDigest:digest,entry:'/player/collection.html'}:{game:receipt.id,bundleDigest:digest,entry:'/player/index.html'};
 console.log(JSON.stringify({status:'PASS',output,...summary,resources:assetHashes.size},null,2));

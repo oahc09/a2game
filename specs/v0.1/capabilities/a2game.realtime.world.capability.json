@@ -389,6 +389,17 @@
               "type": "integer",
               "minimum": 16,
               "maximum": 10666
+            },
+            "bombArea": {
+              "type": "object",
+              "properties": {
+                "minX": { "type": "integer", "minimum": 0 },
+                "maxX": { "type": "integer", "minimum": 1 },
+                "minY": { "type": "integer", "minimum": 0 },
+                "maxY": { "type": "integer", "minimum": 1 }
+              },
+              "required": ["minX", "maxX", "minY", "maxY"],
+              "additionalProperties": false
             }
           },
           "required": [

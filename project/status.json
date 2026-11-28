@@ -64,7 +64,7 @@
         "damageReceipt": "output/skyline-patrol-damage-1795831909587/receipt.json",
         "terminalReceipt": "output/skyline-patrol-terminal-1795831964083/receipt.json",
         "package": "output/player-sdk-2026-11-28T02-12-00-590Z-5a6e8152",
-        "normalClockEndurance": "PASS_REVISION_8",
+        "normalClockEndurance": "PENDING_CHANGED_SOURCE",
         "endurancePlan": "output/skyline-patrol-revision8-endurance-1795831993863/plan.json",
         "normalClockCocosAirReceipt": "output/skyline-patrol-endurance-air-1795832038937/receipt.json",
         "normalClockCocosAirFirstStatus": "FAIL_CLOCK_STALL",
@@ -114,6 +114,37 @@
         "terminalIsolationReceipt": "output/skyline-patrol-terminal-1795828504581/receipt.json"
       },
       "ledger": "docs/three-games-acceptance-evidence.md"
+    },
+    "currentStandalonePackages": {
+      "skylinePatrol": "output/player-sdk-2026-11-28T12-27-08-640Z-6964fd7d",
+      "patternHarbor": "output/player-sdk-2026-11-28T12-27-12-697Z-f4402163",
+      "tideglassMatch": "output/player-sdk-2026-11-28T12-31-37-186Z-ec92e145",
+      "tideglassCombos": "output/player-sdk-2026-11-28T12-27-39-779Z-46b3348c",
+      "browserReceipt": "output/three-games-delivery-1795869101441/receipt.json"
+    },
+    "playabilityClosure": {
+      "status": "PASS_TARGETED_REFERENCE",
+      "trayChallengeRevision": 5,
+      "trayCrossPileBlockers": 150,
+      "match3CampaignLevels": 13,
+      "match3Challenge": "m13",
+      "oldCampaignProgressRestoredOnBothEngines": true,
+      "businessConformance": {"suites": 19, "cases": 34, "status": "PASS"},
+      "browserReceipt": "output/three-games-delivery-1795869101441/receipt.json"
+    },
+    "completionReviewFixes": {
+      "status": "PARTIAL",
+      "manifest": "project/three-games-delivery.json",
+      "businessConformance": {"suites": 18, "cases": 32, "status": "PASS"},
+      "offlineBrowser": {"status": "PASS", "flows": 8, "integrityRejections": 4, "narrowViewport": 6},
+      "currentEnduranceSmoke": {
+        "status": "PASS_SMOKE",
+        "three": "output/skyline-patrol-endurance-three-1795867868756/receipt.json",
+        "air": "output/skyline-patrol-endurance-air-1795867967417/receipt.json"
+      },
+      "evidenceArchiveIndex": "output/three-games-review-evidence-1795867826959.index.json",
+      "ai03AlignmentAudit": "output/ai03-score-alignment-audit-1795867041891.json",
+      "remaining": ["normal-clock endurance after source changes", "art and authored level pacing", "complete historical evidence recovery", "independent Agent sign-off", "physical device"]
     },
     "plan": "docs/history/A2Game-Three-Complete-Games-Acceptance-Plan-2026-11-22.md",
     "progressiveCollection": {

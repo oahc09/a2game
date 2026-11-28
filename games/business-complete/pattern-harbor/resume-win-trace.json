@@ -1,0 +1,3758 @@
+{
+  "format": "a2game-input-trace",
+  "traceVersion": "0.1.0",
+  "session": {
+    "gameId": "org.a2game.business.pattern-harbor.challenge",
+    "gameRevision": 5,
+    "tickHz": 60,
+    "seed": 8314,
+    "coordinateProfile": "viewport-top-left-v1",
+    "inputNormalizerVersion": "0.1.0"
+  },
+  "events": [
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 0,
+      "seq": 0,
+      "timeUs": 0
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 0,
+      "seq": 1,
+      "timeUs": 0
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 9,
+      "seq": 2,
+      "timeUs": 150000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 9,
+      "seq": 3,
+      "timeUs": 150000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 18,
+      "seq": 4,
+      "timeUs": 300000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 18,
+      "seq": 5,
+      "timeUs": 300000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 27,
+      "seq": 6,
+      "timeUs": 450000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 27,
+      "seq": 7,
+      "timeUs": 450000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 36,
+      "seq": 8,
+      "timeUs": 600000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 36,
+      "seq": 9,
+      "timeUs": 600000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 45,
+      "seq": 10,
+      "timeUs": 750000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 45,
+      "seq": 11,
+      "timeUs": 750000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 54,
+      "seq": 12,
+      "timeUs": 900000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 54,
+      "seq": 13,
+      "timeUs": 900000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 63,
+      "seq": 14,
+      "timeUs": 1050000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 63,
+      "seq": 15,
+      "timeUs": 1050000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 72,
+      "seq": 16,
+      "timeUs": 1200000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 72,
+      "seq": 17,
+      "timeUs": 1200000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 81,
+      "seq": 18,
+      "timeUs": 1350000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 81,
+      "seq": 19,
+      "timeUs": 1350000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 90,
+      "seq": 20,
+      "timeUs": 1500000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 90,
+      "seq": 21,
+      "timeUs": 1500000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 99,
+      "seq": 22,
+      "timeUs": 1650000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 99,
+      "seq": 23,
+      "timeUs": 1650000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 108,
+      "seq": 24,
+      "timeUs": 1800000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 108,
+      "seq": 25,
+      "timeUs": 1800000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 117,
+      "seq": 26,
+      "timeUs": 1950000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 117,
+      "seq": 27,
+      "timeUs": 1950000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 126,
+      "seq": 28,
+      "timeUs": 2100000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 126,
+      "seq": 29,
+      "timeUs": 2100000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 135,
+      "seq": 30,
+      "timeUs": 2250000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 135,
+      "seq": 31,
+      "timeUs": 2250000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 144,
+      "seq": 32,
+      "timeUs": 2400000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 144,
+      "seq": 33,
+      "timeUs": 2400000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 153,
+      "seq": 34,
+      "timeUs": 2550000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 153,
+      "seq": 35,
+      "timeUs": 2550000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 162,
+      "seq": 36,
+      "timeUs": 2700000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 162,
+      "seq": 37,
+      "timeUs": 2700000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 171,
+      "seq": 38,
+      "timeUs": 2850000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 171,
+      "seq": 39,
+      "timeUs": 2850000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 180,
+      "seq": 40,
+      "timeUs": 3000000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 180,
+      "seq": 41,
+      "timeUs": 3000000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 189,
+      "seq": 42,
+      "timeUs": 3150000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 189,
+      "seq": 43,
+      "timeUs": 3150000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 198,
+      "seq": 44,
+      "timeUs": 3300000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 198,
+      "seq": 45,
+      "timeUs": 3300000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 207,
+      "seq": 46,
+      "timeUs": 3450000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 207,
+      "seq": 47,
+      "timeUs": 3450000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 216,
+      "seq": 48,
+      "timeUs": 3600000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 216,
+      "seq": 49,
+      "timeUs": 3600000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 225,
+      "seq": 50,
+      "timeUs": 3750000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 225,
+      "seq": 51,
+      "timeUs": 3750000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 234,
+      "seq": 52,
+      "timeUs": 3900000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 234,
+      "seq": 53,
+      "timeUs": 3900000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 243,
+      "seq": 54,
+      "timeUs": 4050000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 243,
+      "seq": 55,
+      "timeUs": 4050000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 252,
+      "seq": 56,
+      "timeUs": 4200000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 252,
+      "seq": 57,
+      "timeUs": 4200000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 261,
+      "seq": 58,
+      "timeUs": 4350000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 261,
+      "seq": 59,
+      "timeUs": 4350000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 270,
+      "seq": 60,
+      "timeUs": 4500000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 270,
+      "seq": 61,
+      "timeUs": 4500000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 279,
+      "seq": 62,
+      "timeUs": 4650000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 279,
+      "seq": 63,
+      "timeUs": 4650000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 288,
+      "seq": 64,
+      "timeUs": 4800000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 288,
+      "seq": 65,
+      "timeUs": 4800000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 297,
+      "seq": 66,
+      "timeUs": 4950000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 297,
+      "seq": 67,
+      "timeUs": 4950000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 306,
+      "seq": 68,
+      "timeUs": 5100000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 306,
+      "seq": 69,
+      "timeUs": 5100000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 315,
+      "seq": 70,
+      "timeUs": 5250000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 315,
+      "seq": 71,
+      "timeUs": 5250000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 324,
+      "seq": 72,
+      "timeUs": 5400000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 324,
+      "seq": 73,
+      "timeUs": 5400000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 333,
+      "seq": 74,
+      "timeUs": 5550000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 333,
+      "seq": 75,
+      "timeUs": 5550000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 342,
+      "seq": 76,
+      "timeUs": 5700000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 342,
+      "seq": 77,
+      "timeUs": 5700000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 351,
+      "seq": 78,
+      "timeUs": 5850000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 351,
+      "seq": 79,
+      "timeUs": 5850000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 360,
+      "seq": 80,
+      "timeUs": 6000000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 360,
+      "seq": 81,
+      "timeUs": 6000000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 369,
+      "seq": 82,
+      "timeUs": 6150000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 369,
+      "seq": 83,
+      "timeUs": 6150000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 378,
+      "seq": 84,
+      "timeUs": 6300000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 378,
+      "seq": 85,
+      "timeUs": 6300000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 387,
+      "seq": 86,
+      "timeUs": 6450000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 387,
+      "seq": 87,
+      "timeUs": 6450000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 396,
+      "seq": 88,
+      "timeUs": 6600000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 396,
+      "seq": 89,
+      "timeUs": 6600000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 405,
+      "seq": 90,
+      "timeUs": 6750000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 405,
+      "seq": 91,
+      "timeUs": 6750000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 414,
+      "seq": 92,
+      "timeUs": 6900000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 414,
+      "seq": 93,
+      "timeUs": 6900000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 423,
+      "seq": 94,
+      "timeUs": 7050000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 423,
+      "seq": 95,
+      "timeUs": 7050000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 432,
+      "seq": 96,
+      "timeUs": 7200000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 432,
+      "seq": 97,
+      "timeUs": 7200000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 441,
+      "seq": 98,
+      "timeUs": 7350000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 441,
+      "seq": 99,
+      "timeUs": 7350000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 450,
+      "seq": 100,
+      "timeUs": 7500000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 450,
+      "seq": 101,
+      "timeUs": 7500000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 459,
+      "seq": 102,
+      "timeUs": 7650000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 459,
+      "seq": 103,
+      "timeUs": 7650000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 468,
+      "seq": 104,
+      "timeUs": 7800000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 468,
+      "seq": 105,
+      "timeUs": 7800000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 477,
+      "seq": 106,
+      "timeUs": 7950000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 477,
+      "seq": 107,
+      "timeUs": 7950000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 486,
+      "seq": 108,
+      "timeUs": 8100000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 486,
+      "seq": 109,
+      "timeUs": 8100000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 495,
+      "seq": 110,
+      "timeUs": 8250000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 495,
+      "seq": 111,
+      "timeUs": 8250000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 504,
+      "seq": 112,
+      "timeUs": 8400000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 504,
+      "seq": 113,
+      "timeUs": 8400000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 513,
+      "seq": 114,
+      "timeUs": 8550000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 513,
+      "seq": 115,
+      "timeUs": 8550000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 522,
+      "seq": 116,
+      "timeUs": 8700000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 522,
+      "seq": 117,
+      "timeUs": 8700000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 531,
+      "seq": 118,
+      "timeUs": 8850000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 531,
+      "seq": 119,
+      "timeUs": 8850000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 540,
+      "seq": 120,
+      "timeUs": 9000000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 540,
+      "seq": 121,
+      "timeUs": 9000000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 549,
+      "seq": 122,
+      "timeUs": 9150000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 549,
+      "seq": 123,
+      "timeUs": 9150000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 558,
+      "seq": 124,
+      "timeUs": 9300000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 558,
+      "seq": 125,
+      "timeUs": 9300000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 567,
+      "seq": 126,
+      "timeUs": 9450000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 567,
+      "seq": 127,
+      "timeUs": 9450000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 576,
+      "seq": 128,
+      "timeUs": 9600000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 576,
+      "seq": 129,
+      "timeUs": 9600000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 585,
+      "seq": 130,
+      "timeUs": 9750000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 585,
+      "seq": 131,
+      "timeUs": 9750000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 594,
+      "seq": 132,
+      "timeUs": 9900000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 594,
+      "seq": 133,
+      "timeUs": 9900000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 603,
+      "seq": 134,
+      "timeUs": 10050000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 603,
+      "seq": 135,
+      "timeUs": 10050000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 612,
+      "seq": 136,
+      "timeUs": 10200000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 612,
+      "seq": 137,
+      "timeUs": 10200000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 621,
+      "seq": 138,
+      "timeUs": 10350000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 621,
+      "seq": 139,
+      "timeUs": 10350000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 630,
+      "seq": 140,
+      "timeUs": 10500000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 630,
+      "seq": 141,
+      "timeUs": 10500000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 639,
+      "seq": 142,
+      "timeUs": 10650000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 639,
+      "seq": 143,
+      "timeUs": 10650000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 648,
+      "seq": 144,
+      "timeUs": 10800000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 648,
+      "seq": 145,
+      "timeUs": 10800000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 657,
+      "seq": 146,
+      "timeUs": 10950000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 657,
+      "seq": 147,
+      "timeUs": 10950000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 666,
+      "seq": 148,
+      "timeUs": 11100000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 666,
+      "seq": 149,
+      "timeUs": 11100000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 675,
+      "seq": 150,
+      "timeUs": 11250000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 675,
+      "seq": 151,
+      "timeUs": 11250000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 684,
+      "seq": 152,
+      "timeUs": 11400000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 684,
+      "seq": 153,
+      "timeUs": 11400000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 693,
+      "seq": 154,
+      "timeUs": 11550000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 693,
+      "seq": 155,
+      "timeUs": 11550000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 702,
+      "seq": 156,
+      "timeUs": 11700000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 702,
+      "seq": 157,
+      "timeUs": 11700000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 711,
+      "seq": 158,
+      "timeUs": 11850000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 711,
+      "seq": 159,
+      "timeUs": 11850000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 720,
+      "seq": 160,
+      "timeUs": 12000000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 720,
+      "seq": 161,
+      "timeUs": 12000000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 729,
+      "seq": 162,
+      "timeUs": 12150000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 729,
+      "seq": 163,
+      "timeUs": 12150000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 738,
+      "seq": 164,
+      "timeUs": 12300000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 738,
+      "seq": 165,
+      "timeUs": 12300000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 747,
+      "seq": 166,
+      "timeUs": 12450000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 747,
+      "seq": 167,
+      "timeUs": 12450000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 756,
+      "seq": 168,
+      "timeUs": 12600000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 756,
+      "seq": 169,
+      "timeUs": 12600000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 765,
+      "seq": 170,
+      "timeUs": 12750000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 765,
+      "seq": 171,
+      "timeUs": 12750000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 774,
+      "seq": 172,
+      "timeUs": 12900000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 774,
+      "seq": 173,
+      "timeUs": 12900000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 783,
+      "seq": 174,
+      "timeUs": 13050000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 783,
+      "seq": 175,
+      "timeUs": 13050000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 792,
+      "seq": 176,
+      "timeUs": 13200000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 792,
+      "seq": 177,
+      "timeUs": 13200000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 801,
+      "seq": 178,
+      "timeUs": 13350000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 801,
+      "seq": 179,
+      "timeUs": 13350000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 810,
+      "seq": 180,
+      "timeUs": 13500000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 810,
+      "seq": 181,
+      "timeUs": 13500000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 819,
+      "seq": 182,
+      "timeUs": 13650000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 819,
+      "seq": 183,
+      "timeUs": 13650000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 828,
+      "seq": 184,
+      "timeUs": 13800000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 828,
+      "seq": 185,
+      "timeUs": 13800000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 837,
+      "seq": 186,
+      "timeUs": 13950000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 837,
+      "seq": 187,
+      "timeUs": 13950000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 846,
+      "seq": 188,
+      "timeUs": 14100000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 846,
+      "seq": 189,
+      "timeUs": 14100000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 855,
+      "seq": 190,
+      "timeUs": 14250000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 855,
+      "seq": 191,
+      "timeUs": 14250000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 864,
+      "seq": 192,
+      "timeUs": 14400000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 864,
+      "seq": 193,
+      "timeUs": 14400000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 873,
+      "seq": 194,
+      "timeUs": 14550000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 873,
+      "seq": 195,
+      "timeUs": 14550000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 882,
+      "seq": 196,
+      "timeUs": 14700000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 882,
+      "seq": 197,
+      "timeUs": 14700000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 891,
+      "seq": 198,
+      "timeUs": 14850000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 891,
+      "seq": 199,
+      "timeUs": 14850000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 900,
+      "seq": 200,
+      "timeUs": 15000000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 900,
+      "seq": 201,
+      "timeUs": 15000000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 909,
+      "seq": 202,
+      "timeUs": 15150000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 909,
+      "seq": 203,
+      "timeUs": 15150000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 918,
+      "seq": 204,
+      "timeUs": 15300000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 918,
+      "seq": 205,
+      "timeUs": 15300000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 927,
+      "seq": 206,
+      "timeUs": 15450000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 927,
+      "seq": 207,
+      "timeUs": 15450000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 936,
+      "seq": 208,
+      "timeUs": 15600000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 936,
+      "seq": 209,
+      "timeUs": 15600000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 945,
+      "seq": 210,
+      "timeUs": 15750000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 945,
+      "seq": 211,
+      "timeUs": 15750000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 954,
+      "seq": 212,
+      "timeUs": 15900000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 954,
+      "seq": 213,
+      "timeUs": 15900000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 963,
+      "seq": 214,
+      "timeUs": 16050000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 963,
+      "seq": 215,
+      "timeUs": 16050000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 972,
+      "seq": 216,
+      "timeUs": 16200000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 972,
+      "seq": 217,
+      "timeUs": 16200000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 981,
+      "seq": 218,
+      "timeUs": 16350000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 981,
+      "seq": 219,
+      "timeUs": 16350000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 990,
+      "seq": 220,
+      "timeUs": 16500000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 990,
+      "seq": 221,
+      "timeUs": 16500000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 999,
+      "seq": 222,
+      "timeUs": 16650000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 999,
+      "seq": 223,
+      "timeUs": 16650000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1008,
+      "seq": 224,
+      "timeUs": 16800000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1008,
+      "seq": 225,
+      "timeUs": 16800000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1017,
+      "seq": 226,
+      "timeUs": 16950000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1017,
+      "seq": 227,
+      "timeUs": 16950000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1026,
+      "seq": 228,
+      "timeUs": 17100000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1026,
+      "seq": 229,
+      "timeUs": 17100000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1035,
+      "seq": 230,
+      "timeUs": 17250000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1035,
+      "seq": 231,
+      "timeUs": 17250000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1044,
+      "seq": 232,
+      "timeUs": 17400000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1044,
+      "seq": 233,
+      "timeUs": 17400000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1053,
+      "seq": 234,
+      "timeUs": 17550000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1053,
+      "seq": 235,
+      "timeUs": 17550000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1062,
+      "seq": 236,
+      "timeUs": 17700000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1062,
+      "seq": 237,
+      "timeUs": 17700000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1071,
+      "seq": 238,
+      "timeUs": 17850000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1071,
+      "seq": 239,
+      "timeUs": 17850000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1080,
+      "seq": 240,
+      "timeUs": 18000000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1080,
+      "seq": 241,
+      "timeUs": 18000000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1089,
+      "seq": 242,
+      "timeUs": 18150000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1089,
+      "seq": 243,
+      "timeUs": 18150000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1098,
+      "seq": 244,
+      "timeUs": 18300000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1098,
+      "seq": 245,
+      "timeUs": 18300000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1107,
+      "seq": 246,
+      "timeUs": 18450000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1107,
+      "seq": 247,
+      "timeUs": 18450000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1116,
+      "seq": 248,
+      "timeUs": 18600000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1116,
+      "seq": 249,
+      "timeUs": 18600000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1125,
+      "seq": 250,
+      "timeUs": 18750000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1125,
+      "seq": 251,
+      "timeUs": 18750000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1134,
+      "seq": 252,
+      "timeUs": 18900000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1134,
+      "seq": 253,
+      "timeUs": 18900000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1143,
+      "seq": 254,
+      "timeUs": 19050000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1143,
+      "seq": 255,
+      "timeUs": 19050000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1152,
+      "seq": 256,
+      "timeUs": 19200000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1152,
+      "seq": 257,
+      "timeUs": 19200000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1161,
+      "seq": 258,
+      "timeUs": 19350000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.14769230769230768,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1161,
+      "seq": 259,
+      "timeUs": 19350000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1170,
+      "seq": 260,
+      "timeUs": 19500000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.4123076923076923,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1170,
+      "seq": 261,
+      "timeUs": 19500000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1179,
+      "seq": 262,
+      "timeUs": 19650000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.676923076923077,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1179,
+      "seq": 263,
+      "timeUs": 19650000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1188,
+      "seq": 264,
+      "timeUs": 19800000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1188,
+      "seq": 265,
+      "timeUs": 19800000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1197,
+      "seq": 266,
+      "timeUs": 19950000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.2683333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1197,
+      "seq": 267,
+      "timeUs": 19950000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1206,
+      "seq": 268,
+      "timeUs": 20100000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1206,
+      "seq": 269,
+      "timeUs": 20100000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1215,
+      "seq": 270,
+      "timeUs": 20250000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1215,
+      "seq": 271,
+      "timeUs": 20250000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1224,
+      "seq": 272,
+      "timeUs": 20400000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.4062222222222222,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1224,
+      "seq": 273,
+      "timeUs": 20400000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1233,
+      "seq": 274,
+      "timeUs": 20550000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.09277777777777779,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1233,
+      "seq": 275,
+      "timeUs": 20550000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1242,
+      "seq": 276,
+      "timeUs": 20700000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1242,
+      "seq": 277,
+      "timeUs": 20700000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1251,
+      "seq": 278,
+      "timeUs": 20850000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.5573333333333333,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1251,
+      "seq": 279,
+      "timeUs": 20850000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1260,
+      "seq": 280,
+      "timeUs": 21000000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.28692307692307695,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1260,
+      "seq": 281,
+      "timeUs": 21000000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1269,
+      "seq": 282,
+      "timeUs": 21150000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.28,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1269,
+      "seq": 283,
+      "timeUs": 21150000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1278,
+      "seq": 284,
+      "timeUs": 21300000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.7084444444444444,
+        "v": 0.5446153846153846,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1278,
+      "seq": 285,
+      "timeUs": 21300000
+    },
+    {
+      "source": "pointer",
+      "kind": "down",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1287,
+      "seq": 286,
+      "timeUs": 21450000
+    },
+    {
+      "source": "pointer",
+      "kind": "up",
+      "payload": {
+        "pointerId": 1,
+        "u": 0.8972222222222223,
+        "v": 0.5653846153846154,
+        "viewportAspect": 0.6923076923076923
+      },
+      "tickIndex": 1287,
+      "seq": 287,
+      "timeUs": 21450000
+    }
+  ]
+}

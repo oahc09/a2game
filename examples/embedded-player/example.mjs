@@ -59,7 +59,16 @@ $('sound').onclick=async()=>{
  try{localStorage.setItem(soundKey,sound?'on':'off');}catch{}
  if(!await player.setFeedbackSound(sound)&&sound)$('sound').textContent='声音：等待启用';
 };
-$('start').onclick=()=>{if(sound)void player.setFeedbackSound(true);player.start();focusCanvas();};
+const businessPlayer=document.documentElement.hasAttribute('data-business-player');
+$('start').onclick=()=>{
+ if(businessPlayer){document.documentElement.removeAttribute('data-home');$('returnHome').hidden=false;}
+ if(sound)void player.setFeedbackSound(true);player.start();focusCanvas();
+};
+$('returnHome').onclick=async()=>{
+ cancelInputs();$('returnHome').disabled=true;
+ try{await player.dispose();location.reload();}
+ catch(error){$('status').textContent='返回主页失败：'+error.message;$('returnHome').disabled=false;}
+};
 $('pause').onclick=()=>{if(player.status()==='playing'){cancelInputs();player.pause();}else if(player.status()==='paused'){player.resume();focusCanvas();}};
 $('restart').onclick=()=>{cancelInputs();player.restart();focusCanvas();};
 $('dispose').onclick=()=>{cancelInputs();void player.dispose();};

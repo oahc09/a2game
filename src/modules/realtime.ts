@@ -96,6 +96,10 @@ function validateConfig(c:Readonly<JsonRecord>):void {
         if(!isRecord(s)||c.weapon!=='projectile'||c.fireDirection!=='up'||c.autoTarget===true||c.aimPath!==undefined||
            !integer(s.intervalTicks,1,36000)||!integer(s.doubleShotTicks,1,36000)||!integer(s.doubleShotOffset,1,1000)||
            !integer(s.bombCapacity,1,16)||!integer(s.fallSpeed,1,128)||!integer(s.halfSize,16,Math.floor(Math.min(Number(c.width),Number(c.height))/3)))err('Invalid shooter supply configuration');
+        const area=s.bombArea;
+        if(area!==undefined&&(!isRecord(area)||!integer(area.minX,0,Number(c.width))||!integer(area.maxX,1,Number(c.width))||
+            !integer(area.minY,0,Number(c.height))||!integer(area.maxY,1,Number(c.height))||
+            area.minX>=area.maxX||area.minY>=area.maxY))err('Invalid bomb area');
     }
 }
 
@@ -178,7 +182,7 @@ export function simulateIntegerWorld(ctx:ModuleContext):ModuleResult {
     };
     const survival=isRecord(c.survival)?c.survival:undefined;
     const award=(points:number)=>{w.score=survival?Math.min(100000000,w.score+points):w.score+points;};
-    const supplies=c.shooterSupplies as {intervalTicks:number;doubleShotTicks:number;doubleShotOffset:number;bombCapacity:number;fallSpeed:number;halfSize:number}|undefined;
+    const supplies=c.shooterSupplies as {intervalTicks:number;doubleShotTicks:number;doubleShotOffset:number;bombCapacity:number;fallSpeed:number;halfSize:number;bombArea?:{minX:number;maxX:number;minY:number;maxY:number}}|undefined;
     if(supplies&&(!integer(w.bombs,0,supplies.bombCapacity)||!integer(w.doubleShotUntil,0,Number.MAX_SAFE_INTEGER)))err('Invalid shooter supply state');
     if(supplies&&actor&&ctx.tickIndex>0&&ctx.tickIndex%supplies.intervalTicks===0){
         const half=supplies.halfSize,y=Number(c.height)-half;
@@ -189,7 +193,10 @@ export function simulateIntegerWorld(ctx:ModuleContext):ModuleResult {
     }
     if(supplies&&actor&&press('bomb')&&w.bombs!>0){
         w.bombs=w.bombs!-1;
-        const targets=w.bodies.filter(b=>b.kind==='target'&&b.team!==actor.team&&b.hp>0).sort((a,b)=>stableCompare(a.id,b.id));
+        const area=supplies.bombArea;
+        const targets=w.bodies.filter(b=>b.kind==='target'&&b.team!==actor.team&&b.hp>0&&
+            (!area||(b.x+b.hx>area.minX&&b.x-b.hx<area.maxX&&b.y+b.hy>area.minY&&b.y-b.hy<area.maxY)))
+            .sort((a,b)=>stableCompare(a.id,b.id));
         emit('combat.bomb',{id:actor.id,remaining:w.bombs,targets:targets.length});
         for(const target of targets)damage(target,target.hp,actor.id,actor.id,true);
     }

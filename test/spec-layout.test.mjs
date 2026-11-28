@@ -13,7 +13,7 @@ const read=p=>JSON.parse(readFileSync(resolve(root,p))),sha=b=>createHash('sha25
 // Explicit post-migration public-contract revisions; never qualify old evidence for new bytes.
 const publicContractRevisions={
   "specs/v0.1/capabilities/a2game.input.touch.select.capability.json": {before: "f455ce06a808b6149181d02356913f423d77498db0ebcc23f21215b25d6843a7", current: "38c79975d1531aee6f22ad9bdf0f5043178262390adb9f9f9aaf3eb354a1e522"},
-  "specs/v0.1/capabilities/a2game.puzzle.tray.capability.json": {before: "3a1f42b0a5f39cef09a495e49e14d5c0f3044c021aece78c7d3e5defe688156f", current: "e5b91053e76dae27b353af9d1593b4392c8e6f705bd38fadbc2156ac5f6b7884"},
+  "specs/v0.1/capabilities/a2game.puzzle.tray.capability.json": {before: "3a1f42b0a5f39cef09a495e49e14d5c0f3044c021aece78c7d3e5defe688156f", current: "28af18dbbcb61a4bb355f9dccd87b77bda64ca8282024914b1ff99bcfea69595"},
   "specs/v0.1/capabilities/a2game.realtime.input-control.capability.json": {before: "829fad8bc8992ba893b2e7504a0a064695555d1ae60827922487d085382aa87f", current: "b2fb0d80d46357e97debc2d079c58d5c9a89770150ccbb5c546e1492f6d25515"},
   "specs/v0.1/capabilities/a2game.physics.rigid3d.capability.json": {before: "27993268426195158afb371f4d28b4742f230f3b6930e40cb5da8962627afb13", current: "a39d165d329f48677cbf4a729a37b9204d3c11409ba366e8ceb3273076a91520"},
   "specs/v0.1/capabilities/a2game.input.gamepad.axis2.capability.json": {
@@ -38,7 +38,7 @@ const publicContractRevisions={
   },
   "specs/v0.1/capabilities/a2game.realtime.world.capability.json": {
     "before": "b0e237589ccd1173649e20377b5f3dd0a7d822a91b9be4aa406a7a6eceb96da6",
-    "current": "9e1f93d60855a7f8feb0a11bcd884f956590a6e0cede5b5b113875a574ec36d3"
+    "current": "ecbf3c0c1dcc71aecb9e2fc06791f7fc7d8b8e4763ec45d988f45452b72bb92e"
   },
   "specs/v0.1/capabilities/a2game.strategy.tower-defense.capability.json": {
     "before": "6ae334f9e6fcc4278176750174635c1848ce3fac977eefacfa98ce15806b9859",

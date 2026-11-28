@@ -15,7 +15,7 @@ export function createPuzzleSave(definition,registry,getStorage=()=>globalThis.l
  const tray=component.capability.id==='a2game.puzzle.tray';
  if(!tray&&component.capability.id!=='a2game.puzzle.swap')return null;
  const config=component.config,{statePath,tilePointer,trayTools,selectActions,matchTools,settleTicksPerWave}=config;
- const stride=1+16*(settleTicksPerWave??0);
+ const stride=1+(tray?config.traySettleTicks??0:16*(settleTicksPerWave??0));
  const allowedActions=tray?[config.undoAction,trayTools.moveOutAction,trayTools.shuffleAction,...trayTools.returnActions].filter(Boolean):[];
  const gameSha256=sha256Canonical(definition),manifestDigest=capabilityManifestDigest(registry.list());
  const prefix=`a2game.${tray?'tray':'swap'}-save.v1.${definition.id}.`;
@@ -75,7 +75,7 @@ export function createPuzzleSave(definition,registry,getStorage=()=>globalThis.l
    runtime=new HeadlessRuntime(definition,registry);
    replayNormalizedInputTrace(runtime,trace(saved.journal));
    if(runtime.status!=='playing'||snapshotDigest(runtime,statePath)!==saved.stateSha256)throw Error('Save result differs');
-   if(settleTicksPerWave){
+   if(stride>1){
     const wait=readPointer(runtime.observe().state,statePath).settleUntilTick-runtime.tickIndex;
     if(wait>0)runtime.step(wait);
    }

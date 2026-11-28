@@ -73,6 +73,7 @@
           "required": ["action", "centers", "size", "scene"],
           "additionalProperties": false
         },
+        "traySettleTicks": {"type": "integer", "minimum": 1, "maximum": 24},
         "trayTools": {
           "type": "object",
           "properties": {

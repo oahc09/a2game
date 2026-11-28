@@ -127,7 +127,16 @@ export function createContentService({python,maxReleases=32,storageDirectory=nul
       const result=await validateFull(python,{text,game,manifests});
       const plan=compileGame(game,makeRegistry());assertProfile(plan.definition,plan.effective);
       const runtime=new HeadlessRuntime(plan.definition,makeRegistry());
-      try{projectPresentation(game,runtime.observe());runtime.start();runtime.step(1);projectPresentation(game,runtime.observe());}finally{runtime.dispose();}
+      try{
+        projectPresentation(game,runtime.observe());
+        runtime.start();runtime.step(1);
+        const opening=runtime.observe();
+        if(opening.events.some(event=>event.type==='puzzle.deadboard'&&event.payload.recovered===false)){
+          const message='三消初态没有合法交换，开场洗牌也未找到可推进的棋盘。';
+          throw new ContentError('A2G_E_CAP_CONFIG',message,422,'semantic',[{pointer:'/state',message}]);
+        }
+        projectPresentation(game,opening);
+      }finally{runtime.dispose();}
       const resources=assetPolicy.resolve(game);assertContext();return {...result,resources};
     }catch(error){
       if(error instanceof A2GameError)error=new ContentError(error.code,error.message,422,'semantic',[{...error.info,pointer:error.info.jsonPointer??'',message:error.message}]);

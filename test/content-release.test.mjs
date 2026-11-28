@@ -14,6 +14,26 @@ before(async()=>{service=createContentService();server=createPlayerServer({conte
 after(async()=>{server.closeAllConnections();await new Promise(done=>server.close(done));});
 const upload=(value,headers={})=>fetch(`${origin}/api/releases`,{method:'POST',headers:{'Content-Type':'application/json',...headers},body:typeof value==='string'?value:JSON.stringify(value)});
 
+test('complete admission rejects a dead opening unless startup recovery finds a playable board',async()=>{
+ const directory=join(root,'games/business-complete/tideglass-match');
+ const definition=readJson(join(directory,'m01.game.json')),puzzle=definition.state.puzzle.initial;
+ const config=definition.scenes[0].entities[0].components[0].config;
+ puzzle.board=Array.from({length:25},(_,cell)=>(cell%5+Math.floor(cell/5))%5+1);
+ puzzle.display=[...puzzle.board];config.deadboardShuffle=false;
+ await assert.rejects(()=>service.release(JSON.stringify(definition)),error=>
+  error.code==='A2G_E_CAP_CONFIG'&&error.diagnostics[0].pointer==='/state/puzzle/initial/board');
+ config.deadboardShuffle=true;
+ assert.equal((await service.release(JSON.stringify(definition))).status,'PASS');
+ const impossible=readJson(join(directory,'m08.game.json')),initial=impossible.state.puzzle.initial;
+ const {outletLayout}=impossible.scenes[0].entities[0].components[0].config;
+ outletLayout.paths=[[0,5],[1,6]];outletLayout.outlets=[5];
+ initial.board=Array.from({length:25},(_,i)=>({0:14,1:1,5:2,6:3})[i]??0);
+ initial.pieceIds=initial.board.map((face,i)=>face?i:-1);
+ initial.display=initial.board.map(face=>face===14?24:face||-1);
+ await assert.rejects(()=>service.release(JSON.stringify(impossible)),error=>
+  error.code==='A2G_E_CAP_CONFIG'&&/开场洗牌/.test(error.message));
+});
+
 test('unlisted JSON is fully admitted and content/context integrity is checked before loading',async()=>{
   const variant=game();variant.id='org.a2game.tests.imported';variant.state.goal.initial=3;
   const response=await upload(variant);assert.equal(response.status,201);

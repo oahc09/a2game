@@ -244,7 +244,13 @@ if(status.qualityRun?.status==='PASS_REFERENCE'){
 }
 if(status.independentG3Run){
  try{
-  const run=status.independentG3Run,tasks=read(run.tasks),plan=read(run.plan),baseline=read('project/acceptance-baseline.json');
+  const run=status.independentG3Run,tasks=read(run.tasks),baseline=read('project/acceptance-baseline.json');
+  const historical=resolve(root,run.plan);
+  const locked=read('project/evidence-lock.json').files[run.plan];
+  const planBytes=readFileSync(existsSync(historical)?historical:resolve(root,'project/g3-preparation-plan.json'));
+  insist(locked?.bytes===planBytes.length&&locked.sha256===createHash('sha256').update(planBytes).digest('hex'),
+    'G3: preparation plan does not match the historical evidence lock');
+  const plan=JSON.parse(planBytes);
   insist(tasks.format==='a2game-g3-tasks'&&tasks.tasks.length===37&&JSON.stringify(tasks.tasks.map(t=>t.id).sort())===JSON.stringify(baseline.ids),'G3: natural-language task identities differ from frozen 32+5');
   insist(plan.format==='a2game-g3-plan'&&plan.tasks.length===37&&plan.G3==='NOT_RUN'&&JSON.stringify(plan.tasks.map(t=>t.id).sort())===JSON.stringify(baseline.ids),'G3: missing 37-task first-variant plan');
   for(const t of plan.tasks)insist(createHash('sha256').update(JSON.stringify(t.prompt)).digest('hex')===t.promptSha256,'G3: prompt digest differs: '+t.id);

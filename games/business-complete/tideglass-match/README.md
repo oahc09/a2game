@@ -13,8 +13,9 @@
 - [潮口运珠](m08.game.json)让潮珠经过指定重力路径落入出口。
 - [交叉潮线](combos/m09.game.json)、[交潮爆发](combos/m10.game.json)与[虹线齐鸣](combos/m11.game.json)练习三种特殊块组合。
 - [潮汇终章](m12.game.json)两步内完成双色、破冰碎箱和潮珠目标。局内各有一次锤子、强制交换和洗牌，刷新可保留棋盘与道具库存。通关见证无需道具。
+- [深潮回响](m13.game.json)是通关主线后的长挑战。在十步内分别收集十八枚青玉和紫晶，两种颜色都需要留意。收集未完成时用尽十步即失败。刷新后可继续最后一次已经结算的棋盘。
 
-十二关均有通过实际规则重放的通关 Trace，M01、M02 和 M12 另有失败路线。关卡依次解锁，浏览器刷新后保留关卡进度。
+十三关均有通过实际规则重放的通关 Trace，M01、M02、M12 和 M13 另有失败路线。关卡依次解锁。旧版前十二关的最佳成绩会在同站点继续保留，已完成前十二关的玩家可直接进入第十三关。
 
 关卡目录公开每关的 `baseScore`。通关至少一星，达到基准分的 1.5 倍（向上取整）或 2 倍分别获得二星或三星。地图保留成功局的最高分和对应星级。失败计零星。主关和组合变体均有[三星输入见证](star-witnesses.json)。
 
@@ -22,4 +23,4 @@
 
 六种组合可通过 `node scripts/serve-collection.mjs games/business-complete/tideglass-match/combos/collection.json` 体验。该入口包括 M09–M11 的三关基础版及三种可玩变体。
 
-用 `node scripts/package-player-sdk.mjs games/business-complete/tideglass-match/collection.json` 打包。静态 HTTP 打开包内的 `/player/collection.html`。十二主关已从独立静态包在两个引擎上通关。
+用 `node scripts/package-player-sdk.mjs --business=tideglassMatch` 打包。静态 HTTP 打开包内的 `/player/collection.html`。

@@ -1,5 +1,6 @@
 import {measureTextReadability} from './text-readability.mjs';
-import {createFrameMotion,projectPuzzleWaves} from './frame-motion.mjs';
+import {createFrameMotion} from './frame-motion.mjs';
+import {createPuzzlePresentation} from './puzzle-motion.mjs';
 import {createFeedbackAudio} from './feedback-audio.mjs';
 import {createEventFeedback} from './event-feedback.mjs';
 import {createPointerHost,hasTouchStick} from './pointer-host.mjs';
@@ -22,6 +23,7 @@ const params=new URLSearchParams(location.search);
 const engines=createPlayerEngineRegistry().register({id:'preview',label:'Canvas2D Preview',create:({canvas})=>new CanvasPreviewAdapter(canvas)});
 if(params.get('embed')==='1')document.documentElement.classList.add('embedded');
 const frameMotion=params.get('motion')==='1'?createFrameMotion():null;
+const puzzlePresentation=frameMotion?createPuzzlePresentation():null;
 const feedbackAudio=createFeedbackAudio(),eventFeedback=createEventFeedback({onSound:name=>feedbackAudio.play(name)});
 let waitingToStart=false;
 let scoreRecord,puzzleSave;
@@ -55,13 +57,13 @@ async function createAdapter(mode){
  return engines.create(mode==='air'?'cocosairjs':mode,{canvas:dom.GameCanvas,renderSetup:projectRenderSetup(definition),resources,signal:listeners.signal});
 }
 function observation(){return runtime?.observe(puzzleSave?undefined:{recentEvents:256});}
-function updateInfo(obs){
+function updateInfo(obs,settling=false){
  puzzleSave?.observe(runtime,obs);
  const localScore=records?.update(obs),recordedScore=scoreRecord?.observe(obs);
  const settlement=localScore?.settlement??recordedScore?.settlement;
  const statusLabels={ready:'等待开始',playing:'进行中',paused:'已暂停',won:'已通关',lost:'本局结束',stopped:'对局已结束',error:'运行异常'};
  dom.status.textContent=statusLabels[obs.flow.status]??obs.flow.status;dom.status.className=['won','playing'].includes(obs.flow.status)?'':['paused','stopped'].includes(obs.flow.status)?'warn':'error';
- if(dom.status.dataset.flowStatus!==obs.flow.status){
+ if(!settling&&dom.status.dataset.flowStatus!==obs.flow.status){
    dom.status.dataset.flowStatus=obs.flow.status;
    document.getElementById('resultMessage').textContent=({won:'目标已完成。点击「重新开始」再玩一局。',lost:'这次未完成目标。点击「重新开始」重试。',paused:'游戏和计时已暂停。点击「继续」恢复。',stopped:'本局已结束。点击「重新开始」开启新一局。'})[obs.flow.status]??'';
    const result=({won:['已通关','目标已完成'],lost:['本局结束','目标未完成'],stopped:['对局已结束','可以重新开始']})[obs.flow.status];
@@ -86,7 +88,7 @@ function updateInfo(obs){
    el.disabled=!(definition.inputs.actions.some(x=>x.id===el.dataset.action)) || obs.flow.status!=='playing';
  }
 }
-function render(){if(!runtime||!adapter||adapter.disposed||disposal)return;if(traceRecorder?.diagnostics().overflow){finishTrace=false;document.getElementById('traceStatus').textContent='录制超过 4096 个样本，已停止；请重开并缩短录制。';document.getElementById('traceExport').disabled=true;}if(finishTrace){const snapshot=runtime.snapshot();if(!snapshot.inputQueue.length&&!snapshot.rawQueue.length){traceRecorder.stop(snapshot.tickIndex);finishTrace=false;document.getElementById('traceStatus').textContent='录制已结束；数据仅保存在本页内存，可导出。';document.getElementById('traceExport').disabled=false;}}const o=observation();const target=projectPresentation(definition,o);if(effectsEnabled||feedbackAudio.diagnostics().enabled)eventFeedback.capture(definition,o,{visual:effectsEnabled});const decorated=effectsEnabled?eventFeedback.project(target):target;const frameTime=o.state.puzzle?.settleUntilTick===undefined?undefined:o.tickIndex*1000/definition.world.clock.tickHz;adapter.draw(frameMotion?projectPuzzleWaves(definition,o,frameMotion.project(decorated,frameTime)):decorated);updateInfo(o);}
+function render(){if(!runtime||!adapter||adapter.disposed||disposal)return;if(traceRecorder?.diagnostics().overflow){finishTrace=false;document.getElementById('traceStatus').textContent='录制超过 4096 个样本，已停止；请重开并缩短录制。';document.getElementById('traceExport').disabled=true;}if(finishTrace){const snapshot=runtime.snapshot();if(!snapshot.inputQueue.length&&!snapshot.rawQueue.length){traceRecorder.stop(snapshot.tickIndex);finishTrace=false;document.getElementById('traceStatus').textContent='录制已结束；数据仅保存在本页内存，可导出。';document.getElementById('traceExport').disabled=false;}}const o=observation();const target=projectPresentation(definition,o);if(effectsEnabled||feedbackAudio.diagnostics().enabled)eventFeedback.capture(definition,o,{visual:effectsEnabled});const decorated=effectsEnabled?eventFeedback.project(target):target;const frameTime=o.state.puzzle?.settleUntilTick===undefined?undefined:o.tickIndex*1000/definition.world.clock.tickHz;const motion=puzzlePresentation?.project(definition,o,frameMotion.project(decorated,frameTime),{manual:manualClock,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches});adapter.draw(motion?.frame??decorated);updateInfo(o,motion?.settling);}
 function sendAction(action){
  adapter?.unlockAudio?.();
  if(!runtime||runtime.status!=='playing'||!definition.inputs.actions.some(x=>x.id===action))return;
@@ -175,7 +177,7 @@ function bindInputs(){
  });
  listen(dom.restart,'click',()=>{
    if(contextState!=='healthy')return;
-   waitingToStart=false;document.getElementById('readyPanel').hidden=true;eventFeedback.reset();frameMotion?.reset();puzzleSave?.reset();pointerHost?.stop();restartRuntime();mobileHost?.stop();gamepadHost?.stop();traceRecorder=createTraceRecorder(definition,()=>inputSequence++);finishTrace=false;inputSequence=0;carry=0;ts=0;document.getElementById('traceExport').disabled=true;dom.hint.textContent='已重开';render();
+   waitingToStart=false;document.getElementById('readyPanel').hidden=true;eventFeedback.reset();frameMotion?.reset();puzzlePresentation?.reset();puzzleSave?.reset();pointerHost?.stop();restartRuntime();mobileHost?.stop();gamepadHost?.stop();traceRecorder=createTraceRecorder(definition,()=>inputSequence++);finishTrace=false;inputSequence=0;carry=0;ts=0;document.getElementById('traceExport').disabled=true;dom.hint.textContent='已重开';render();
  });
  listen(dom.stageRestart,'click',()=>{dom.restart.click();if(runtime.status==='playing')canvas.focus({preventScroll:true});});
  listen(document.getElementById('prepareRestart'),'click',()=>{if(contextState!=='healthy')return;dom.restart.click();if(runtime.status==='playing'){pauseSession();waitingToStart=true;carry=0;ts=0;document.getElementById('readyPanel').hidden=false;render();}});
@@ -256,7 +258,7 @@ async function main(){
    listen(document.getElementById('sensorCalibrate'),'click',()=>mobileHost.calibrate());
    listen(document.getElementById('sensorStop'),'click',()=>{mobileHost.stop();});
    document.getElementById('traceStart').disabled=definition.inputs.traceRecording!=='user-opt-in';
-   listen(document.getElementById('traceStart'),'click',()=>{waitingToStart=false;document.getElementById('readyPanel').hidden=true;eventFeedback.reset();frameMotion?.reset();puzzleSave?.reset();pointerHost?.stop();restartRuntime();mobileHost.stop();gamepadHost.stop();inputSequence=0;carry=0;ts=0;finishTrace=false;traceRecorder=createTraceRecorder(definition,()=>inputSequence++);traceRecorder.start();document.getElementById('traceExport').disabled=true;document.getElementById('traceStatus').textContent='正在录制；可随时结束，离开页面会释放数据。';render();});
+   listen(document.getElementById('traceStart'),'click',()=>{waitingToStart=false;document.getElementById('readyPanel').hidden=true;eventFeedback.reset();frameMotion?.reset();puzzlePresentation?.reset();puzzleSave?.reset();pointerHost?.stop();restartRuntime();mobileHost.stop();gamepadHost.stop();inputSequence=0;carry=0;ts=0;finishTrace=false;traceRecorder=createTraceRecorder(definition,()=>inputSequence++);traceRecorder.start();document.getElementById('traceExport').disabled=true;document.getElementById('traceStatus').textContent='正在录制；可随时结束，离开页面会释放数据。';render();});
    listen(document.getElementById('traceStop'),'click',()=>{if(traceRecorder.diagnostics().recording){finishTrace=true;render();}});
    listen(document.getElementById('traceExport'),'click',()=>{try{const trace=traceRecorder.export(),url=URL.createObjectURL(new Blob([JSON.stringify(trace,null,2)],{type:'application/json'})),link=document.createElement('a');link.href=url;link.download=definition.id+'.input-trace.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(error){document.getElementById('traceStatus').textContent=error.message;}});
    adapter=await createAdapter(backendName);

@@ -10,6 +10,31 @@ const start=d=>{const r=new HeadlessRuntime(d,makeRegistry());r.start();return r
 const press=(r,action)=>{r.injectAction({action,phase:'press'});r.injectAction({action,phase:'release'});r.step();};
 const offscreenFile=name=>JSON.parse(readFileSync(`games/business-complete/skyline-patrol/${name}.json`,'utf8'));
 
+test('SHT-14 bombs preserve offscreen enemies and score only visible intersections',()=>{
+ const definition=offscreenFile('muzzle.game'),config=definition.scenes[0].entities[0].components[0].config;
+ const original=start(definition);
+ try{
+  original.step(1);press(original,'bomb');
+  const world=original.observe().state.world;
+  assert.equal(world.bombs,0);assert.equal(world.score,0);
+  assert.ok(world.bodies.some(body=>body.id==='scout--0-0'));
+ }finally{original.dispose();}
+ const {body:template}=config.waves[0];
+ definition.state.world.initial.bodies.push(
+  {...template,id:'visible',x:2400,y:17584,vy:0},
+  {...template,id:'touching',x:4200,y:17585,vy:0},
+  {...template,id:'pickup',kind:'pickup',team:0,x:6800,y:6000,vy:0,value:0}
+ );
+ const fixture=start(definition);
+ try{
+  press(fixture,'bomb');press(fixture,'bomb');
+  const world=fixture.observe().state.world;
+  assert.equal(world.score,100);
+  for(const id of ['touching','hero','pickup'])assert.ok(world.bodies.some(body=>body.id===id));
+  assert.ok(!world.bodies.some(body=>body.id==='visible'));
+ }finally{fixture.dispose();}
+});
+
 test('SHT-09 completes the projectile substeps before opposing contact regardless of object order',()=>{
  const base=offscreenFile('offscreen.game');
  for(const [targetId,shotId,reverse] of [['a-target','z-shot',false],['z-target','a-shot',true]])for(const hp of [1,2]){
