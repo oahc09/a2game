@@ -28,6 +28,13 @@ export interface VisualRepeat {
     omitItems?: number[];
     template: VisualNode[];
 }
+
+export function repeatPosition(repeat:VisualRepeat,index:number,cell=index):[number,number]{
+    return repeat.positions?.[index]??[
+        repeat.origin[0]+(cell%repeat.columns)*repeat.step[0],
+        repeat.origin[1]-Math.floor(cell/repeat.columns)*repeat.step[1]
+    ];
+}
 export interface Scene2DSpec {
     width: number; height: number;
     background: string;
@@ -227,7 +234,7 @@ export function projectPresentation(def:GameDefinition,obs:SessionObservation):P
             if(typeof item==='number'&&repeat.omitItems?.includes(item))continue;
             const cell=repeat.indexMode==='cell'?item:i;
             if(!safeInteger(cell)||cell<0||cell>4095)fail('A2G_E_PRESENTATION','Repeat cell index invalid');
-            const pos=repeat.positions?.[i]??[repeat.origin[0]+(cell%repeat.columns)*repeat.step[0],repeat.origin[1]-Math.floor(cell/repeat.columns)*repeat.step[1]] as [number,number];
+            const pos=repeatPosition(repeat,i,cell);
             for(const template of repeat.template)emit(template,`${repeat.id}[${i}].${template.id}`,pos,item);
         }
     }

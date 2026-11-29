@@ -1,4 +1,4 @@
-import {projectPresentation} from '../dist/index.js';
+import {projectPresentation,repeatPosition} from '../dist/presentation.js';
 import {writeExisting} from '../dist/utils.js';
 
 function puzzleConfig(definition){
@@ -20,12 +20,9 @@ function repeatMotion(definition,observation,target,path,source,destination,t,sp
     if(destination.faces[Number(index)]===-1)return [];
     if(id<0||id===undefined)return [command];
     const repeat=repeats.find(entry=>entry.id===name),before=positions.get(id);
-    const to=command.at,anchor=cell=>repeat.positions?.[cell]??[
-      repeat.origin[0]+(cell%repeat.columns)*repeat.step[0],
-      repeat.origin[1]+Math.floor(cell/repeat.columns)*repeat.step[1]
-    ];
+    const to=command.at,anchor=(snapshot,cell)=>repeatPosition(repeat,cell,repeat.indexMode==='cell'?snapshot.faces[cell]:cell);
     const from=before===undefined?spawnOffset?.(id,to)??to:
-      to.map((v,axis)=>v+anchor(before)[axis]-anchor(Number(index))[axis]);
+      to.map((v,axis)=>v+anchor(source,before)[axis]-anchor(destination,Number(index))[axis]);
     return [{...command,id:`${name}:piece:${id}${suffix}`,at:interpolate(from,to,t)}];
   });
   return {...target,commands:[...target.commands.filter(command=>!belongs(command)),...commands]};
@@ -49,7 +46,7 @@ export function createPuzzlePresentation(){
         const {ids,faces,previousIds,clearedSlots,cardId,reserveSlot,ticks}=plan.payload;
         const p=elapsed/ticks,fly=Math.min(1,p*1.65),clear=p<.72?[]:clearedSlots;
         const reserve=definition.presentation.scene2d?.repeat?.find(repeat=>repeat.source.state===config.statePath+'/trayTools/reserveFaces');
-        const origin=reserveSlot>=0&&reserve?.origin?[reserve.origin[0]+reserveSlot*reserve.step[0],reserve.origin[1]]:
+        const origin=reserveSlot>=0&&reserve?repeatPosition(reserve,reserveSlot):
           config.tilePointer.centers[cardId];
         return {settling:true,frame:repeatMotion(definition,observation,frame,config.statePath+'/tray',
           {ids:previousIds},{ids,faces:faces.map((face,slot)=>clear.includes(slot)?-1:face)},fly,

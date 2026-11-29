@@ -5,7 +5,7 @@ import {loadStaticCollection,staticDelivery} from './static-delivery.mjs';
 import {scoreStars,starThresholds} from './score-record.mjs';
 import {readPointer} from '../dist/utils.js';
 const $=id=>document.getElementById(id),params=new URLSearchParams(location.search);
-let collection,index=0,loading=true,awaitingDocument=true,lastMoves=0,lastFlow='',completed={},flowObserver;
+let collection,index=0,loading=true,awaitingDocument=true,lastMoves=0,lastFlow='',completed={};
 let actionRuntime, stateRuntime, puzzleStatePath;
 const audio=createFeedbackAudio();
 let soundWanted=false,activatingSound=false;
@@ -112,7 +112,6 @@ function saveWin(){
 function action(id){if(loading||api()?.getState().flow.status!=='playing')return;frame.contentDocument.querySelector(`[data-action="${id}"]`)?.click();}
 async function load(n){
   if(!isUnlocked(n))return;
-  flowObserver?.disconnect();
   $('levelActions').hidden=true;$('levelHud').hidden=true;
   loading=true;awaitingDocument=true;index=n;lastMoves=0;lastFlow='';$('message').textContent='正在加载…';$('next').hidden=true;
   backend.disabled=true;for(const button of $('levels').children)button.disabled=true;
@@ -128,7 +127,6 @@ $('collectionBack').onclick=async()=>{
   if(loading||currentScreen!=='play')return;
   showHome();
   $('startCollection').disabled=true;
-  flowObserver?.disconnect();
   try{await api()?.dispose();frame.removeAttribute('src');}
   catch(error){showFailure(error);}
   finally{$('startCollection').disabled=false;}
@@ -153,10 +151,8 @@ frame.addEventListener('load',()=>{
   doc?.addEventListener('keydown',event=>{if(event.repeat||event.defaultPrevented)return;if(event.code==='KeyR'){event.preventDefault();retry();}if(event.code==='KeyP'){event.preventDefault();togglePause();}});
   const status=doc?.getElementById('status');
   if(!status||!collection)return;
-  const recordWin=()=>{if(status.dataset.flowStatus==='won')saveWin();};
-  flowObserver=new MutationObserver(recordWin);
-  flowObserver.observe(status,{attributes:true,attributeFilter:['data-flow-status']});
-  recordWin();
+  doc.addEventListener('a2game-session-won',saveWin);
+  saveWin();
 });
 const poll=setInterval(()=>{
   if(awaitingDocument||currentScreen==='home')return;
@@ -195,7 +191,7 @@ const poll=setInterval(()=>{
   const latestMove=observation.events.findLast(event=>event.type==='puzzle.changed');
   const deadboard=latestShuffle&&(!latestMove||latestShuffle.tickIndex>=latestMove.tickIndex)?latestShuffle.payload:undefined;
   if(status==='won'){
-    if(lastFlow!=='won'){audio.play('success');saveWin();}
+    if(lastFlow!=='won')audio.play('success');
     const message=collection.progressive?(index===collection.levels.length-1?'全部关卡已完成。':'本关已完成，可以进入下一关。'):(index===collection.levels.length-1?'三盏灯都亮了。谢谢你，把光送回家。':'这一束光，回家了。');
     const baseScore=collection.levels[index].baseScore;
     const score=puzzle?.score;
@@ -217,7 +213,7 @@ function renderProgress(){[...$('levels').children].forEach((button,i)=>{
     isCompleted(i)?(collection.progressive?'已完成 ✓':'已点亮 ✓'):isUnlocked(i)?`参考 ${par} 步`:'尚未解锁';
 });}
 window.render_game_to_text=()=>JSON.stringify({collection:collection?.id,level:index,loading,game:loading?undefined:api()?.getState()});
-window.addEventListener('pagehide',()=>{flowObserver?.disconnect();clearInterval(poll);api()?.dispose();audio.dispose();});
+window.addEventListener('pagehide',()=>{clearInterval(poll);api()?.dispose();audio.dispose();});
 try{
   if(staticDelivery)collection=await loadStaticCollection();
   else{

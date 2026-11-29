@@ -7,6 +7,7 @@ import {extname,join,relative,resolve,sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {chromium} from 'playwright';
 import {threeGamesFingerprint} from './three-games-fingerprint.mjs';
+import {expectedCollectionView} from './serve-collection.mjs';
 
 const read=async file=>JSON.parse(await readFile(file,'utf8'));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -43,6 +44,8 @@ async function verifyStaticContent(id,root,inventory){
   }
   const lock=await packageModule(root,'player/static-delivery-lock.mjs');
   const collection=await read(join(root,'player/collection.static.json'));
+  assert.equal(sha256Canonical(collection),sha256Canonical(await expectedCollectionView(current[id].input,sha256Canonical)),
+    'Build the current collection and scoring configuration before browser acceptance');
   assert.equal(sha256Canonical(collection),lock.collectionDigest);
   assert.equal(lock.collectionDigest,inventory.collectionDigest);
   assert.equal(collection.id,inventory.collection);
@@ -138,11 +141,14 @@ async function exchange(page,sequence,index=0){
     const {game}=JSON.parse(window.render_game_to_text?.()??'{}');
     return game&&game.tickIndex>=game.state.puzzle.settleUntilTick;
   });
+  await dragSwap(page,sequence,index);
+  await waitMoves(page,index+1);
+}
+async function dragSwap(page,sequence,index){
   const at=await coordinates(canvasIn(page),8,10);
   const [from,,to]=sequence.events.slice(index*3,index*3+3);
   await page.mouse.move(...at(from.payload));await page.mouse.down();
   await page.mouse.move(...at(to.payload),{steps:4});await page.mouse.up();
-  await waitMoves(page,index+1);
 }
 
 async function shooter(page,engine){
@@ -342,7 +348,35 @@ try{
   const previous=levels.slice(0,-1);
   assert.equal(levels.at(-1).id,'m13');
   receipt.progressUpgrade=[];
+  receipt.winDuringAnimation=[];
   for(const engine of ['three','air']){
+    const critical=await browser.newPage();
+    try{
+      await critical.goto(`${origin}/tideglassMatch/player/collection.html?backend=${engine}`);
+      await enterCollection(critical);
+      await waitLevel(critical,0);
+      await critical.evaluate(()=>{
+        const iframe=document.getElementById('game');
+        const check=()=>{
+          const child=iframe.contentWindow;
+          const state=child.__a2game.getState();
+          if(state.flow.status!=='won'){requestAnimationFrame(check);return;}
+          sessionStorage.setItem('win-before-reload',JSON.stringify({score:state.state.puzzle.score,
+            animating:child.document.getElementById('status').dataset.flowStatus!=='won'}));
+          location.reload();
+        };
+        requestAnimationFrame(check);
+      });
+      const reloaded=critical.waitForEvent('framenavigated',frame=>frame===critical.mainFrame());
+      await dragSwap(critical,await trace('tideglass-match','m01-win-trace.json'),0);
+      await reloaded;
+      assert.deepEqual(await critical.evaluate(()=>JSON.parse(sessionStorage.getItem('win-before-reload'))),{score:30,animating:true});
+      await enterCollection(critical);
+      await waitLevel(critical,1);
+      assert.match(await critical.locator('#levels button').first().innerText(),/3 星 · 30 分/);
+      receipt.winDuringAnimation.push({engine,score:30,unlocked:'m02'});
+      console.log(engine,'PASS M01 saved before terminal animation completed');
+    }finally{await critical.close();}
     const page=await browser.newPage();
     try{
       const key=`a2game.collection.${collectionId}.${previous.map(level=>level.release).join('.')}`;

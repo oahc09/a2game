@@ -5,7 +5,7 @@ import {createHash} from 'node:crypto';
 import {createContentService} from './content-service.mjs';
 import {createPlayerServer} from './serve.mjs';
 
-export async function prepareCollection(file){
+async function readCollectionSources(file){
   const filename=await realpath(resolve(file)),base=dirname(filename);
   const text=await readFile(filename,'utf8');
   if(Buffer.byteLength(text)>65536)throw Error('Collection exceeds 64 KiB');
@@ -26,18 +26,25 @@ export async function prepareCollection(file){
     if(progressive&&createHash('sha256').update(bytes).digest('hex')!==level.sha256)throw Error(`Collection level digest mismatch: ${level.id}`);
     sources.push({level,text:bytes.toString('utf8')});
   }
-  const contentService=createContentService(),levels=[];
-  for(const {level,text} of sources){
-    const receipt=await contentService.release(text);
-    levels.push({id:level.id,title:level.title,hint:level.hint,par:level.par,release:receipt.sha256Jcs,
-      ...(progressive&&level.baseScore!==undefined?{baseScore:level.baseScore}:{})});
-  }
   const {instructions}=collection;
   if(instructions!==undefined&&(typeof instructions!=='string'||!instructions.trim()||instructions.length>500))throw Error('Invalid collection instructions');
-  const view={id:collection.id,title:collection.title,subtitle:collection.subtitle,levels,...(progressive?{progressive:true}:{}),
-    ...(instructions?{instructions}:{})};
+  return {sources,properties:{id:collection.id,title:collection.title,subtitle:collection.subtitle,...(progressive?{progressive:true}:{}),
+    ...(instructions?{instructions}:{})}};
+}
+async function collectionView(file,identify){
+  const {sources,properties}=await readCollectionSources(file),levels=[];
+  for(const {level,text} of sources){
+    levels.push({id:level.id,title:level.title,hint:level.hint,par:level.par,release:await identify(text),
+      ...(properties.progressive&&level.baseScore!==undefined?{baseScore:level.baseScore}:{})});
+  }
+  return {...properties,levels};
+}
+export async function prepareCollection(file){
+  const contentService=createContentService();
+  const view=await collectionView(file,async text=>(await contentService.release(text)).sha256Jcs);
   return {contentService,view};
 }
+export const expectedCollectionView=(file,identify)=>collectionView(file,text=>identify(JSON.parse(text)));
 export async function serveCollection(file,{port=0}={}){
   const {contentService,view}=await prepareCollection(file);
   const server=createPlayerServer({contentService,collections:new Map([[view.id,view]])});

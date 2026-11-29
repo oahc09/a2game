@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
-import {dirname,join,resolve,sep} from 'node:path';
+import {join,resolve,sep} from 'node:path';
 import {sha256Canonical} from '../dist/exact-hash.js';
 import {threeGamesFingerprint} from './three-games-fingerprint.mjs';
+import {expectedCollectionView} from './serve-collection.mjs';
 
 const read=async path=>JSON.parse(await readFile(path,'utf8'));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -102,6 +103,10 @@ if(deliveryFile){
   assert.equal(receipt.status,'PASS');
   assert.deepEqual(new Set(receipt.integrityRejections),new Set(ids));
   assert.equal(receipt.results.length,2*ids.length);
+  assert.deepEqual(receipt.winDuringAnimation,[
+    {engine:'three',score:30,unlocked:'m02'},
+    {engine:'air',score:30,unlocked:'m02'}
+  ],'Both engines must preserve M01 progress across a reload during the win animation');
   for(const id of ids){
     const root=resolve(receipt.packages[id]),output=resolve('output')+sep;
     assert.ok(root.startsWith(output),'Offline package must be in output');
@@ -113,12 +118,9 @@ if(deliveryFile){
     assert.deepEqual(receipt.inventories[id],{files:inventory.files.length,releases,sha256:sha(bytes)});
     if(input.levels){
       const delivered=await read(join(root,'player/collection.static.json'));
-      const sourceDirectory=dirname(deliveries[id].input);
-      const expected=await Promise.all(input.levels.map(async level=>({
-        id:level.id,release:sha256Canonical(await read(join(sourceDirectory,level.game)))
-      })));
-      assert.deepEqual(delivered.levels.map(({id,release})=>({id,release})),expected,
-        'Packaged collection must match the current GameSpecs and level order');
+      const expected=await expectedCollectionView(deliveries[id].input,sha256Canonical);
+      assert.equal(sha256Canonical(delivered),sha256Canonical(expected),
+        'Packaged collection must match current content, level order and scoring configuration');
     }else assert.equal(inventory.receipt.sha256Jcs,sha256Canonical(input),'Packaged game no longer matches current content');
     for(const {file,sha256} of inventory.files){
       const artifact=resolve(root,file);

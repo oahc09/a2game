@@ -10,6 +10,39 @@ import {collectibleFace,dropSpecialColumn,dropSpecialPath,planSpecialCombo,planS
 const game=name=>readJson(`${spec}/games/puzzle-${name}.game.json`);
 const runtime=definition=>{const r=new HeadlessRuntime(definition,makeRegistry());r.start();return r;};
 const act=(r,action)=>{r.injectAction({action,phase:'press'});r.injectAction({action,phase:'release'});r.step(1);};
+test('M02 vertical swap and first-wave falls use the published cell coordinates',()=>{
+ const dir='games/business-complete/tideglass-match/',definition=readJson(dir+'m02.game.json');
+ const trace=readJson(dir+'m02-win-trace.json');trace.events=trace.events.slice(0,3);
+ const r=new HeadlessRuntime(definition,makeRegistry());
+ try{
+  replayNormalizedInputTrace(r,trace);
+  const observation=r.observe(),frame=projectPresentation(definition,observation),motion=createPuzzlePresentation();
+  const swap=observation.events.find(event=>event.type==='puzzle.swap-motion');
+  const wave=observation.events.find(event=>event.type==='puzzle.wave-motion');
+  const position=(id,tick)=>motion.project(definition,{...observation,tickIndex:swap.tickIndex+1+tick},frame)
+    .frame.commands.find(command=>command.id===`board:piece:${id}.tile`).at;
+  const expected=cell=>{
+   const {x,y}=definition.inputs.actions[cell].bindings[0].config;
+   return [x,y];
+  };
+  const close=(a,b)=>assert.ok(a.every((value,axis)=>Math.abs(value-b[axis])<1e-6),`${a} != ${b}`);
+  for(const [before,after,start,end,down] of [
+   [swap.payload.before,swap.payload.after,0,3,false],
+   [wave.payload.cleared,wave.payload.after,6,12-1e-8,true],
+  ]){
+   let moving=0;
+   for(const [to,id] of after.ids.entries()){
+    const from=before.ids.indexOf(id);
+    if(id<0||from<0||from===to)continue;
+    moving++;
+    close(position(id,start),expected(from));
+    close(position(id,end),expected(to));
+    if(down)assert.ok(position(id,(start+end)/2)[1]<position(id,start)[1]);
+   }
+   assert.equal(moving,down?9:2);
+  }
+ }finally{r.dispose();}
+});
 test('settlement animates a stable piece identity and keeps the final result in reduced motion',()=>{
  const registry=makeRegistry();
  for(const [dir,gameFile,traceFile,limit,tag] of [
