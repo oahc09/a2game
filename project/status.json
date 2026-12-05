@@ -33,6 +33,11 @@
         },
         "regression": "test/puzzle-library.test.mjs"
       },
+      "authoredTrayCellSettlement": {
+        "status": "PASS_TARGETED_HEADLESS_PRESENTATION",
+        "layouts": ["cell", "array"],
+        "regression": "test/puzzle-library.test.mjs"
+      },
       "variantGenerationFingerprint": "output/business-case-boundaries-1795788196979/variant-source-fingerprints.json",
       "shooterBoundaryReceipt": "output/business-case-boundaries-1795788196979/shooter-boundary.json",
       "shooterGrazeDesktop": {

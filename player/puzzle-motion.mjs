@@ -6,7 +6,7 @@ function puzzleConfig(definition){
     .find(({config})=>config.settleTicksPerWave||config.traySettleTicks)?.config;
 }
 const interpolate=(from,to,t)=>to.map((v,i)=>from[i]+(v-from[i])*t);
-function repeatMotion(definition,observation,target,path,source,destination,t,spawnOffset){
+function repeatMotion(definition,observation,target,path,source,destination,t,spawnOffset,hiddenSlots=[]){
   const state=structuredClone(observation.state);
   writeExisting(state,path,destination.faces);
   const repeats=definition.presentation.scene2d?.repeat??[];
@@ -17,7 +17,7 @@ function repeatMotion(definition,observation,target,path,source,destination,t,sp
   const commands=projectPresentation(definition,{...observation,state}).commands.filter(belongs).flatMap(command=>{
     const match=/^([^[]+)\[(\d+)\](.*)$/.exec(command.id);
     const [,name,index,suffix]=match,id=destination.ids[Number(index)];
-    if(destination.faces[Number(index)]===-1)return [];
+    if(destination.faces[Number(index)]===-1||hiddenSlots.includes(Number(index)))return [];
     if(id<0||id===undefined)return [command];
     const repeat=repeats.find(entry=>entry.id===name),before=positions.get(id);
     const to=command.at,anchor=(snapshot,cell)=>repeatPosition(repeat,cell,repeat.indexMode==='cell'?snapshot.faces[cell]:cell);
@@ -43,14 +43,17 @@ export function createPuzzlePresentation(){
       const elapsed=tick-plan.tickIndex-1;
       if(elapsed<0||elapsed>=plan.payload.ticks)return {frame,settling:false};
       if(plan.type==='puzzle.tray-settling'){
-        const {ids,faces,previousIds,clearedSlots,cardId,reserveSlot,ticks}=plan.payload;
+        const {ids,faces,previousIds,slot,clearedSlots,cardId,reserveSlot,ticks}=plan.payload;
         const p=elapsed/ticks,fly=Math.min(1,p*1.65),clear=p<.72?[]:clearedSlots;
         const reserve=definition.presentation.scene2d?.repeat?.find(repeat=>repeat.source.state===config.statePath+'/trayTools/reserveFaces');
         const origin=reserveSlot>=0&&reserve?repeatPosition(reserve,reserveSlot):
           config.tilePointer.centers[cardId];
+        // The event captures faces after insertion but before any cleared slots are masked.
+        const previousFaces=faces.slice();
+        previousFaces.splice(slot,1);
         return {settling:true,frame:repeatMotion(definition,observation,frame,config.statePath+'/tray',
-          {ids:previousIds},{ids,faces:faces.map((face,slot)=>clear.includes(slot)?-1:face)},fly,
-          (_id,to)=>origin??to)};
+          {ids:previousIds,faces:previousFaces},{ids,faces},fly,
+          (_id,to)=>origin??to,clear)};
       }
       const wave=1+Math.floor(elapsed/config.settleTicksPerWave),part=(elapsed%config.settleTicksPerWave)/config.settleTicksPerWave;
       const current=observation.events.find(event=>event.type==='puzzle.wave-motion'&&event.tickIndex===plan.tickIndex&&event.payload.wave===wave)?.payload;

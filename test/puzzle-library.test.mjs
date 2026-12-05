@@ -43,6 +43,58 @@ test('M02 vertical swap and first-wave falls use the published cell coordinates'
   }
  }finally{r.dispose();}
 });
+for(const mode of ['cell','array']){
+ test(`Pattern Harbor tray settlement preserves card anchors in ${mode} layout`,()=>{
+  const dir='games/business-complete/pattern-harbor/';
+  const definition=readJson(dir+'resume.game.json'),trace=readJson(dir+'resume-win-trace.json');
+  const repeat=definition.presentation.scene2d.repeat.find(entry=>entry.id==='tray');
+  repeat.indexMode=mode;
+  const cfg=definition.scenes.flatMap(scene=>scene.entities).flatMap(entity=>entity.components??[])
+    .find(component=>component.config.traySettleTicks).config;
+  // Interleave a face-10 survivor between the face-9 pickups in the published pointer trace.
+  const indices=[0,3,1,2],events=trace.events;
+  const selected=indices.flatMap((source,pickup)=>events.slice(2*source,2*source+2).map((event,edge)=>({
+   ...event,tickIndex:events[2*pickup+edge].tickIndex,timeUs:events[2*pickup+edge].timeUs,seq:2*pickup+edge,
+  })));
+  const anchor=(slot,face)=>{
+   const cell=mode==='cell'?face:slot;
+   return [repeat.origin[0]+(cell%repeat.columns)*repeat.step[0],
+     repeat.origin[1]-Math.floor(cell/repeat.columns)*repeat.step[1]];
+  };
+  const close=(a,b)=>assert.ok(a?.every((value,axis)=>Math.abs(value-b[axis])<1e-6),`${a} != ${b}`);
+  for(const count of [2,4]){
+   const r=new HeadlessRuntime(definition,makeRegistry());
+   try{
+    replayNormalizedInputTrace(r,{...trace,events:selected.slice(0,2*count)});
+    const observation=r.observe(),frame=projectPresentation(definition,observation),motion=createPuzzlePresentation();
+    const event=observation.events.findLast(entry=>entry.type==='puzzle.tray-settling');
+    const positions=elapsed=>{
+     const result=motion.project(definition,{...observation,tickIndex:event.tickIndex+1+elapsed},frame,{manual:true});
+     assert.ok(result.settling);
+     return new Map(result.frame.commands.filter(command=>/^tray:piece:\d+\.card$/.test(command.id))
+       .map(command=>[Number(command.id.match(/:(\d+)\./)[1]),command.at]));
+    };
+    const {slot,faces,previousIds,ids,clearedSlots,cardId}=event.payload;
+    if(count===2){
+     assert.deepEqual({slot,faces,previousIds,ids,clearedSlots},{slot:1,faces:[9,10],previousIds:[120],ids:[120,121],clearedSlots:[]});
+     close(positions(0).get(120),anchor(0,9));
+     close(positions(0).get(cardId),cfg.tilePointer.centers[cardId]);
+     close(positions(6).get(cardId),anchor(1,10));
+    }else{
+     assert.deepEqual({slot,faces,previousIds,ids,clearedSlots},
+       {slot:2,faces:[9,9,9,10],previousIds:[120,128,121],ids:[120,128,136,121],clearedSlots:[0,1,2]});
+     close(positions(0).get(121),anchor(2,10));
+     assert.deepEqual([...positions(5).keys()],ids);
+     const cleared=positions(6);
+     assert.deepEqual([...cleared.keys()],[121]);
+     close(cleared.get(121),anchor(3,10));
+     assert.deepEqual(observation.state.puzzle.tray,[10]);
+    }
+    assert.equal(r.observe().exactHash,observation.exactHash);
+   }finally{r.dispose();}
+  }
+ });
+}
 test('settlement animates a stable piece identity and keeps the final result in reduced motion',()=>{
  const registry=makeRegistry();
  for(const [dir,gameFile,traceFile,limit,tag] of [
