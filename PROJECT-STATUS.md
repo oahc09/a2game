@@ -1,5 +1,9 @@
 # A2Game 当前进展
 
+## 2026-12-12 · Agent-First P0 分发候选
+
+CLI 与 MCP 共享 Node Draft 2020-12、能力配置和语义检查。候选包按安装根加载资源，状态由 A2GAME_STATE_DIR 隔离。发布、五宿主验收、可视与设备验收维持待验证。详见 [分发决策](docs/distribution/distribution-adr.md)。
+
 R0 合入验证沿用现有完整 Schema 和超时约束。GamePlan 校验由实际验证进程报告缺失的 Python Schema 依赖。
 
 ## 三款完整游戏业务开发

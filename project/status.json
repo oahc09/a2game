@@ -1,4 +1,5 @@
 {
+  "agentFirstP0": {"date":"2026-12-12","scope":"local tarball candidates","ready":"BLOCKED","release":"NOT_RUN","adr":"docs/distribution/distribution-adr.md"},
   "threeCompleteGamesBusinessRun": {
     "status": "BLOCKED",
     "stage": 4,

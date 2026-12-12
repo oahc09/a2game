@@ -1,13 +1,12 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import {createHash} from 'node:crypto';
+import {sharedPhysics} from './shared-physics.mjs';
 import {CapabilityRegistry,addReferenceRuleOps,trustedModules,trustedServiceIds} from '../dist/index.js';
 export const root = resolve(import.meta.dirname, '..');
 export const spec = resolve(root, 'specs/v0.1');
 export function readJson(filename) { return JSON.parse(readFileSync(filename, 'utf8')); }
 export function makeRegistry({disabledIds=[]} = {}) {
-    const physics=readJson(resolve(root,'project/sdk-lock.json')).sharedPhysics;
-    for(const [file,sha] of [[physics.entry,physics.sha256],[physics.nodeEntry,physics.nodeSha256]])if(createHash('sha256').update(readFileSync(resolve(root,file))).digest('hex')!==sha)throw Error('A2G_E_INTEGRITY: Shared physics source changed');
+    sharedPhysics();
     const registry = new CapabilityRegistry();
     const directory = resolve(spec, 'capabilities');
     for (const filename of readdirSync(directory).filter(f => f.endsWith('.capability.json')).sort()) {

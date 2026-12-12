@@ -1,3 +1,4 @@
+import {stateRoot} from './state-root.mjs';
 /** Prepare a host run and archive exact service receipts. Never dispatches a model or MCP tool. */
 import {hostSourceFingerprint} from './host-source-fingerprint.mjs';
 import {createHash,randomUUID} from 'node:crypto';
@@ -51,7 +52,7 @@ export function captureHostCall(run,runId,workspace=root,hostResponseFile){
  if(!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(runId))throw Error('Expected response runId UUID');
  const directory=runDirectory(run,workspace),meta=json(join(directory,'run.json'));
  assertHostIdentity(meta,directory);
- const output=join(workspace,'output/mcp');
+ const output=join(stateRoot(workspace),'output/mcp');
  const matches=readdirSync(output,{withFileTypes:true}).filter(e=>e.isDirectory()).map(e=>join(output,e.name,runId+'.receipt.json')).filter(existsSync);
  if(matches.length!==1)throw Error('Expected exactly one service receipt for response runId');
  const source=inside(output,matches[0]),callFile=source.replace('.receipt.json','.call.json');
@@ -77,16 +78,16 @@ export function captureHostCall(run,runId,workspace=root,hostResponseFile){
  }
  let packageFile=null;
  if(call.tool==='a2game.export_game'&&response.status==='PASS_REFERENCE'){
-  const exported=inside(resolve(source,'..'),resolve(workspace,response.data.path));const pack=readFileSync(exported);
+  const exported=inside(resolve(source,'..'),resolve(stateRoot(workspace),response.data.path));const pack=readFileSync(exported);
   if(sha(pack)!==response.data.sha256)throw Error('Export package SHA mismatch');
   copy('game.package.json',pack);packageFile='game.package.json';
  }
  if(call.tool==='a2game.preview_game'&&call.parameters.action==='close'&&response.data?.lifecyclePath){
-  const event=inside(resolve(source,'..'),resolve(workspace,response.data.lifecyclePath));
+  const event=inside(resolve(source,'..'),resolve(stateRoot(workspace),response.data.lifecyclePath));
   copy('preview-lifecycle.json',readFileSync(event));
  }
  const files=Object.fromEntries(readdirSync(dest).filter(name=>name!=='capture.json').map(name=>[name,sha(readFileSync(join(dest,name)))]));
- const capture={format:'a2game-server-receipt-capture',version:1,runId,source:'SERVER_CANONICAL_NOT_HOST_EXPORT',hostExecutionAttestation:'HOST_REPORTED',serverFile:relative(workspace,source).replaceAll('\\','/'),files,hostResponseComparison:comparison,packageFile};
+ const capture={format:'a2game-server-receipt-capture',version:1,runId,source:'SERVER_CANONICAL_NOT_HOST_EXPORT',hostExecutionAttestation:'HOST_REPORTED',serverFile:relative(stateRoot(workspace),source).replaceAll('\\','/'),files,hostResponseComparison:comparison,packageFile};
  const receipt=Buffer.from(JSON.stringify(capture,null,2)+'\n');copy('capture.json',receipt);
  const next=Object.fromEntries(['artifactId','previewId','url','path','sha256','exactHash','initialHash','finalHash'].filter(key=>response.data?.[key]!==undefined).map(key=>[key,response.data[key]]));
  return {call:runId,tool:call.tool,status:response.status,hostResponseComparison:comparison,path:relative(workspace,dest).replaceAll('\\','/'),next};

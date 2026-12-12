@@ -1,3 +1,4 @@
+import {stateRoot} from './state-root.mjs';
 import {requirePython} from './python-runtime.mjs';
 /** Real stdio clients, shared service, no provider dispatch. Optional external model JSON stays unchanged. */
 import {Client,StdioClientTransport} from '../integrations/mcp/client.mjs';
@@ -41,7 +42,7 @@ try{
  const artifact=(await call('a2game.validate_game',args)).data;save('artifact.json',artifact);
  const tested=await call('a2game.test_game',{artifactId:artifact.artifactId});assert.equal(tested.data.exactHash,expected.final.exactHash);assert.deepEqual(tested.data.trace,expected.trace);
  const inspected=await call('a2game.inspect_game',{artifactId:artifact.artifactId});assert.equal(inspected.data.finalHash,expected.final.exactHash);
- const exported=await call('a2game.export_game',{artifactId:artifact.artifactId});assert.equal(sha(resolve(root,exported.data.path)),exported.data.sha256);save('export.json',exported);
+ const exported=await call('a2game.export_game',{artifactId:artifact.artifactId});assert.equal(sha(resolve(stateRoot(),exported.data.path)),exported.data.sha256);save('export.json',exported);
  report.negative.defaultBudget=(await call('a2game.generate_game',{prompt:'counter exercise',provider:'codex'},false)).diagnostics[0].code;assert.equal(report.negative.defaultBudget,'A2G_MCP_BUDGET');
  report.negative.pathTraversal=(await call('a2game.inspect_game',{artifactId:'../../project/sdk-lock.json'},false)).status??'SDK_SCHEMA_REJECTION';
  const unknown=await client.callTool({name:'a2game.execute_shell',arguments:{command:'echo forbidden'}});assert.equal(unknown.isError,true);report.negative.noShellTool=true;

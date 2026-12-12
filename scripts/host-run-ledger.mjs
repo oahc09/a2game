@@ -1,3 +1,4 @@
+import {stateRoot} from './state-root.mjs';
 /** Read all canonical calls assigned at service startup, never infer a run from artifacts. */
 import {hostSourceFingerprint} from './host-source-fingerprint.mjs';
 import {createHash} from 'node:crypto';
@@ -7,7 +8,7 @@ import {resultSchema} from '../integrations/mcp/contract.mjs';
 const uuid=value=>typeof value==='string'&&/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(value);
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 export function readHostRunLedger(workspace,hostRunId){
- const calls=[],problems=[],output=join(workspace,'output/mcp');
+ const calls=[],problems=[],output=join(stateRoot(workspace),'output/mcp');
  if(!uuid(hostRunId))return {calls,problems:['HOST_RUN_BINDING_REQUIRED']};
  if(!existsSync(output))return {calls,problems:['CANONICAL_LEDGER_MISSING']};
  const base=realpathSync(output),safe=path=>{const resolved=realpathSync(path);if(!resolved.startsWith(base+sep))throw Error('Canonical ledger escapes output/mcp');return resolved;};

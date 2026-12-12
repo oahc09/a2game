@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "mode",
+    "os",
+    "node",
+    "npm",
+    "cache",
+    "packages",
+    "status",
+    "usage",
+    "usageReason",
+    "manualSteps",
+    "wallMs"
+  ],
+  "properties": {
+    "mode": {
+      "enum": [
+        "cli",
+        "exec",
+        "stdio",
+        "codex"
+      ]
+    },
+    "os": {
+      "type": "string"
+    },
+    "arch": {
+      "type": "string"
+    },
+    "node": {
+      "type": "string"
+    },
+    "npm": {
+      "type": "string"
+    },
+    "started": {
+      "type": "string"
+    },
+    "cache": {
+      "enum": [
+        "cold",
+        "warm"
+      ]
+    },
+    "packages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "status": {
+      "enum": [
+        "PASS",
+        "FAIL"
+      ]
+    },
+    "usage": {
+      "type": "string"
+    },
+    "usageReason": {
+      "type": "string"
+    },
+    "manualSteps": {
+      "type": "number",
+      "minimum": 0
+    },
+    "wallMs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "installMs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "configMs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "handshakeMs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "totalToListMs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "trace": {
+      "type": "array",
+      "items": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "required": [
+          "tool",
+          "status",
+          "elapsedMs",
+          "bytes"
+        ],
+        "properties": {
+          "tool": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "elapsedMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    }
+  }
+}

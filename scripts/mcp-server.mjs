@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 /** Host launch options are never accepted as MCP tool arguments. stdout is protocol only. */
 import {startMcpServer} from '../integrations/mcp/server.mjs';
 try{

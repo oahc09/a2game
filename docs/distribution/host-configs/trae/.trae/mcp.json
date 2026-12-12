@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "a2game": {
+      "command": "node",
+      "args": [
+        "/opt/a2game/1.0.0/node_modules/@a2game/mcp/scripts/mcp-server.mjs",
+        "--max-calls",
+        "0"
+      ],
+      "env": {
+        "A2GAME_STATE_DIR": "/absolute/writable/a2game-state",
+        "START_MCP_TIMEOUT_MS": "60000",
+        "RUN_MCP_TIMEOUT_MS": "120000"
+      }
+    }
+  }
+}

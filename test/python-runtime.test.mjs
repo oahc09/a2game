@@ -49,27 +49,24 @@ test('a checkout without a venv can select python3 from PATH', {skip:process.pla
  }finally{rmSync(path,{recursive:true,force:true});}
 });
 
-test('creator and agent workflow fail before provider launch or receipt creation; undo reports infrastructure',()=>{
- const path=mkdtempSync(join(tmpdir(),'a2game-python-entry-'));
+test('missing Node validator blocks provider launch even with Python installed',()=>{
+ const path=mkdtempSync(join(tmpdir(),'a2game-node-entry-'));
  try{
-  const missing=join(path,'missing-python'),env={...process.env,A2GAME_PYTHON:missing};
-  const providerMarker=join(path,'provider-ran'),directory=join(path,'run'),cfg=join(path,'agent.json'),input=join(path,'input.json');
-  writeFileSync(cfg,JSON.stringify({prompt:'offline validation only',
-   command:[process.execPath,'-e',`require('node:fs').writeFileSync(${JSON.stringify(providerMarker)},'unexpected')`],directory}));
-  writeFileSync(input,'{}');
-  const workflow=run(['scripts/agent-workflow.mjs',cfg],env);
+  const env={...process.env,A2GAME_STATE_DIR:path};
+  const marker=join(path,'unexpected-provider'),directory=join(path,'run'),cfg=join(path,'agent.json');
+  writeFileSync(cfg,JSON.stringify({prompt:'offline validation only',command:[process.execPath,'-e',"require('node:fs').writeFileSync("+JSON.stringify(marker)+",'unexpected')"],directory}));
+  const hook=join(path,'offline.mjs');
+  writeFileSync(hook,"import {register} from 'node:module';register('data:text/javascript,'+encodeURIComponent(\"export function resolve(id,ctx,next){if(id.startsWith('ajv/'))throw Error('offline');return next(id,ctx)}\"));");
+  const workflow=run(['--import',hook,'scripts/agent-workflow.mjs',cfg],env);
   assert.equal(workflow.status,1);
-  assert.match(workflow.stderr,/A2G_E_PYTHON_UNAVAILABLE/);
-  assert.doesNotMatch(workflow.stderr,/A2G_E_PROVIDER_START|missing-python/);
-  assert.equal(existsSync(providerMarker),false);assert.equal(existsSync(directory),false);
-  const undo=run(['scripts/check-illegal-undo.mjs',input,input],env);
-  assert.equal(undo.status,2);assert.match(undo.stderr,/A2G_E_PYTHON_UNAVAILABLE/);
-  assert.doesNotMatch(undo.stderr,/A2G_E_MECHANICS_INPUT|missing-python/);
-  const creator=run(['--input-type=module','-e',`import {generateGame} from './generator/index.mjs';
-   console.log(JSON.stringify(await generateGame({prompt:'fixture',providerId:'fixture'})));`],env);
+  assert.match(workflow.stderr,/A2G_E_VALIDATOR_UNAVAILABLE/);
+  assert(!existsSync(marker)&&!existsSync(directory));
+  const creator=run(['--import',hook,'--input-type=module','-e',"import {generateGame} from './generator/index.mjs';console.log(JSON.stringify(await generateGame({prompt:'fixture',providerId:'fixture'})));"],env);
   assert.equal(creator.status,0,creator.stderr);
   const receipt=JSON.parse(creator.stdout);
   assert.equal(receipt.status,'BLOCKED');assert.equal(receipt.category,'PROVIDER_INFRA');
-  assert.equal(receipt.code,'A2G_E_PYTHON_UNAVAILABLE');assert.equal(receipt.generationCalls,0);
+  assert.equal(receipt.code,'A2G_E_VALIDATOR_UNAVAILABLE');assert.equal(receipt.generationCalls,0);
+  const offline=run(['generator/cli.mjs','generate','--prompt-file',cfg,'--provider','fixture','--output',directory,'--json'],{...env,A2GAME_PYTHON:join(path,'missing-python')});
+  assert.equal(offline.status,0,offline.stdout);assert.equal(JSON.parse(offline.stdout).generationCalls,0);
  }finally{rmSync(path,{recursive:true,force:true});}
 });

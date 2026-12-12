@@ -4,12 +4,11 @@ description: Create, improve, validate, playtest and package A2Game JSON games f
 license: MIT
 compatibility: >-
   A2Game 1.0.0 and GameSpec 0.1.0. Uses host-provided file, command and browser tools;
-  optional A2Game MCP or an installed CLI. CLI requires Node.js 22+, Python 3.10+
-  and project dependencies; real previews require trusted CocosAirJS/Three.js SDKs.
+  optional A2Game MCP or an installed CLI. Installed CLI requires Node.js 22+; real previews require trusted CocosAirJS/Three.js SDKs.
 metadata:
   author: oahc09
   version: "1.0.0"
-  last-updated: "2026-11-08"
+  last-updated: "2026-12-12"
   keywords: "A2Game, GamePlan, GameSpec, JSON games, MCP, CLI, playtest, 游戏创作"
   description_en: >-
     Guide the host model from a natural-language game brief through GamePlan,

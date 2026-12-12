@@ -1,3 +1,4 @@
+import {stateRoot} from '../scripts/state-root.mjs';
 /** Content only: no executable files, Runtime, provider config or private generation logs. */
 import {readFileSync,writeFileSync,mkdirSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
@@ -12,7 +13,7 @@ const fail=code=>Object.assign(Error('游戏包操作未完成，请检查兼容
 const sha=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const read=(path,limit=768*1024)=>{const b=readFileSync(safePath(path));if(b.length>limit)throw fail('A2G_GEN_PACKAGE_SIZE');return new TextDecoder('utf-8',{fatal:true}).decode(b);};
 const save=(path,value)=>writeFileSync(path,JSON.stringify(value,null,2)+'\n',{flag:'wx'});
-const privateRun=()=>{const directory=join(root,'.a2game/generator-package',randomUUID());mkdirSync(directory,{recursive:true});return directory;};
+const privateRun=()=>{const directory=join(stateRoot(),'.a2game/generator-package',randomUUID());mkdirSync(directory,{recursive:true});return directory;};
 export async function exportGamePackage(input,{signal,timeoutMs=60000}={}){
  const directory=safePath(input),tested=await testGeneratedDirectory(directory,{signal,timeoutMs});
  if(tested.status!=='PASS_REFERENCE')throw fail(tested.code??'A2G_GEN_PACKAGE_VALIDATION');

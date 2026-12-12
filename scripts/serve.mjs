@@ -1,3 +1,5 @@
+import {sharedPhysics} from './shared-physics.mjs';
+import {stateRoot} from './state-root.mjs';
 /** Same-origin local player and trusted content admission API. */
 import {createServer} from 'node:http';
 import {readFile,stat,realpath} from 'node:fs/promises';
@@ -20,7 +22,7 @@ function body(req,limit=CONTENT_MAX_BYTES){
     req.once('error',reject);req.once('end',()=>accept(Buffer.concat(chunks)));
   });
 }
-export function createPlayerServer({contentService=createContentService({storageDirectory:process.env.A2GAME_CONTENT_DIR??resolve(root,'.a2game/releases')}),enableRooms=false,collections=new Map()}={}){
+export function createPlayerServer({contentService=createContentService({storageDirectory:process.env.A2GAME_CONTENT_DIR??resolve(stateRoot(),'.a2game/releases')}),enableRooms=false,collections=new Map()}={}){
   const rooms=enableRooms?createTurnRoomService({contentService}):null;
   const server=createServer({requestTimeout:10000,headersTimeout:10000},async(req,res)=>{
     const json=(status,data)=>{res.writeHead(status,{'Content-Type':'application/json; charset=utf-8'});res.end(JSON.stringify(data));};
@@ -68,7 +70,7 @@ export function createPlayerServer({contentService=createContentService({storage
       const publicPath=path==='/'||path==='/player'?'/player/index.html':path;
       if(publicPath==='/player/physics/cannon-es.js'){
         const lock=JSON.parse(await readFile(resolve(root,'project/sdk-lock.json'),'utf8')).sharedPhysics;
-        const bytes=await readFile(resolve(root,'node_modules/cannon-es/dist/cannon-es.js'));
+        let bytes;try{bytes=await readFile(sharedPhysics());}catch{throw new ContentError('A2G_E_INTEGRITY','共享物理模块不可用或来源已改变。',503,'policy');}
         if(lock?.entry!=='node_modules/cannon-es/dist/cannon-es.js'||createHash('sha256').update(bytes).digest('hex')!==lock.sha256)throw new ContentError('A2G_E_INTEGRITY','共享物理模块与锁定来源不符。',503,'policy');
         res.writeHead(200,{'Content-Type':'text/javascript; charset=utf-8'});res.end(req.method==='HEAD'?undefined:bytes);return;
       }

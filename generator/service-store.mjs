@@ -1,10 +1,11 @@
 /** Host-owned, bounded single-writer state. No secrets or browser-selected paths. */
 import{mkdirSync,readFileSync,writeFileSync,openSync,closeSync,fsyncSync,renameSync,unlinkSync,rmdirSync,existsSync,lstatSync}from'node:fs';
 import{resolve,join,sep}from'node:path';import{randomUUID,createHash}from'node:crypto';import{safePath}from'./index.mjs';
-const root=resolve(import.meta.dirname,'..'),hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
+import {stateRoot} from '../scripts/state-root.mjs';
+const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');
 const fail=code=>Object.assign(Error('服务记录未能安全读取或保存，请检查存储目录；原记录已保留。'),{code,statusCode:503});
 export function openServiceStore(input){
- const directory=safePath(input);if(!['.a2game','output'].some(base=>directory.startsWith(resolve(root,base)+sep)))throw fail('A2G_SERVICE_STORE_PATH');mkdirSync(directory,{recursive:true});
+ const directory=safePath(input);if(!['.a2game','output'].some(base=>directory.startsWith(resolve(stateRoot(),base)+sep)))throw fail('A2G_SERVICE_STORE_PATH');mkdirSync(directory,{recursive:true});
  const lock=join(directory,'writer.lock'),owner=join(lock,'owner.json'),file=join(directory,'state.json'),marker=join(directory,'initialized'),nonce=randomUUID();let owned=false,closed=false;
  function bounded(path,max){safePath(path);const stat=lstatSync(path);if(!stat.isFile()||stat.size>max)throw fail('A2G_SERVICE_STORE_SIZE');return JSON.parse(readFileSync(path,'utf8'));}
  if(existsSync(lock)){if(!lstatSync(safePath(lock)).isDirectory())throw fail('A2G_SERVICE_STORE_LOCK');const lease=bounded(owner,1024);if(!Number.isSafeInteger(lease.pid)||lease.pid<=0||!/^[a-f0-9-]{36}$/.test(lease.nonce))throw fail('A2G_SERVICE_STORE_LOCK');let alive=true;try{process.kill(lease.pid,0);}catch(e){if(e.code==='ESRCH')alive=false;}if(alive)throw fail('A2G_SERVICE_STORE_BUSY');

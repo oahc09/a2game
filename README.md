@@ -1,5 +1,7 @@
 # A2Game：让 AI 创作游戏，用 JSON 交付和运行
 
+[Agent-First 1.0.0 本地候选包接入](docs/distribution/host-configs/README.md) 支持无 Python、无游戏 SDK 的发现、完整校验、Headless 测试与内容包导出。公开分发与五宿主整体验收待完成。下文保留源码路径和既有记录。
+
 A2Game 让 AI Agent 根据需求编写游戏，再检查、试玩并导出游戏包。应用加载通过检查的游戏包后，就能运行游戏，不需要在游玩时再次调用 AI。
 
 同一份游戏 JSON 可以交给 CocosAirJS 或 Three.js 显示。移动、战斗、计分等玩法由同一套运行程序处理。
