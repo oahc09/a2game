@@ -1,4 +1,5 @@
 /** Public manifests only. Never reads author games, levels, tests or solutions. */
+import {versions} from './doctor.mjs';
 import {makeRegistry} from '../scripts/registry.mjs';
 import {createHash} from 'node:crypto';
 export const capabilityKey=ref=>`${ref.id}@${ref.version}`;
@@ -9,7 +10,7 @@ export function queryCapabilities({query='',offset=0,limit=10}={}){
  const q=query.toLowerCase();
  const matchedIds=new Set(aliases.filter(([,pattern])=>pattern.test(q)).flatMap(([, ,ids])=>ids));
  const all=makeRegistry().list().filter(m=>matchedIds.has(m.id)||(m.id+' '+m.description).toLowerCase().includes(q));
- return {total:all.length,offset,capabilities:all.slice(offset,offset+limit).map(m=>({id:m.id,version:m.version,kind:m.kind,description:m.description,status:'REGISTERED_HEADLESS_REFERENCE',platformSupport:'Requires host-specific negotiation'})),modelCalls:0};
+ return {...versions,total:all.length,offset,capabilities:all.slice(offset,offset+limit).map(m=>({id:m.id,version:m.version,kind:m.kind,description:m.description,status:'REGISTERED_HEADLESS_REFERENCE',platformSupport:'Requires host-specific negotiation'})),modelCalls:0};
 }
 export function getPublicCapability(ref){const registry=makeRegistry();registry.negotiate({all:[ref]});return registry.get(ref);}
 // Aliases identify mechanisms, not levels or winning actions. Unmatched prompts require an explicit plan.

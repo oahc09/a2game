@@ -1,3 +1,4 @@
+import {stateRoot} from './state-root.mjs';
 /** Read-only simulation inventory. No model calls, generic game oracle, or formal-host promotion. */
 import {createHash} from 'node:crypto';
 import {readFileSync,realpathSync} from 'node:fs';
@@ -112,7 +113,7 @@ export function checkSimulatedHostAcceptance(batch,workspace=root){
    requireValue(!ledger.problems.some(x=>x.startsWith('CANONICAL_PROVIDER_BUDGET_UNKNOWN_OR_CONSUMED:')||x.startsWith('PROVIDER_GENERATION_FORBIDDEN:')),'PROVIDER_BUDGET_OR_GENERATION_FORBIDDEN');
    for(const {call}of ledger.calls){requireValue(inBatch(call.createdAt,batch),'CANONICAL_CALL_OUTSIDE_BATCH');requireValue(!canonicalIds.has(call.runId),'DUPLICATE_CANONICAL_RUN');canonicalIds.add(call.runId);}
    for(const sessionId of new Set(ledger.calls.map(x=>x.call.sessionId))){
-    const session=read(local(join(workspace,'output/mcp'),sessionId+'/session.json'));
+    const session=read(local(join(stateRoot(workspace),'output/mcp'),sessionId+'/session.json'));
     requireValue(session.state==='CLOSED','BATCH_SESSION_NOT_CLOSED');
    }
    // A rejected candidate need not be exported merely to preserve its review.

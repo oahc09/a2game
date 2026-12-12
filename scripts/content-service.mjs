@@ -7,7 +7,6 @@ import {HeadlessRuntime,compileGame,projectPresentation,readPointer,sha256Canoni
 import {validateJsonTree} from '../dist/utils.js';
 import {root,makeRegistry} from './registry.mjs';
 import {createAssetPolicy} from './asset-policy.mjs';
-import {resolvePython} from './python-runtime.mjs';
 
 export class ContentError extends Error {
   constructor(code,message,statusCode=422,stage='policy',diagnostics=[]){
@@ -42,19 +41,19 @@ function assertProfile(game,effective){
 }
 function validateFull(python,payload){
   return new Promise((accept,rejectPromise)=>{
-    const child=spawn(python,[resolve(root,'scripts/validate-content.py')],{stdio:['pipe','pipe','pipe'],windowsHide:true,env:{...process.env,PYTHONUTF8:'1',PYTHONIOENCODING:'utf-8'}});
+    const child=spawn(python??process.execPath,python?[resolve(root,'scripts/validate-content.py')]:[resolve(root,'integrations/mcp/validation.mjs'),'content'],{stdio:['pipe','pipe','pipe'],windowsHide:true,env:{...process.env,PYTHONUTF8:'1',PYTHONIOENCODING:'utf-8'}});
     let output='',overflow=false;
     const timeout=setTimeout(()=>{child.kill();rejectPromise(new ContentError('A2G_E_VALIDATOR_TIMEOUT','完整 Schema 校验超时，请缩小输入后重试。',503,'infra'));},8000);
     child.stdout.setEncoding('utf8');
     child.stdout.on('data',chunk=>{output+=chunk;if(output.length>1024*1024){overflow=true;child.kill();}});
     child.stderr.resume(); // Do not expose interpreter paths or stacks to uploaded content.
     child.stdin.on('error',()=>{});
-    child.once('error',()=>{clearTimeout(timeout);rejectPromise(new ContentError('A2G_E_VALIDATOR_UNAVAILABLE','完整 Schema 校验器不可用，请安装 requirements-dev.txt 并检查 A2GAME_PYTHON。',503,'infra'));});
+    child.once('error',()=>{clearTimeout(timeout);rejectPromise(new ContentError('A2G_E_VALIDATOR_UNAVAILABLE','完整 Schema 校验器不可用，请检查已安装的校验器。',503,'infra'));});
     child.once('close',code=>{
       clearTimeout(timeout);
       let result;try{result=JSON.parse(output);}catch{}
       if(overflow||![0,1].includes(code)||!['PASS','FAIL'].includes(result?.status))
-        return rejectPromise(new ContentError('A2G_E_VALIDATOR_UNAVAILABLE','完整 Schema 校验器无法完成校验，请检查 Python 环境。',503,'infra'));
+        return rejectPromise(new ContentError('A2G_E_VALIDATOR_UNAVAILABLE','完整 Schema 校验器无法完成校验，请检查校验依赖。',503,'infra'));
       if(result.errors?.some(item=>item.pointer.startsWith('/trustedCapabilities/')))
         return rejectPromise(new ContentError('A2G_E_VALIDATOR_CONTEXT','本地可信能力目录未通过完整校验，请修复部署配置。',503,'infra',result.errors));
       if(result.status!=='PASS')return rejectPromise(new ContentError(result.stage==='parse'?'A2G_E_JSON_PARSE':'A2G_E_SCHEMA','游戏 JSON 未通过完整校验。',422,result.stage,result.errors));
@@ -66,7 +65,7 @@ function validateFull(python,payload){
 function contextFiles(){
   const flat=dir=>readdirSync(resolve(root,dir),{withFileTypes:true}).flatMap(item=>item.isDirectory()?flat(`${dir}/${item.name}`):[`${dir}/${item.name}`]);
   return [...flat('dist').filter(path=>path.endsWith('.js')),...flat('specs/v0.1/schemas'),...flat('specs/v0.1/capabilities'),
-    'scripts/registry.mjs','scripts/content-service.mjs','scripts/validate-content.py','scripts/asset-policy.mjs','project/asset-policy.json'];
+    'scripts/registry.mjs','scripts/content-service.mjs','integrations/mcp/validation.mjs','scripts/shared-physics.mjs','scripts/asset-policy.mjs','project/asset-policy.json'];
 }
 // Private local data, never served as static files. A final record appears only after a complete write.
 function diskStore(directory,contextDigest,maxReleases){
@@ -102,7 +101,6 @@ function diskStore(directory,contextDigest,maxReleases){
 export function createContentService({python,maxReleases=32,storageDirectory=null}={}){
   if(!Number.isInteger(maxReleases)||maxReleases<1||maxReleases>32)throw new ContentError('A2G_E_RELEASE_CONFIG','maxReleases 必须为 1–32 的整数。',503,'infra');
   if(storageDirectory!==null&&(typeof storageDirectory!=='string'||!storageDirectory.trim()))throw new ContentError('A2G_E_RELEASE_CONFIG','本地发布目录不能为空。',503,'infra');
-  python=resolvePython(python);
   const fingerprints=()=>Object.fromEntries(contextFiles().map(path=>[path,createHash('sha256').update(readFileSync(resolve(root,path))).digest('hex')]));
   const contextDigest=sha256Canonical(fingerprints()),manifests=makeRegistry().list(),manifestDigest=capabilityManifestDigest(manifests);
   const assetPolicy=createAssetPolicy();

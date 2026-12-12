@@ -19,7 +19,7 @@ export async function generateWithModel(config,request,{fetchImpl=fetch}={}){
  const choice=response.choices?.[0];
  if(choice?.message?.refusal)throw fail('A2G_E_PROVIDER_REFUSAL','模型拒绝生成；未公开拒绝正文。');
  if(choice?.finish_reason!=='stop'||choice.message?.tool_calls?.length||typeof choice.message?.content!=='string'||!choice.message.content.trim())throw fail('A2G_E_PROVIDER_INCOMPLETE','模型未完整返回 JSON；请检查输出预算或接口格式。');
- // Preserve original content, including duplicate keys, for parse-agent-output.py.
+ // Preserve original content, including duplicate keys, for the strict JSON validator.
  const usage={};for(const key of ['prompt_tokens','completion_tokens','total_tokens']){const value=response.usage?.[key];if(Number.isSafeInteger(value)&&value>=0)usage[key]=value;}
  return {text:choice.message.content,telemetry:{format:'a2game-model-call',version:1,requestedModel:config.model,returnedModel:typeof response.model==='string'?response.model.slice(0,200):null,requestId:typeof response.id==='string'?response.id.slice(0,200):null,settings:{stream:false,maxCompletionTokens:limit,responseFormat:'json_object',timeoutMs:config.timeoutMs??50000,extraBodyKeys:Object.keys(extraBody).sort()},usage:Object.keys(usage).length?usage:null,cost:'NOT_REPORTED',finishReason:choice.finish_reason}};
 }

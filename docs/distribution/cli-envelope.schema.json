@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "packageVersion",
+    "gameSpecVersion",
+    "mcpToolContractVersion",
+    "cliContractVersion",
+    "os",
+    "arch",
+    "nodeVersion",
+    "status",
+    "result"
+  ],
+  "properties": {
+    "packageVersion": {
+      "const": "1.0.0"
+    },
+    "gameSpecVersion": {
+      "const": "0.1.0"
+    },
+    "mcpToolContractVersion": {
+      "const": 1
+    },
+    "cliContractVersion": {
+      "const": 1
+    },
+    "os": {
+      "type": "string"
+    },
+    "arch": {
+      "type": "string"
+    },
+    "nodeVersion": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string"
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "status"
+      ]
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import {stateRoot} from '../scripts/state-root.mjs';
 /** Loopback workspace. Browser selects only host-configured providers; no paths/commands/configs from JSON. */
 import {readFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
@@ -45,7 +46,7 @@ export async function startGeneratorStudio({providerId='fixture',configFile,maxC
  function launch(run){const task=Promise.resolve().then(run).catch(()=>{}).finally(()=>tasks.delete(task));tasks.add(task);return task;}
  const reserve=(id,attempts)=>{if(active&&!stateStore||jobs.size>=16)throw error('A2G_GEN_STUDIO_BUSY',409);if(id!=='fixture'&&(provider.status!=='READY'||id!==providerId||remainingCalls<attempts))throw error('A2G_GEN_STUDIO_BUDGET',409);if(id!=='fixture'){remainingCalls-=attempts;usedCalls+=attempts;}};
  // createJob checkpoints the reservation and job together before any provider starts.
- const createJob=(request=null)=>{const job={id:randomUUID(),status:active?'queued':'running',progress:[],controller:new AbortController(),result:null,request};job.directory=stateStore?join(stateStore.directory,'jobs',job.id):join(root,'output/studio',job.id);jobs.set(job.id,job);if(!active)active=job;checkpoint();return job;};
+ const createJob=(request=null)=>{const job={id:randomUUID(),status:active?'queued':'running',progress:[],controller:new AbortController(),result:null,request};job.directory=stateStore?join(stateStore.directory,'jobs',job.id):join(stateRoot(),'output/studio',job.id);jobs.set(job.id,job);if(!active)active=job;checkpoint();return job;};
  const validRequest=r=>r&&typeof r.prompt==='string'&&r.prompt.trim()&&r.prompt.length<=8000&&['direct-json','game-plan'].includes(r.mode)&&['fixture',providerId].includes(r.providerId)&&Number.isInteger(r.maxAttempts)&&r.maxAttempts>=1&&r.maxAttempts<=3&&r.contextKey===contextKey;
  let reserved=0;for(const job of jobs.values())if(job.status==='queued'){if(!validRequest(job.request)){job.status='interrupted';job.error={code:'A2G_GEN_STUDIO_QUEUE_CONTEXT'};}else if(job.request.providerId!=='fixture'){reserved+=job.request.maxAttempts;if(provider.status!=='READY'||usedCalls>maxCalls){job.status='interrupted';job.error={code:'A2G_GEN_STUDIO_BUDGET'};}}}if(reserved>usedCalls)throw error('A2G_GEN_STUDIO_STATE');checkpoint();
  function dispatchNext(){if(active||closing||storageFault)return;const next=[...jobs.values()].find(job=>job.status==='queued');if(next){next.status='running';active=next;checkpoint();launch(()=>runGeneration(next));}}

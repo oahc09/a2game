@@ -1,4 +1,4 @@
-import {isPythonRuntimeError,requirePython} from '../scripts/python-runtime.mjs';
+import {stateRoot} from '../scripts/state-root.mjs';
 /** Local product entry points. Existing admission and runtime remain authoritative. */
 import {readFileSync,writeFileSync,mkdirSync,existsSync,lstatSync} from 'node:fs';
 import {resolve,dirname,parse,join} from 'node:path';
@@ -31,7 +31,7 @@ function limited(file,max=768*1024){const b=readFileSync(safePath(file));if(b.le
 // (BOM included, invalid UTF-8 included), so decode happens separately and later.
 function boundedBytes(file,max=768*1024){const b=readFileSync(safePath(file));if(b.length>max)throw fail('A2G_GEN_INPUT_SIZE');return b;}
 const decodeUtf8=b=>new TextDecoder('utf-8',{fatal:true}).decode(b);
-function privateRun(){const id=randomUUID(),directory=join(root,'.a2game/generator',id);mkdirSync(directory,{recursive:true});return {id,directory};}
+function privateRun(){const id=randomUUID(),directory=join(stateRoot(),'.a2game/generator',id);mkdirSync(directory,{recursive:true});return {id,directory};}
 // Opt-in retention of exact input bytes: write-once copies plus a SHA manifest are
 // created BEFORE admission runs, so failed attempts keep bindable originals too.
 function keepInputs(evidenceDir,files,runId){
@@ -68,11 +68,11 @@ export async function generateGame({prompt,providerId='fixture',configFile,mode=
  }
  if(!['direct-json','game-plan'].includes(mode))return {status:'BLOCKED',code:'A2G_GEN_MODE',category:'INPUT_SPEC',G3:'NOT_RUN'};
  if(mode==='direct-json'&&gamePlan!==undefined)throw fail('A2G_GEN_PLAN_MODE');
- const output=safePath(outputDirectory??join(root,'output/generator',randomUUID()));
+ const output=safePath(outputDirectory??join(stateRoot(),'output/generator',randomUUID()));
  if(existsSync(output))throw fail('A2G_GEN_OUTPUT_EXISTS');
  if(signal?.aborted)throw fail('A2G_GEN_CANCELLED');
- try{requirePython(undefined,{schema:true});}
- catch(e){if(!isPythonRuntimeError(e))throw e;return {status:'BLOCKED',code:e.code,category:classifyFailure(e.code,e.attribution),message:e.message,generationCalls:0,fixtureCalls:0,G3:'NOT_RUN'};}
+ try{await import('../integrations/mcp/validation.mjs');}
+ catch{return {status:'BLOCKED',code:'A2G_E_VALIDATOR_UNAVAILABLE',category:'PROVIDER_INFRA',generationCalls:0,fixtureCalls:0,G3:'NOT_RUN'};}
  const probe=await probeProvider({id:providerId,configFile});if(probe.status!=='READY')return {...probe,G3:'NOT_RUN'};
  if(signal?.aborted)throw fail('A2G_GEN_CANCELLED');
  const deadline=Date.now()+timeoutMs;

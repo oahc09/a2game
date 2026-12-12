@@ -1,3 +1,4 @@
+import {stateRoot} from '../scripts/state-root.mjs';
 /** Admit original host-captured output. This operation never invokes a model or approves identity. */
 import {readFileSync,writeFileSync,mkdirSync,existsSync,lstatSync} from 'node:fs';
 import {resolve,dirname,parse,join} from 'node:path';
@@ -23,7 +24,7 @@ export async function admitNativeGeneration({contextFile,rawFile,hostRecordFile,
  if(!Number.isInteger(timeoutMs)||timeoutMs<100||timeoutMs>60000)throw fail('A2G_GEN_BUDGET');
  const output=safe(outputDirectory);if(existsSync(output))throw fail('A2G_GEN_OUTPUT_EXISTS');
  if(signal?.aborted)throw fail('A2G_GEN_CANCELLED');
- const runId=randomUUID(),privateDirectory=join(root,'.a2game/generator',runId);mkdirSync(privateDirectory,{recursive:true});
+ const runId=randomUUID(),privateDirectory=join(stateRoot(),'.a2game/generator',runId);mkdirSync(privateDirectory,{recursive:true});
  mkdirSync(dirname(output),{recursive:true});mkdirSync(output);
  const text=value=>typeof value==='string'?value.slice(0,200):null;
  const attempts=record.attempts.map(item=>({attempt:item.attempt,status:['PASS','FAIL','BLOCKED','CANCELLED'].includes(item.status)?item.status:'UNKNOWN',code:typeof item.code==='string'&&/^[A-Z0-9_]{1,128}$/.test(item.code)?item.code:null,rawSha256:typeof item.rawSha256==='string'&&/^[a-f0-9]{64}$/.test(item.rawSha256)?item.rawSha256:null}));

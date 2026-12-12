@@ -1,9 +1,8 @@
 #!/usr/bin/env node
 import {readFileSync,writeFileSync} from 'node:fs';
+import {doctor,versions} from './doctor.mjs';
 import {parseArgs} from 'node:util';
 import {publicDiagnostics} from './diagnostics.mjs';
-import {queryCapabilities,getPublicCapability} from './catalog.mjs';
-import {generateGame,validateGameFile,testGeneratedDirectory,previewGeneratedDirectory,probeProvider,admitNativeGeneration,buildGamePlan,validateGamePlan,startGeneratorStudio,exportGamePackage,importGamePackage,safePath} from './index.mjs';
 const help=`A2Game Generator (local, reference only)
   capabilities [--query TEXT ≤120] [--offset 0..1000] [--limit 1..20]
   capability --id CAPABILITY_ID --cap-version 0.1.0
@@ -21,19 +20,29 @@ const help=`A2Game Generator (local, reference only)
   inspect GENERATED_DIR [--backend air|three]  (手动导入 debug-bundle.json)
   probe --provider ID [--config FILE]
   import-native --context FILE --raw FILE --host-record FILE --output DIR
-  --help | --version | --json
+  version | doctor | --help | --version | --json [--envelope]
 能力查询支持完整 ID 和常见玩法名，例如：capabilities --query 扫雷 --json
 真实模型调用使用显式 provider/config；fixture 不计模型或 G3 验收。`;
+const envelope=process.argv.slice(2).includes('--envelope');
+function emit(result,compact=true){
+ const data=envelope?{...versions,status:result.status,result}:result;
+ console.log(JSON.stringify(data,null,compact?0:2));
+}
 const controller=new AbortController();process.once('SIGINT',()=>controller.abort());process.once('SIGTERM',()=>controller.abort());
 try{
- const {positionals,values}=parseArgs({allowPositionals:true,options:{ready:{type:'boolean'},help:{type:'boolean'},version:{type:'boolean'},json:{type:'boolean'},query:{type:'string'},offset:{type:'string'},limit:{type:'string'},id:{type:'string'},'cap-version':{type:'string'},'prompt-file':{type:'string'},'plan-file':{type:'string'},provider:{type:'string'},config:{type:'string'},output:{type:'string'},mode:{type:'string'},'max-attempts':{type:'string'},'timeout-ms':{type:'string'},'max-calls':{type:'string'},port:{type:'string'},backend:{type:'string'},context:{type:'string'},raw:{type:'string'},'host-record':{type:'string'},'evidence-dir':{type:'string'}}});
+ const {positionals,values}=parseArgs({allowPositionals:true,options:{envelope:{type:'boolean'},ready:{type:'boolean'},help:{type:'boolean'},version:{type:'boolean'},json:{type:'boolean'},query:{type:'string'},offset:{type:'string'},limit:{type:'string'},id:{type:'string'},'cap-version':{type:'string'},'prompt-file':{type:'string'},'plan-file':{type:'string'},provider:{type:'string'},config:{type:'string'},output:{type:'string'},mode:{type:'string'},'max-attempts':{type:'string'},'timeout-ms':{type:'string'},'max-calls':{type:'string'},port:{type:'string'},backend:{type:'string'},context:{type:'string'},raw:{type:'string'},'host-record':{type:'string'},'evidence-dir':{type:'string'}}});
  let result;const command=positionals[0],options={signal:controller.signal,timeoutMs:Number(values['timeout-ms']??60000)};
- if(values.help||!command&&!values.version){console.log(help);}
- else if(values.version){console.log('1.0.0');}
+ if(values.help||!command&&!values.version){if(values.json||envelope)emit({status:'PASS_REFERENCE',help,...versions});else console.log(help);}
+ else if(values.version){if(values.json||envelope)emit({status:'PASS_REFERENCE',...versions});else console.log(versions.packageVersion);}
  else{
   if(positionals.length>(['validate','test','preview','inspect','check-plan','export-package','import-package'].includes(command)?2:1))throw Object.assign(Error(),{code:'A2G_GEN_ARGUMENT'});
+  if(command==='version')result={status:'PASS_REFERENCE',...versions};
+  else if(command==='doctor')result=await doctor();
+  else{
+  const {queryCapabilities,getPublicCapability}=await import('./catalog.mjs');
+  const {generateGame,validateGameFile,testGeneratedDirectory,previewGeneratedDirectory,probeProvider,admitNativeGeneration,buildGamePlan,validateGamePlan,startGeneratorStudio,exportGamePackage,importGamePackage,safePath}=await import('./index.mjs');
   if(command==='capabilities')result={status:'PASS_REFERENCE',...queryCapabilities({query:values.query??'',offset:Number(values.offset??0),limit:Number(values.limit??10)})};
-  else if(command==='capability')result={status:'PASS_REFERENCE',capability:getPublicCapability({id:values.id,version:values['cap-version']??'0.1.0'}),modelCalls:0};
+  else if(command==='capability')result={status:'PASS_REFERENCE',...versions,capability:getPublicCapability({id:values.id,version:values['cap-version']??'0.1.0'}),modelCalls:0};
   else if(command==='generate'){
    if(!values.provider)throw Object.assign(Error(),{code:'A2G_GEN_PROVIDER_REQUIRED'});
    result=await generateGame({...options,prompt:readFileSync(values['prompt-file'],'utf8'),providerId:values.provider,configFile:values.config,mode:values.mode??'direct-json',gamePlan:values['plan-file']?readFileSync(values['plan-file'],'utf8'):undefined,outputDirectory:values.output,maxAttempts:Number(values['max-attempts']??3)});
@@ -49,7 +58,7 @@ try{
   else if(command==='import-package')result=await importGamePackage(readFileSync(positionals[1],'utf8'),values.output,options);
   else if(command==='studio'){
    const session=await startGeneratorStudio({...options,providerId:values.provider??'fixture',configFile:values.config,maxCalls:Number(values['max-calls']??0),port:Number(values.port??0)});
-   console.log(JSON.stringify({status:'READY',url:session.url},null,values.json?0:2));
+   emit({status:'READY',url:session.url},values.json);
    await new Promise(ok=>controller.signal.aborted?ok():controller.signal.addEventListener('abort',ok,{once:true}));await session.close();result=null;
   }
   else if(command==='import-native')result=await admitNativeGeneration({...options,contextFile:values.context,rawFile:values.raw,hostRecordFile:values['host-record'],outputDirectory:values.output});
@@ -59,11 +68,12 @@ try{
   else if(['preview','inspect'].includes(command)){
    const session=await previewGeneratedDirectory(positionals[1],{...options,backend:values.backend??'three',ready:values.ready??false});
    result={status:session.status,code:session.code,nextStep:session.nextStep,url:command==='inspect'?session.url?.replace(/\/player\/index.html.*/, '/player/inspect.html'):session.url,...(command==='inspect'?{instruction:'在页面导入产物目录的 debug-bundle.json。'}:{})};
-   console.log(JSON.stringify(result,null,values.json?0:2));
+   emit(result,values.json);
    if(session.status==='READY')await new Promise(ok=>controller.signal.aborted?ok():controller.signal.addEventListener('abort',ok,{once:true}));
    if(session.status==='BLOCKED')process.exitCode=3;
    result=null;
   }else throw Object.assign(Error(),{code:'A2G_GEN_ARGUMENT'});
-  if(result){console.log(JSON.stringify(result,null,values.json?0:2));process.exitCode=result.status==='BLOCKED'?3:result.status==='CANCELLED'?130:['PASS_REFERENCE','READY'].includes(result.status)?0:1;}
+  }
+  if(result){emit(result,values.json);process.exitCode=result.status==='BLOCKED'?3:result.status==='CANCELLED'?130:['PASS_REFERENCE','READY'].includes(result.status)?0:1;}
  }
-}catch(e){console.log(JSON.stringify({status:'FAIL',code:e.code??'A2G_GEN_ARGUMENT',message:'操作未完成，请检查参数、构建和本机配置后重试。',diagnostics:publicDiagnostics({...e,code:e.code??'A2G_GEN_ARGUMENT'}),...(e.evidence&&typeof e.evidence==='object'?{evidence:e.evidence}:{})}));process.exitCode=e.code==='A2G_GEN_CANCELLED'?130:2;}
+}catch(e){emit({status:'FAIL',code:e.code??'A2G_GEN_ARGUMENT',message:'操作未完成，请检查参数、构建和本机配置后重试。',diagnostics:publicDiagnostics({...e,code:e.code??'A2G_GEN_ARGUMENT'}),...(e.evidence&&typeof e.evidence==='object'?{evidence:e.evidence}:{})});process.exitCode=e.code==='A2G_GEN_CANCELLED'?130:2;}

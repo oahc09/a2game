@@ -1,5 +1,7 @@
 # WorkBuddy 的 A2Game 接入参考
 
+[Agent-First 1.0.0 本地候选包接入](../../../docs/distribution/host-configs/README.md) 支持无 Python、无游戏 SDK 的发现、完整校验、Headless 测试与内容包导出。公开分发与五宿主整体验收待完成。下文保留源码路径和既有记录。
+
 此目录提供 **MCP + Skill** 连接器模板。当前用户级MCP已能调用；本轮发现此前Skill只检查了错误的项目路径，已从唯一源码安装到 `.codebuddy/skills/a2game/`。宿主需新会话重新发现，安装布局检查不能代替实际触发。全通路按[显式Pilot任务](../../../docs/host-agent-pilot.md)执行。
 
 ## 项目 Skill（2026-11-01 官方核实）

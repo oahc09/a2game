@@ -1,5 +1,7 @@
 # TRAE 项目级 A2Game Skill + MCP 接入参考
 
+[Agent-First 1.0.0 本地候选包接入](../../../docs/distribution/host-configs/README.md) 支持无 Python、无游戏 SDK 的发现、完整校验、Headless 测试与内容包导出。公开分发与五宿主整体验收待完成。下文保留源码路径和既有记录。
+
 本目录是 **TRAE 的项目级接入样例与中文使用说明**，属于HOST-1。最新复测已记录9个工具及宿主能力查询响应；早期项目级开关关闭为历史观察。当前版本/启动记录及Skill实际执行待补，详见[统一任务](../../../docs/host-first-followup.md)。
 
 ## 1. 官方依据（2026-10-31 检索 docs.trae.cn）

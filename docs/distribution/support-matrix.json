@@ -1,0 +1,122 @@
+{
+  "namespace": "UNKNOWN",
+  "target": "linux-x64",
+  "packages": [
+    {
+      "os": "linux",
+      "node": 22,
+      "status": "NOT_RUN"
+    },
+    {
+      "os": "linux",
+      "node": 24,
+      "status": "PASS_REFERENCE",
+      "arch": "x64",
+      "nodeVersion": "24.24.0",
+      "npm": "11.21.3"
+    },
+    {
+      "os": "darwin",
+      "node": 22,
+      "status": "NOT_RUN"
+    },
+    {
+      "os": "darwin",
+      "node": 24,
+      "status": "NOT_RUN"
+    },
+    {
+      "os": "win32",
+      "node": 22,
+      "status": "NOT_RUN"
+    },
+    {
+      "os": "win32",
+      "node": 24,
+      "status": "NOT_RUN"
+    }
+  ],
+  "hosts": [
+    {
+      "host": "Codex",
+      "os": "linux",
+      "node": 24,
+      "version": "0.172.0-alpha.2",
+      "status": "PASS_MCP_ONBOARDING",
+      "explicitSkill": "NOT_RUN",
+      "automaticSkill": "NOT_RUN",
+      "model": "UNKNOWN",
+      "resources": "NOT_RUN",
+      "images": "NOT_RUN",
+      "scope": "app-server, ephemeral, no inference",
+      "skillDiscovery": "VISIBLE_ENABLED",
+      "coldMs": [
+        18752.381415,
+        19662.84138,
+        37596.580884
+      ],
+      "repeats": 3
+    },
+    {
+      "host": "Claude Code",
+      "os": "linux",
+      "node": 24,
+      "version": "UNKNOWN",
+      "status": "NOT_RUN",
+      "explicitSkill": "NOT_RUN",
+      "automaticSkill": "NOT_RUN",
+      "model": "UNKNOWN",
+      "resources": "NOT_RUN",
+      "images": "NOT_RUN",
+      "skillDiscovery": "NOT_RUN",
+      "reason": "No installed host identified in selected Dot environment"
+    },
+    {
+      "host": "WorkBuddy",
+      "os": "linux",
+      "node": 24,
+      "version": "UNKNOWN",
+      "status": "NOT_RUN",
+      "explicitSkill": "NOT_RUN",
+      "automaticSkill": "NOT_RUN",
+      "model": "UNKNOWN",
+      "resources": "NOT_RUN",
+      "images": "NOT_RUN",
+      "skillDiscovery": "NOT_RUN",
+      "reason": "No installed host identified in selected Dot environment"
+    },
+    {
+      "host": "TRAE",
+      "os": "linux",
+      "node": 24,
+      "version": "UNKNOWN",
+      "status": "NOT_RUN",
+      "explicitSkill": "NOT_RUN",
+      "automaticSkill": "NOT_RUN",
+      "model": "UNKNOWN",
+      "resources": "NOT_RUN",
+      "images": "NOT_RUN",
+      "skillDiscovery": "NOT_RUN",
+      "reason": "No installed host identified in selected Dot environment"
+    },
+    {
+      "host": "Qoder",
+      "os": "linux",
+      "node": 24,
+      "version": "UNKNOWN",
+      "status": "NOT_RUN",
+      "explicitSkill": "NOT_RUN",
+      "automaticSkill": "NOT_RUN",
+      "model": "UNKNOWN",
+      "resources": "NOT_RUN",
+      "images": "NOT_RUN",
+      "skillDiscovery": "NOT_RUN",
+      "reason": "No installed host identified in selected Dot environment"
+    }
+  ],
+  "ready": "BLOCKED",
+  "release": "NOT_RUN",
+  "version": "1.0.0",
+  "sdkProfile": "separate",
+  "plannedCold": 15
+}

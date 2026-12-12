@@ -4,11 +4,11 @@ import {existsSync,lstatSync,mkdirSync,readdirSync,readFileSync,realpathSync,wri
 import {dirname,join,relative,resolve} from 'node:path';
 
 const root=resolve(import.meta.dirname,'..');
-const destinations={qoder:'.agents/skills/a2game',zcode:'.agents/skills/a2game',trae:'.trae/skills/a2game',workbuddy:'.codebuddy/skills/a2game'};
+const destinations={codex:'.agents/skills/a2game',claude:'.claude/skills/a2game',qoder:'.agents/skills/a2game',zcode:'.agents/skills/a2game',trae:'.trae/skills/a2game',workbuddy:'.codebuddy/skills/a2game'};
 const host=process.argv[2],check=process.argv.includes('--check');
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 try{
- if(!Object.hasOwn(destinations,host)&&host!=='all')throw Error('Usage: node scripts/install-host-skill.mjs <qoder|trae|workbuddy|zcode|all> [--check]');
+ if(!Object.hasOwn(destinations,host)&&host!=='all')throw Error('Usage: node scripts/install-host-skill.mjs <codex|claude|qoder|trae|workbuddy|zcode|all> [--check]');
  const source=resolve(root,'integrations/skill/a2game');
  const workbuddy=resolve(root,destinations.workbuddy);
  const files=dir=>readdirSync(dir).sort().flatMap(name=>{

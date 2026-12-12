@@ -1,3 +1,5 @@
+import {versions} from '../../generator/doctor.mjs';
+import {stateRoot} from '../../scripts/state-root.mjs';
 /** Narrow session adapter: no caller paths, commands, credentials or implicit generation. */
 import {mkdirSync,readFileSync,writeFileSync,readdirSync,statSync,renameSync} from 'node:fs';
 import {join,relative,resolve} from 'node:path';
@@ -12,7 +14,7 @@ import {contracts,resultSchema} from './contract.mjs';
 import {inspectTextReadability} from './text-readability-feedback.mjs';
 import {publicDiagnostics} from '../../generator/diagnostics.mjs';
 import {queryCapabilities,getPublicCapability} from '../../generator/catalog.mjs';
-const hash=b=>createHash('sha256').update(b).digest('hex'),relativePath=p=>relative(root,p).replaceAll('\\','/');
+const hash=b=>createHash('sha256').update(b).digest('hex');
 const fail=code=>Object.assign(Error(code),{code});
 // Module scope so the hoisted ledger helpers can use it during createMcpService's
 // first session write; a function-body const would be a temporal-dead-zone trap.
@@ -21,7 +23,8 @@ export function createMcpService({provider,configFile,maxCalls=0,timeoutMs=12000
  if(!Number.isInteger(maxCalls)||maxCalls<0||maxCalls>30||!Number.isInteger(timeoutMs)||timeoutMs<100||timeoutMs>600000||!Number.isInteger(previewTtlMs)||previewTtlMs<100||previewTtlMs>300000)throw fail('A2G_MCP_CONFIG');
  if(hostRunId!==null&&(typeof hostRunId!=='string'||!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(hostRunId)))throw fail('A2G_MCP_CONFIG');
  if(provider&&!['fixture','codex','claude','model-http','http'].includes(provider))throw fail('A2G_MCP_CONFIG');
- const sessionId=randomUUID(),directory=safePath(join(root,'output/mcp',sessionId));mkdirSync(directory,{recursive:true});
+ const state=stateRoot(),relativePath=p=>relative(state,p).replaceAll('\\','/');
+ const sessionId=randomUUID(),directory=safePath(join(state,'output/mcp',sessionId));mkdirSync(directory,{recursive:true});
  const artifacts=new Map(),previews=new Map(),previewHistory=new Map(),controllers=new Set(),inFlight=new Set();let closing,active=false,closed=false,calls=0,unknownCalls=0,requests=0,sequence=0;
  const sessionRecord={format:'a2game-mcp-session',version:1,sessionId,hostRunId,implementationSha256:hostSourceFingerprint(root),createdAt:new Date().toISOString(),state:'OPEN',lastSequence:0};
  save(join(directory,'session.json'),sessionRecord);
@@ -65,7 +68,7 @@ export function createMcpService({provider,configFile,maxCalls=0,timeoutMs=12000
  async function execute(name,args,signal){
   const registry=makeRegistry();
   if(name==='a2game.list_capabilities')return queryCapabilities(args);
-  if(name==='a2game.get_capability')return {capability:getPublicCapability(args),modelCalls:0};
+  if(name==='a2game.get_capability')return {...versions,capability:getPublicCapability(args),modelCalls:0};
   if(name==='a2game.plan_game')return {plan:await buildGamePlan(args.prompt,{signal}),modelCalls:0,planner:'HOST_KEYWORD_DRAFT'};
   if(name==='a2game.generate_game'){
    if(!provider||args.provider!==provider||maxCalls-calls<args.maxAttempts)throw fail('A2G_MCP_BUDGET');

@@ -1,0 +1,33 @@
+{
+  "head": "c06d9da22935f886f615e2664343df669950c13d",
+  "originMain": "c06d9da22935f886f615e2664343df669950c13d",
+  "initialTrackedChanges": "",
+  "initialUntrackedBeforeP0": [],
+  "workspace": "fresh isolated shallow clone",
+  "node": "v24.24.0",
+  "npm": "11.21.3",
+  "tools": [
+    "a2game.list_capabilities",
+    "a2game.get_capability",
+    "a2game.plan_game",
+    "a2game.generate_game",
+    "a2game.validate_game",
+    "a2game.test_game",
+    "a2game.preview_game",
+    "a2game.inspect_game",
+    "a2game.export_game"
+  ],
+  "mcpToolContractVersion": 1,
+  "gameSpecVersion": "0.1.0",
+  "packageVersion": "1.0.0",
+  "providers": [
+    "fixture",
+    "codex",
+    "claude",
+    "model-http",
+    "http"
+  ],
+  "maxCallsDefault": 0,
+  "trigger": "description: Create, improve, validate, playtest and package A2Game JSON games from natural-language briefs using A2Game MCP or CLI. Use for requests to make a new playable mini-game, puzzle, runner, shooter, tower-defense or hybrid game in an A2Game workspace, including Chinese requests such as 做个小游戏、生成新游戏、改善游戏画面与完整度. Also use for existing A2Game JSON and content packages. Not for unrelated engine development or projects explicitly using another game engine.",
+  "commands": "A2Game Generator (local, reference only)\n  capabilities [--query TEXT ≤120] [--offset 0..1000] [--limit 1..20]\n  capability --id CAPABILITY_ID --cap-version 0.1.0\n  generate --prompt-file FILE --provider fixture|codex|claude|model-http|http --output DIR\n           [--config FILE] [--mode direct-json|game-plan] [--plan-file FILE]\n           [--max-attempts 1..3] [--timeout-ms 60000]\n  plan --prompt-file FILE --output FILE   (host keyword draft; no model call)\n  check-plan PLAN.json\n  studio [--provider fixture|codex|claude|model-http|http] [--config FILE] [--max-calls 0..30] [--port 0]\n  export-package GENERATED_DIR --output FILE\n  import-package FILE --output NEW_DIR\n  validate GAME.json [--evidence-dir DIR]\n  test GENERATED_DIR [--evidence-dir DIR]\n  preview GENERATED_DIR [--backend air|three] [--ready]\n  inspect GENERATED_DIR [--backend air|three]  (手动导入 debug-bundle.json)\n  probe --provider ID [--config FILE]\n  import-native --context FILE --raw FILE --host-record FILE --output DIR\n  --help | --version | --json\n能力查询支持完整 ID 和常见玩法名，例如：capabilities --query 扫雷 --json\n真实模型调用使用显式 provider/config；fixture 不计模型或 G3 验收。"
+}

@@ -1,5 +1,7 @@
 # Qoder 的 A2Game 接入参考
 
+[Agent-First 1.0.0 本地候选包接入](../../../docs/distribution/host-configs/README.md) 支持无 Python、无游戏 SDK 的发现、完整校验、Headless 测试与内容包导出。公开分发与五宿主整体验收待完成。下文保留源码路径和既有记录。
+
 本目录提供无凭据的连接模板。最新回执已记录9个工具及宿主能力查询响应；当前MCP为用户级配置，Skill可见但未执行。项目级隔离与完整G0仍待验，补证按[统一任务](../../../docs/host-first-followup.md)执行。
 
 显式全通路入口见[四宿主Pilot任务](../../../docs/host-agent-pilot.md)。`.agents/skills/a2game/` 可由 `node scripts/install-host-skill.mjs qoder` 校验/补齐。保留当前已工作的MCP与模型路由，不为了切换配置范围阻塞功能验证；范围仍如实记录USER_LEVEL。
